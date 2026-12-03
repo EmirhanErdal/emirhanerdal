@@ -38,7 +38,7 @@ import "@/styles/a-lab-deneyler.css";
 const TERM = {
   en: { ust: "Lab", baslik: "I wrote my own terminal.\n*Go ahead, try it.*", alt: "Some commands change this page. Type anything, or tap a command; it works on your phone too.",
     deney: "Experiments", dbaslik: "Things I tried\n*in my spare time.*" },
-  tr: { ust: "Laboratuvar", baslik: "Kendi terminalimi yazdım.\n*Deneyebilirsin.*", alt: "Bazı komutlar bu sayfayı değiştirir. Bir şey yazın ya da bir komuta dokunun; telefonda da çalışır.",
+  tr: { ust: "Laboratuvar", baslik: "Kendi terminalimi yazdım.\n*Deneyebilirsiniz.*", alt: "Bazı komutlar bu sayfayı değiştirir. Bir şey yazın ya da bir komuta dokunun; telefonda da çalışır.",
     deney: "Deneyler", dbaslik: "Boş zamanlarımda\n*denediklerim.*" },
 };
 const Deney = ({ no, ad, metin, className = "", children, ust }) => (

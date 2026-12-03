@@ -29,7 +29,7 @@ const KOK = "https://perabayt.github.io";
 
 const METIN = {
   en: {
-    ust: "Range", baslik: "What can I do?\n*I've done each one in real work.*", alt: "Not in one corner, but across the whole product: from the screen to the database.",
+    ust: "Range", baslik: "What can I do?", alt: "Not in one corner, but across the whole product: from the screen to the database.",
     kartlar: {
       arayuz: ["Interface", "Everything you see on screen.", "Interfaces in React and Next.js. Even the portrait that follows your cursor is hand-written WebGL2.",
         [["The portrait engine", "/lab"], ["perabayt.com: 416 pages in 13 languages"]]],
@@ -49,7 +49,7 @@ const METIN = {
     film: "Film",
   },
   tr: {
-    ust: "Yetkinlik", baslik: "Neler yapabiliyorum?\n*Her birini gerçek bir işte yaptım.*", alt: "Tek bir alanda değil, ürünün tamamında çalışıyorum: ekrandan veritabanına.",
+    ust: "Yetkinlik", baslik: "Neler yapabiliyorum?", alt: "Tek bir alanda değil, ürünün tamamında çalışıyorum: ekrandan veritabanına.",
     kartlar: {
       arayuz: ["Arayüz", "Ekranda gördüğünüz her şey.", "React ve Next.js ile arayüzler. İmleci izleyen bu portre bile elle yazılmış WebGL2.",
         [["Portre motoru", "/lab"], ["perabayt.com: 13 dilde 416 sayfa"]]],
