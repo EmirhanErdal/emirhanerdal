@@ -1,0 +1,14 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Erdal;Emirhan;;;
+FN:Emirhan Erdal
+TITLE:Full-Stack Software Engineer
+TEL;TYPE=CELL,VOICE:+905349750044
+EMAIL;TYPE=INTERNET:emirhanerdal49@gmail.com
+URL:https://emirhanerdal.com
+X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/emirhanerdal
+X-SOCIALPROFILE;TYPE=github:https://github.com/EmirhanErdal
+X-SOCIALPROFILE;TYPE=instagram:https://www.instagram.com/emiranerdal/
+ADR;TYPE=HOME:;;;İstanbul;;;Türkiye
+NOTE:Frontend · Backend · Database · Mobile
+END:VCARD

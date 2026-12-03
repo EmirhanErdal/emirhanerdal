@@ -1,0 +1,71 @@
+/* glitch-baslik.css — sinyal bozulmasıyla dil değiştiren başlık (components/a/GlitchBaslik.jsx; perabayt.com Hakkımızda > Kurucu ile birebir).
+   emirhanerdal.com açılış başlığı. */
+.bk-glitch { position: relative; }
+.bk-glitch-ic { position: relative; display: inline-block; white-space: nowrap; scale: var(--olcek, 1); transform-origin: 50% 50%; }
+.bk-glitch-ic::before, .bk-glitch-ic::after {
+  content: attr(data-metin); position: absolute; inset: 0; white-space: inherit; pointer-events: none; opacity: 0;
+  mix-blend-mode: multiply;
+}
+.bk-glitch-ic::before { color: #00c8ff; }
+.bk-glitch-ic::after { color: #ff2e6d; }
+html[data-tema="koyu"] .bk-glitch-ic::before, html[data-tema="koyu"] .bk-glitch-ic::after { mix-blend-mode: screen; }
+.bk-glitch.bozuk .bk-glitch-ic { animation: bk-titre 0.72s steps(1, end) both; }
+.bk-glitch.bozuk .bk-glitch-ic::before { animation: bk-kanal1 0.72s steps(1, end) both; }
+.bk-glitch.bozuk .bk-glitch-ic::after { animation: bk-kanal2 0.72s steps(1, end) both; }
+/* tarama çizgileri: bozulma anında başlığın üstünden geçer */
+.bk-glitch::after {
+  content: ""; position: absolute; inset: -6% -2%; pointer-events: none; opacity: 0;
+  background: repeating-linear-gradient(to bottom, rgba(18, 18, 16, 0.18) 0 2px, transparent 2px 5px);
+}
+html[data-tema="koyu"] .bk-glitch::after { background: repeating-linear-gradient(to bottom, rgba(237, 235, 227, 0.16) 0 2px, transparent 2px 5px); }
+.bk-glitch.bozuk::after { animation: bk-tarama 0.72s steps(1, end) both; }
+
+@keyframes bk-titre {
+  0% { transform: translate(0, 0) skewX(0); opacity: 1; }
+  8% { transform: translate(-0.04em, 0.01em) skewX(-10deg); clip-path: inset(0 0 42% 0); }
+  16% { transform: translate(0.05em, -0.01em) skewX(7deg); clip-path: inset(38% 0 0 0); opacity: 0.85; }
+  24% { transform: translate(-0.02em, 0) skewX(0); clip-path: inset(12% 0 30% 0); }
+  32% { transform: translate(0.07em, 0); clip-path: none; opacity: 0.35; }
+  40% { transform: translate(-0.05em, 0.02em) skewX(-14deg); opacity: 0.15; filter: blur(1px); }
+  48% { transform: translate(0.03em, 0) skewX(9deg); opacity: 0.55; filter: none; clip-path: inset(55% 0 5% 0); }
+  56% { transform: translate(-0.06em, 0); opacity: 1; clip-path: inset(0 0 60% 0); }
+  64% { transform: translate(0.02em, -0.01em) skewX(-5deg); clip-path: inset(20% 0 20% 0); }
+  74% { transform: translate(-0.01em, 0); clip-path: none; }
+  84% { transform: translate(0.015em, 0) skewX(2deg); }
+  100% { transform: none; opacity: 1; clip-path: none; filter: none; }
+}
+@keyframes bk-kanal1 {
+  0% { opacity: 0.9; transform: translate(-0.06em, 0); clip-path: inset(8% 0 72% 0); }
+  12% { transform: translate(0.09em, 0); clip-path: inset(62% 0 12% 0); }
+  24% { transform: translate(-0.12em, 0); clip-path: inset(30% 0 48% 0); }
+  36% { transform: translate(0.05em, 0); clip-path: inset(82% 0 3% 0); }
+  48% { transform: translate(-0.08em, 0); clip-path: inset(2% 0 84% 0); }
+  60% { transform: translate(0.1em, 0); clip-path: inset(45% 0 30% 0); }
+  72% { transform: translate(-0.04em, 0); clip-path: inset(70% 0 15% 0); }
+  86% { transform: translate(0.02em, 0); clip-path: inset(20% 0 65% 0); opacity: 0.6; }
+  100% { opacity: 0; transform: none; clip-path: inset(50% 0 50% 0); }
+}
+@keyframes bk-kanal2 {
+  0% { opacity: 0.9; transform: translate(0.07em, 0); clip-path: inset(55% 0 25% 0); }
+  12% { transform: translate(-0.1em, 0); clip-path: inset(10% 0 70% 0); }
+  24% { transform: translate(0.11em, 0); clip-path: inset(75% 0 8% 0); }
+  36% { transform: translate(-0.06em, 0); clip-path: inset(35% 0 40% 0); }
+  48% { transform: translate(0.09em, 0); clip-path: inset(60% 0 20% 0); }
+  60% { transform: translate(-0.12em, 0); clip-path: inset(5% 0 80% 0); }
+  72% { transform: translate(0.05em, 0); clip-path: inset(40% 0 42% 0); }
+  86% { transform: translate(-0.02em, 0); clip-path: inset(85% 0 4% 0); opacity: 0.6; }
+  100% { opacity: 0; transform: none; clip-path: inset(50% 0 50% 0); }
+}
+@keyframes bk-tarama {
+  0% { opacity: 0.9; transform: translateY(-4px); }
+  20% { opacity: 0.4; transform: translateY(3px); }
+  40% { opacity: 1; transform: translateY(-2px); }
+  60% { opacity: 0.5; transform: translateY(4px); }
+  80% { opacity: 0.8; transform: translateY(0); }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bk-glitch.bozuk .bk-glitch-ic, .bk-glitch.bozuk .bk-glitch-ic::before, .bk-glitch.bozuk .bk-glitch-ic::after, .bk-glitch.bozuk::after { animation: none; }
+}
+/* Latin dışı yazılarda sıkı harf aralığı yok (Arapçada harfler bitişik yazılır, aralık bozar) */
+.bk-glitch-ic:is([lang="ar"], [lang="hi"], [lang="zh"], [lang="ja"], [lang="ko"]) { letter-spacing: 0; }

@@ -1,0 +1,77 @@
+/* Özgeçmiş kâğıdı (pages/Ozgecmis.jsx). Bütün ölçüler em: ekranda kâğıt genişliğine göre büyür, baskıda/PDF'te A4'e
+   8.8 pt ile oturur. Yazı tipi Inter (her makinede aynı görünür, PDF'e gömülür). Tek vurgu rengi, gradyan yok. */
+.cv-sahne { width: var(--a-genis); margin: 0 auto; padding: clamp(28px, 6vw, 96px) clamp(10px, 5vw, 96px); border-radius: 36px; background: var(--a-gri); perspective: 2400px; container-type: inline-size; }
+.cv {
+  --cv-v: #0066cc; --cv-y: #1d1d1f; --cv-y2: #424245; --cv-y3: #6e6e73; --cv-c: #e5e5ea;
+  --rx: 0deg; --ry: 0deg;
+  width: min(100%, 920px); margin: 0 auto; padding: 4.4em 4.6em 4em; border-radius: 14px; background: #fff; color: var(--cv-y);
+  font: 400 calc(min(100cqi, 920px) * 0.0158) / 1.42 "Inter Variable", "Inter", var(--a-font);
+  font-feature-settings: "cv11", "ss03"; -webkit-font-smoothing: antialiased; text-wrap: pretty;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 60px 110px -60px rgba(0, 0, 0, 0.45);
+  transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform 0.6s var(--a-yay, ease);
+}
+html[data-tema="koyu"] .cv { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 60px 110px -60px rgba(0, 0, 0, 0.9); }
+.cv a { color: inherit; text-decoration: none; }
+.cv a:hover { color: var(--cv-v); }
+.cv b { font-weight: 600; color: var(--cv-y); }
+.cv h2, .cv h3, .cv h4, .cv p, .cv ul, .cv dl { margin: 0; }
+
+/* üst: ad, unvan, konum | iletişim */
+.cv-bas { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2em; padding-bottom: 1.3em; border-bottom: 1.5px solid var(--cv-y); }
+.cv-ad { font-size: 2.8em; font-weight: 700; line-height: 1; letter-spacing: -0.038em; }
+.cv-unvan { margin-top: 0.42em !important; font-size: 1.18em; font-weight: 600; letter-spacing: -0.012em; color: var(--cv-v); }
+.cv-konum { margin-top: 0.3em !important; font-size: 0.9em; color: var(--cv-y3); }
+.cv-iletisim { display: grid; gap: 0.18em; padding: 0; list-style: none; text-align: right; font-size: 0.9em; color: var(--cv-y2); font-variant-numeric: tabular-nums; }
+
+/* bölüm: solda dar etiket, sağda içerik */
+.cv-blok { display: grid; grid-template-columns: 8.6em minmax(0, 1fr); gap: 1.7em; padding: 1em 0; border-top: 1px solid var(--cv-c); }
+.cv-bas + .cv-blok { border-top: 0; }
+.cv-etiket { padding-top: 0.32em; font-size: 0.7em; font-weight: 650; line-height: 1.4; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cv-v); }
+.cv-ozet { font-size: 1em; line-height: 1.55; color: var(--cv-y2); }
+
+.cv-liste { display: grid; gap: 0.82em; }
+.cv-oge.kisa + .cv-oge.kisa { margin-top: -0.45em; }
+.cv-satir { display: flex; align-items: baseline; justify-content: space-between; gap: 1.2em; }
+.cv h4 { min-width: 0; font-size: 1.02em; font-weight: 400; letter-spacing: -0.008em; color: var(--cv-y2); }
+.cv h4 b { font-weight: 650; }
+.cv-ayrac { color: #a1a1a6; }
+.cv-yer { font-weight: 500; color: var(--cv-y); }
+.cv-tanim, .cv-not { color: var(--cv-y3); }
+.cv-oge.kisa h4 { font-size: 0.96em; }
+.cv-tarih { flex: none; font-size: 0.86em; color: var(--cv-y3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cv-bag { flex: none; font-size: 0.84em; font-weight: 500; color: var(--cv-v) !important; white-space: nowrap; }
+.cv-yigin { margin-top: 0.12em !important; font-size: 0.8em; letter-spacing: 0.01em; color: #86868b; }
+/* madde işareti ::marker ile: konumlandırılmış öğe yok, böylece PDF'te metin okuma sırası bozulmaz (ATS) */
+.cv-madde { display: grid; gap: 0.16em; margin-top: 0.3em !important; padding: 0 0 0 1.05em; list-style: disc outside; }
+.cv-madde li { padding-left: 0.1em; font-size: 0.95em; line-height: 1.45; color: var(--cv-y2); }
+.cv-madde li::marker { color: #a1a1a6; font-size: 0.85em; }
+
+.cv-beceri { display: grid; gap: 0.32em; }
+.cv-beceri div { display: grid; grid-template-columns: 9.6em minmax(0, 1fr); gap: 1em; font-size: 0.95em; line-height: 1.45; }
+.cv-beceri dt { font-weight: 600; color: var(--cv-y); }
+.cv-beceri dd { margin: 0; color: var(--cv-y2); }
+
+/* dar ekran: tek sütun, sabit yazı boyu */
+@container (max-width: 700px) {
+  .cv { padding: 1.9em 1.4em 1.6em; font-size: 13.5px; border-radius: 12px; }
+  .cv-ad { font-size: 2.3em; }
+  .cv-bas { grid-template-columns: minmax(0, 1fr); gap: 1em; }
+  .cv-iletisim { text-align: left; }
+  .cv-blok { grid-template-columns: minmax(0, 1fr); gap: 0.6em; }
+  .cv-satir { flex-wrap: wrap; gap: 0.1em 1em; }
+  .cv-oge.kisa + .cv-oge.kisa { margin-top: 0; }
+  .cv-beceri div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+@media (max-width: 833px) { .cv-sahne { border-radius: 26px; } }
+@media (prefers-reduced-motion: reduce) { .cv { transition: none; transform: none; } }
+
+/* baskı ve PDF: A4, kenar boşluğu kâğıdın kendi iç boşluğu */
+@page { size: A4; margin: 0; }
+@media print {
+  html, body, .a, .a-sy { background: #fff !important; }
+  .a-mc, .a-mc-bosluk, .a-cta, .a-alt, .a-oz-bb, .ev-atla, .a-kv-kap { display: none !important; }
+  .a-oz { padding: 0 !important; }
+  .cv-sahne { width: auto; margin: 0; padding: 0; border-radius: 0; background: none; perspective: none; container-type: normal; }
+  .cv { width: 210mm; min-height: 297mm; margin: 0; padding: 11.5mm 13.5mm 9mm; border-radius: 0; box-shadow: none; transform: none; font-size: 8.45pt; }
+  .cv a:hover { color: inherit; }
+}

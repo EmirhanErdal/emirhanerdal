@@ -1,0 +1,63 @@
+/* a-acilis.css — açılış (perabayt.com Hakkımızda > Kurucu önizlemesiyle birebir, beyaz zeminde): solda turuncu
+   unvan, iki satırlık dil değiştiren glitch selam ve kısa tanım; sağda imleci izleyen portre, alt kenarla göğüs
+   hizasında kesilir. */
+
+.a-hero { background: var(--a-zemin); }
+.a-hero-ic {
+  position: relative; overflow: hidden; isolation: isolate;
+  width: min(1440px, 100% - 24px); margin-inline: auto;
+  height: max(560px, calc(100svh - var(--ust)));
+  --pb: min(94%, 62vw); /* portrenin boyu; yazı onun ortasına hizalanır */
+}
+
+/* yazı: portrenin dikey ortasında, sol kenara yaslı */
+.a-hero-yazi {
+  position: absolute; z-index: 2; inset-inline-start: clamp(24px, 4.4vw, 80px); bottom: calc(var(--pb) / 2); translate: 0 50%;
+  width: 58%; display: grid; justify-items: start; gap: clamp(10px, 1.2vw, 18px);
+}
+.a-hero-unvan {
+  font: 600 clamp(12px, 0.95vw, 15px)/1 var(--a-mono); letter-spacing: 0.06em; text-transform: uppercase; color: #c2410c;
+  opacity: 0; animation: a-gel 0.9s var(--a-yay) 0.1s forwards;
+}
+.a-hero-baslik {
+  margin: 0; font-family: var(--a-font); font-weight: 600; font-size: clamp(44px, 6vw, 100px); line-height: 0.98; letter-spacing: -0.045em;
+  color: #141412; text-wrap: balance;
+  opacity: 0; animation: a-gel 1s var(--a-yay) 0.2s forwards;
+}
+.a-hero-baslik.bk-glitch { display: flex; align-items: flex-end; min-height: 1.96em; }
+.a-hero-baslik .bk-glitch-ic { white-space: pre-line; }
+.a-hero-alt {
+  margin: 0; max-width: 34ch; font-size: clamp(16px, 1.3vw, 21px); line-height: 1.45; letter-spacing: -0.01em; color: #55534c; text-wrap: pretty;
+  opacity: 0; animation: a-gel 1s var(--a-yay) 0.35s forwards;
+}
+html[data-tema="koyu"] .a-hero-unvan { color: #fb923c; }
+html[data-tema="koyu"] .a-hero-baslik { color: var(--a-yazi); }
+html[data-tema="koyu"] .a-hero-alt { color: var(--a-ikincil); }
+@keyframes a-gel { from { opacity: 0; translate: 0 22px; } to { opacity: 1; translate: 0 0; } }
+
+/* portre: sağda, alt kenarla kesilir */
+.a-hero-portre {
+  position: absolute; z-index: 1; inset-inline-end: 5%; bottom: 0; height: var(--pb); aspect-ratio: 1610 / 1700;
+  transform-origin: 50% 100%; pointer-events: none;
+  opacity: 0; animation: a-portre 1.4s var(--a-yay) 0.3s forwards;
+}
+.a-hero-portre .pb-portre { height: 100%; -webkit-mask-image: none; mask-image: none; }
+@keyframes a-portre { from { opacity: 0; translate: 0 60px; } to { opacity: 1; translate: 0 0; } }
+
+@media (max-width: 1023px) and (min-width: 834px) {
+  .a-hero-yazi { width: 62%; }
+  .a-hero-ic { --pb: min(80%, 64vw); }
+  .a-hero-portre { inset-inline-end: 0; }
+}
+/* telefon: yazı üstte, portre altta ortada */
+@media (max-width: 833px) {
+  .a-hero-ic { width: calc(100% - 16px); height: max(600px, calc(100svh - var(--ust))); }
+  .a-hero-yazi { inset-inline: 20px; top: clamp(28px, 6vh, 56px); bottom: auto; translate: none; width: auto; gap: 12px; }
+  .a-hero-baslik { font-size: clamp(34px, 10vw, 60px); }
+  .a-hero-alt { font-size: 16px; }
+  .a-hero-portre { inset-inline-end: auto; left: 50%; height: 62%; translate: -50% 0; animation-name: a-portre-orta; }
+}
+@keyframes a-portre-orta { from { opacity: 0; translate: -50% 60px; } to { opacity: 1; translate: -50% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .a-hero-unvan, .a-hero-baslik, .a-hero-alt, .a-hero-portre { opacity: 1; animation: none; }
+}

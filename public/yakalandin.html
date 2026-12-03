@@ -1,0 +1,143 @@
+<!doctype html>
+<!-- Tuzak sayfası (vercel.json "rewrites" + geliştirmede tools/tuzak.js): /wp-admin, /.env, /.git, /phpmyadmin, *.php gibi
+     saldırı taramalarının düştüğü yer. Önce kırmızı alarm ve sahne gereği bir "inceleme" (tarayıcının kendi bildiği
+     bilgiler: tarayıcı, sistem, dil, saat dilimi, ekran; HİÇBİR YERE GÖNDERİLMEZ, IP yok, kayıt yok), sonra üst
+     perdeden bir değerlendirme. Gerçek tehdit, sahte yasal iddia yok; sonda bunu açıkça söyler. Dil: tarayıcı Türkçe
+     değilse İngilizce. Hareket azaltılmışsa her şey bir anda görünür. -->
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <title>Erişim reddedildi · Access denied</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <style>
+    :root { --z: #070708; --p: #111113; --y: #f5f5f7; --s: rgba(245, 245, 247, 0.55); --u: rgba(245, 245, 247, 0.32); --c: rgba(255, 255, 255, 0.09); --m: #2997ff; --g: #30d158; --r: #ff453a; --a: #ffd60a; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--z); color: var(--y); }
+    body { min-height: 100svh; padding: 0 16px 40px; font: 14.5px/1.65 ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; overflow-x: hidden; }
+    body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 5; background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px); }
+    body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 4; box-shadow: inset 0 0 0 0 rgba(255, 69, 58, 0); animation: kenar 1.6s ease-in-out 3; }
+    @keyframes kenar { 50% { box-shadow: inset 0 0 140px 0 rgba(255, 69, 58, 0.28); } }
+
+    .alarm { position: sticky; top: 0; z-index: 6; display: flex; justify-content: center; align-items: center; gap: 12px; margin: 0 -16px; padding: 10px 16px; background: var(--r); color: #fff; font-weight: 700; letter-spacing: 0.14em; font-size: 12.5px; text-transform: uppercase; animation: alarm 1s steps(1, end) 4; }
+    .alarm i { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: nabiz 1s ease-in-out infinite; }
+    @keyframes alarm { 50% { background: #8a1c16; } }
+    @keyframes nabiz { 50% { opacity: 0.2; } }
+
+    main { width: min(780px, 100%); margin: clamp(28px, 7vh, 72px) auto 0; }
+    .p { border-radius: 16px; overflow: hidden; background: var(--p); box-shadow: inset 0 0 0 1px var(--c), 0 50px 110px -40px rgba(255, 69, 58, 0.25), 0 40px 90px -30px rgba(0, 0, 0, 0.9); }
+    .ust { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--c); color: var(--u); font-size: 12px; }
+    .ust i { width: 12px; height: 12px; border-radius: 50%; }
+    .ust i:nth-child(1) { background: #ff5f57; } .ust i:nth-child(2) { background: #febc2e; } .ust i:nth-child(3) { background: #28c840; }
+    .ust span { margin-left: 8px; } .ust b { margin-left: auto; color: var(--r); font-weight: 600; }
+    .ic { padding: 22px 22px 26px; }
+    p { margin: 0; }
+    .k b { color: var(--m); font-weight: 600; } .k em { font-style: normal; }
+    .log { min-height: 1em; margin-top: 4px; white-space: pre-wrap; word-break: break-word; }
+    .log div { opacity: 0; } .log div.gor { opacity: 1; }
+    .kir { color: var(--r); } .sar { color: var(--a); } .yes { color: var(--g); } .sol { color: var(--u); }
+    .cubuk { display: inline-block; width: 160px; height: 8px; margin-left: 6px; vertical-align: 1px; border-radius: 4px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+    .cubuk i { display: block; height: 100%; width: 0; background: var(--a); transition: width 1.4s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.3s; }
+
+    .hukum { opacity: 0; translate: 0 10px; transition: opacity 0.6s, translate 0.6s; }
+    .hukum.gor { opacity: 1; translate: 0 0; }
+    h1 { margin: 28px 0 8px; font: 800 clamp(38px, 8vw, 68px)/0.98 -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif; letter-spacing: -0.045em; }
+    h1 .e { display: inline-block; animation: sall 2.4s ease-in-out infinite; transform-origin: 50% 80%; }
+    @keyframes sall { 0%, 100% { rotate: 0deg; } 20% { rotate: -10deg; } 40% { rotate: 8deg; } 60% { rotate: 0deg; } }
+    .alt { max-width: 60ch; font-size: 16px; color: var(--s); }
+    ul { margin: 22px 0 0; padding: 0; list-style: none; }
+    li { display: flex; gap: 10px; }
+    li::before { content: "✗"; flex: none; color: var(--r); }
+    li.ok::before { content: "✓"; color: var(--g); }
+
+    .karne { margin-top: 26px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--c); overflow: hidden; }
+    .karne h2 { margin: 0; padding: 10px 14px; border-bottom: 1px solid var(--c); font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--u); }
+    .satir { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 9px 14px; }
+    .satir + .satir { border-top: 1px solid var(--c); }
+    .satir span:last-child { font-weight: 700; text-align: right; }
+    .satir.son span:last-child { color: var(--r); }
+
+    .not { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--c); color: var(--s); }
+    .kucuk { margin-top: 12px; font-size: 12.5px; color: var(--u); }
+    a { color: var(--m); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .son-k { margin-top: 20px; }
+    .imlec { display: inline-block; width: 9px; height: 17px; vertical-align: -3px; background: var(--m); animation: y 1.06s steps(1, end) infinite; }
+    @keyframes y { 50% { opacity: 0; } }
+
+    .en { display: none !important; }
+    html[lang="en"] .tr { display: none !important; } html[lang="en"] .en { display: revert !important; }
+    html:not(.js) .log, html:not(.js) .cubuk { display: none; }
+    html:not(.js) .hukum { opacity: 1; translate: none; }
+    @media (max-width: 480px) {
+      body { font-size: 12.5px; }
+      .ic { padding: 18px 16px 22px; }
+      .alarm { font-size: 10.5px; letter-spacing: 0.08em; }
+      .alt { font-size: 14px; }
+      .satir { font-size: 12.5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="alarm" role="alert"><i></i><span class="tr">İzinsiz erişim denemesi algılandı</span><span class="en">Unauthorized access attempt detected</span><i></i></div>
+  <main class="p">
+    <div class="ust" aria-hidden="true"><i></i><i></i><i></i><span>root@emirhanerdal.com: ~</span><b>● REC</b></div>
+    <div class="ic">
+      <p class="k"><b>~ $</b> <em>curl -s <span id="yol">/wp-admin</span></em></p>
+      <div class="log" id="log" aria-live="polite"></div>
+
+      <section class="hukum" id="hukum">
+        <h1 class="tr">Gerçekten mi? <span class="e">😅</span></h1>
+        <h1 class="en">Really? <span class="e">😅</span></h1>
+        <p class="alt tr">İnternetten indirdiğin bir listeyi kopyalayıp yapıştırdın ve bunun işe yarayacağını düşündün. Burası WordPress değil. Sen de hacker değilsin.</p>
+        <p class="alt en">You copy-pasted a list you found online and thought it would work. This isn't WordPress. And you're not a hacker.</p>
+
+        <ul class="tr">
+          <li>WordPress yok. 2026'dayız.</li>
+          <li>.env yok, şifre yok, API anahtarı yok. Hiç olmadı.</li>
+          <li>Veritabanı yok, yönetim paneli yok, sunucu kodu yok.</li>
+          <li>Saldırı yüzeyi: sıfır. Senin özgüvenin: sonsuz.</li>
+          <li class="ok">Burası statik bir site. Kilit vurulacak kapı bile yok.</li>
+        </ul>
+        <ul class="en">
+          <li>No WordPress. It's 2026.</li>
+          <li>No .env, no passwords, no API keys. There never were.</li>
+          <li>No database, no admin panel, no server code.</li>
+          <li>Attack surface: zero. Your confidence: infinite.</li>
+          <li class="ok">This is a static site. There isn't even a door to pick.</li>
+        </ul>
+
+        <div class="karne tr">
+          <h2>Saldırı değerlendirme raporu</h2>
+          <div class="satir"><span>Yaratıcılık</span><span>0 / 10</span></div>
+          <div class="satir"><span>Özgünlük</span><span>0 / 10</span></div>
+          <div class="satir"><span>Bu sayfayı açma ihtimali olan ciddi bir saldırgan</span><span>%0</span></div>
+          <div class="satir"><span>Harcadığın zaman</span><span id="sure-tr">boşa</span></div>
+          <div class="satir son"><span>Seviye</span><span>Çaylak (script kiddie)</span></div>
+        </div>
+        <div class="karne en">
+          <h2>Attack assessment report</h2>
+          <div class="satir"><span>Creativity</span><span>0 / 10</span></div>
+          <div class="satir"><span>Originality</span><span>0 / 10</span></div>
+          <div class="satir"><span>Chance a serious attacker ever lands here</span><span>0%</span></div>
+          <div class="satir"><span>Time you spent</span><span id="sure-en">wasted</span></div>
+          <div class="satir son"><span>Rank</span><span>Script kiddie</span></div>
+        </div>
+
+        <p class="not tr" id="iz-tr">Bir dahaki sefere kapıyı çal: <a href="/.well-known/security.txt">security.txt</a>. Gerçek bir açık bulursan teşekkür ederim, adını da anarım. Bulamazsan da sorun değil; bir kahve ısmarlarım, belli ki çok yoruldun.</p>
+        <p class="not en" id="iz-en">Next time, knock: <a href="/.well-known/security.txt">security.txt</a>. Find a real issue and I'll thank you and credit you. Can't find one? No worries, coffee's on me. You look exhausted.</p>
+        <p class="kucuk tr">Yukarıdaki bilgileri tarayıcın kendisi söyledi; hiçbiri bir yere gönderilmedi, kaydedilmedi. Gerek yok, zaten zararsızsın.</p>
+        <p class="kucuk en">Your own browser told me all of the above; none of it was sent anywhere or stored. No need. You're harmless anyway.</p>
+
+        <p class="son-k k"><b>~ $</b> <a class="tr" href="/tr">cd ~/ana-sayfa &amp;&amp; exit</a><a class="en" href="/">cd ~/home &amp;&amp; exit</a> <i class="imlec" aria-hidden="true"></i></p>
+      </section>
+    </div>
+  </main>
+  <script src="/yakalandin.js"></script>
+</body>
+</html>
