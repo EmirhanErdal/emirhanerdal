@@ -16,13 +16,13 @@ import "@/styles/a-sayfalar.css";
 const METIN = {
   en: {
     yerel: "Work", vakalar: "Case studies", hepsi: "All projects", iletisim: "Contact",
-    ust: "Work", baslik: "My projects.\n*From* *idea* *to* *launch,* *all* *mine.*",
+    ust: "Work", baslik: "My projects.\n*From* *idea* *to* *launch.*",
     alt: (n) => `I've written up eight of them in detail; below are all ${n} projects I've made.`,
     vaka: "Case study", canli: "Live demo",
   },
   tr: {
     yerel: "Projeler", vakalar: "Vaka çalışmaları", hepsi: "Tüm projeler", iletisim: "İletişim",
-    ust: "Projeler", baslik: "Projelerim.\n*Fikirden* *yayına,* *hepsi* *benden.*",
+    ust: "Projeler", baslik: "Projelerim.\n*Fikirden* *yayına.*",
     alt: (n) => `Sekiz projemi ayrıntısıyla anlattım; altta yaptığım ${n} projenin tamamı var.`,
     vaka: "Vaka çalışması", canli: "Canlı demo",
   },

@@ -21,7 +21,7 @@ const FILM = PROJELER.filter((x) => x.tur === "film").length;
 const METIN = {
   en: {
     rakam: {
-      ust: "In numbers", baslik: "My work,\n*in* *numbers.*", alt: "Every number comes from real work; I didn't round up or inflate anything.",
+      ust: "In numbers", baslik: "My work,\n*in* *numbers.*", alt: "Numbers from real work.",
       liste: [
         [String(PROJELER.length), "projects", "Websites, apps, desktop software and films. I made every one of them myself.", "This site", "#0071e3"],
         ["166", "screens", "Pages I designed and coded for the ERP, the CRM and the agency panel.", "Karbon · Hidrojen · Oksijen", "#4d8bff"],
@@ -35,7 +35,7 @@ const METIN = {
   },
   tr: {
     rakam: {
-      ust: "Rakamlarla", baslik: "Yaptıklarım,\n*rakamlarla.*", alt: "Her rakam gerçek bir işten; yuvarlamadım, şişirmedim.",
+      ust: "Rakamlarla", baslik: "Yaptıklarım,\n*rakamlarla.*", alt: "Gerçek işlerden rakamlar.",
       liste: [
         [String(PROJELER.length), "proje", "Siteler, uygulamalar, masaüstü yazılımları ve filmler. Hepsini kendim yaptım.", "Bu site", "#0071e3"],
         ["166", "ekran", "ERP, CRM ve acente paneli için tasarlayıp kodladığım sayfalar.", "Karbon · Hidrojen · Oksijen", "#4d8bff"],
