@@ -1,0 +1,10 @@
+/* EKİP / TEAM */
+  Tasarım, kod, metin / Design, code, words: Emirhan Erdal
+  Konum / Location: İstanbul, Türkiye
+  İletişim / Contact: emirhanerdal49@gmail.com
+  LinkedIn: linkedin.com/in/emirhanerdal
+
+/* SİTE */
+  Yapı / Stack: React 19, Vite, Framer Motion, WebGL2
+  Barınma / Hosting: Vercel
+  Dil / Languages: English, Türkçe

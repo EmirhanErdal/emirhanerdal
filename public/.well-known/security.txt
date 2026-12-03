@@ -1,0 +1,7 @@
+# emirhanerdal.com güvenlik bildirimi / security disclosure
+# Bir açık bulduysanız lütfen önce bana yazın; düzeltip size teşekkür ederim.
+# Found a vulnerability? Please tell me first; I'll fix it and thank you.
+Contact: mailto:emirhanerdal49@gmail.com
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: tr, en
+Canonical: https://emirhanerdal.com/.well-known/security.txt

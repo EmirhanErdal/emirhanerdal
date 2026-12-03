@@ -1,0 +1,33 @@
+/* a-cihaz.css — gerçek cihaz fotoğrafları (Cihaz.jsx). Çerçeve üstte, ekran görüntüleri altta ve ekran alanına
+   birebir oturur. Ölçüler çerçeve görselinden ölçüldü: MacBook kırpılmış 3806×2297, ekranı (391, 56) 3024×1964;
+   iPhone 760×1558, ekranı (25, 17) 710×1525. */
+.a-cz { --yx: 0; position: relative; display: block; width: 100%; user-select: none; -webkit-user-select: none; }
+.a-cz-mac { aspect-ratio: 3806 / 2297; }
+.a-cz-tel { aspect-ratio: 760 / 1558; }
+.a-cz-cerceve { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
+.a-cz-ekran { position: absolute; z-index: 1; overflow: hidden; background: #000; }
+.a-cz-mac .a-cz-ekran { left: 10.2733%; top: 2.438%; width: 79.4535%; height: 85.5028%; }
+.a-cz-tel .a-cz-ekran { left: 3.29%; top: 1.09%; width: 93.29%; height: 97.82%; border-radius: 13.5% / 6.3%; }
+.a-cz-ekran img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; opacity: 0; transition: opacity 0.55s ease; }
+.a-cz.uyandi .a-cz-ekran img.secili { opacity: 1; }
+/* uyanış: ekran karanlıktan açılır; ilk açılışta biraz daha yavaş */
+.a-cz:not(.uyandi) .a-cz-ekran img { transition: none; }
+.a-cz.uyandi .a-cz-ekran { animation: a-cz-uyan 1.1s ease both; }
+@keyframes a-cz-uyan { from { filter: brightness(0.25); } to { filter: brightness(1); } }
+
+/* camın üstündeki yumuşak yansıma; imleçle çok az kayar */
+.a-cz-cam {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity 1.2s ease 0.4s;
+  background: linear-gradient(112deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.04) 28%, rgba(255, 255, 255, 0) 46%);
+  background-size: 140% 100%; background-position: calc(50% + var(--yx) * 18%) 0;
+}
+.a-cz.uyandi .a-cz-cam { opacity: 1; }
+
+/* MacBook'un altındaki yumuşak temas gölgesi */
+.a-cz-mac::after { content: ""; position: absolute; z-index: 0; left: 3%; right: 3%; bottom: -3%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0)); filter: blur(4px); }
+.a-cz-tel .a-cz-cerceve { filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.28)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .a-cz.uyandi .a-cz-ekran { animation: none; }
+  .a-cz-ekran img, .a-cz-cam { transition: none; }
+}

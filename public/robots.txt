@@ -1,0 +1,7 @@
+# Merhaba robot. Her yer açık; aradığın /wp-admin burada yok.
+# Hello robot. Everything is open; the /wp-admin you're looking for isn't here.
+User-agent: *
+Allow: /
+Disallow: /yakalandin.html
+
+Sitemap: https://emirhanerdal.com/sitemap.xml
