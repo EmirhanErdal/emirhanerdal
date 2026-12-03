@@ -1,5 +1,5 @@
 // Tuzak yolları: saldırı taramalarının denediği adresler (WordPress, .env, .git, phpMyAdmin, *.php, yedek dosyaları).
-// Yayında vercel.json "rewrites" bunları public/yakalandin.html'e çevirir; burada aynı kural geliştirme ve önizleme
+// Yayında vercel.json "rewrites" bunları public/yakalandin.html'e çevirir (cleanUrls açık olduğu için hedef "/yakalandin"); burada aynı kural geliştirme ve önizleme
 // sunucusu için (vite.config.js). İkisi tools/tuzak-dogrula.mjs ile karşılaştırılır; birini değiştirirsen ötekini de değiştir.
 export const TUZAK = new RegExp([
   String.raw`^/(?:wp-admin|wp-content|wp-includes|wordpress|admin|administrator|phpmyadmin|pma|myadmin|adminer|cgi-bin|vendor|actuator|console|debug|server-status|server-info|\.aws|\.ssh|\.vscode|\.idea|\.svn|\.hg)(?:/.*)?$`,

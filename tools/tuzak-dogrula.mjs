@@ -5,7 +5,7 @@ import { TUZAK } from "./tuzak.js";
 const npmKok = execSync("npm root -g").toString().trim();
 const { pathToRegexp } = createRequire(npmKok + "/vercel/package.json")("path-to-regexp-updated");
 const V = JSON.parse(fs.readFileSync(new URL("../vercel.json", import.meta.url), "utf8"));
-const kurallar = V.rewrites.filter((r) => r.destination === "/yakalandin.html").map((r) => pathToRegexp(r.source, [], { strict: true }));
+const kurallar = V.rewrites.filter((r) => r.destination === "/yakalandin").map((r) => pathToRegexp(r.source, [], { strict: true }));
 const yollar = ["/wp-admin", "/wp-admin/", "/wp-admin/setup.php", "/wp-login.php", "/wp-content/x", "/xmlrpc.php", "/.env", "/.env.local", "/.git", "/.git/config",
   "/.aws/credentials", "/.ssh/id_rsa", "/.htaccess", "/.DS_Store", "/admin", "/admin/login", "/administrator/index", "/phpmyadmin", "/phpmyadmin/", "/pma.php",
   "/index.php", "/a/b/shell.aspx", "/db.sql", "/backup.zip", "/site.tar.gz", "/cgi-bin/x", "/server-status", "/etc/passwd", "/config.json",

@@ -7,26 +7,26 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/wp-admin/:yol*", "destination": "/yakalandin.html" },
-    { "source": "/wp-login.php", "destination": "/yakalandin.html" },
-    { "source": "/wp-content/:yol*", "destination": "/yakalandin.html" },
-    { "source": "/wp-includes/:yol*", "destination": "/yakalandin.html" },
-    { "source": "/wordpress/:yol*", "destination": "/yakalandin.html" },
-    { "source": "/xmlrpc.php", "destination": "/yakalandin.html" },
-    { "source": "/(\\.env.*)", "destination": "/yakalandin.html" },
-    { "source": "/(\\.git.*)", "destination": "/yakalandin.html" },
-    { "source": "/(\\.aws|\\.ssh|\\.vscode|\\.idea|\\.svn|\\.hg)/:yol*", "destination": "/yakalandin.html" },
-    { "source": "/(\\.htaccess|\\.htpasswd|\\.DS_Store|\\.npmrc)", "destination": "/yakalandin.html" },
-    { "source": "/admin", "destination": "/yakalandin.html" },
-    { "source": "/admin/:yol*", "destination": "/yakalandin.html" },
-    { "source": "/administrator/:yol*", "destination": "/yakalandin.html" },
-    { "source": "/(phpmyadmin|pma|myadmin|adminer)/:yol*", "destination": "/yakalandin.html" },
-    { "source": "/(phpmyadmin|pma|myadmin|adminer)(\\.php)?", "destination": "/yakalandin.html" },
-    { "source": "/(.*)\\.(php|asp|aspx|jsp|cgi|sql|bak|old|sqlite|db)", "destination": "/yakalandin.html" },
-    { "source": "/(backup|backups|dump|db|database|site)\\.(zip|tar|tar\\.gz|gz|rar|7z)", "destination": "/yakalandin.html" },
-    { "source": "/(cgi-bin|vendor|actuator|console|debug|server-status|server-info)/:yol*", "destination": "/yakalandin.html" },
-    { "source": "/(server-status|server-info|etc/passwd|config\\.json|config\\.yml|docker-compose\\.yml)", "destination": "/yakalandin.html" },
-    { "source": "/((?!assets/).*)", "destination": "/index.html" }
+    { "source": "/wp-admin/:yol*", "destination": "/yakalandin" },
+    { "source": "/wp-login.php", "destination": "/yakalandin" },
+    { "source": "/wp-content/:yol*", "destination": "/yakalandin" },
+    { "source": "/wp-includes/:yol*", "destination": "/yakalandin" },
+    { "source": "/wordpress/:yol*", "destination": "/yakalandin" },
+    { "source": "/xmlrpc.php", "destination": "/yakalandin" },
+    { "source": "/(\\.env.*)", "destination": "/yakalandin" },
+    { "source": "/(\\.git.*)", "destination": "/yakalandin" },
+    { "source": "/(\\.aws|\\.ssh|\\.vscode|\\.idea|\\.svn|\\.hg)/:yol*", "destination": "/yakalandin" },
+    { "source": "/(\\.htaccess|\\.htpasswd|\\.DS_Store|\\.npmrc)", "destination": "/yakalandin" },
+    { "source": "/admin", "destination": "/yakalandin" },
+    { "source": "/admin/:yol*", "destination": "/yakalandin" },
+    { "source": "/administrator/:yol*", "destination": "/yakalandin" },
+    { "source": "/(phpmyadmin|pma|myadmin|adminer)/:yol*", "destination": "/yakalandin" },
+    { "source": "/(phpmyadmin|pma|myadmin|adminer)(\\.php)?", "destination": "/yakalandin" },
+    { "source": "/(.*)\\.(php|asp|aspx|jsp|cgi|sql|bak|old|sqlite|db)", "destination": "/yakalandin" },
+    { "source": "/(backup|backups|dump|db|database|site)\\.(zip|tar|tar\\.gz|gz|rar|7z)", "destination": "/yakalandin" },
+    { "source": "/(cgi-bin|vendor|actuator|console|debug|server-status|server-info)/:yol*", "destination": "/yakalandin" },
+    { "source": "/(server-status|server-info|etc/passwd|config\\.json|config\\.yml|docker-compose\\.yml)", "destination": "/yakalandin" },
+    { "source": "/((?!assets/).*)", "destination": "/" }
   ],
   "headers": [
     {
@@ -64,7 +64,7 @@
       ]
     },
     {
-      "source": "/yakalandin.html",
+      "source": "/yakalandin",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
         { "key": "Cache-Control", "value": "no-store" }
