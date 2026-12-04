@@ -33,8 +33,8 @@ const METIN = {
       liste: [
         { ad: "Interface", metin: "Fast, accessible screens with React and Next.js.", kanit: "perabayt.com · 13 languages", araclar: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Vite"] },
         { ad: "Backend & data", metin: ".NET and PostgreSQL; the rules live in the database.", kanit: "177 row-level security policies", araclar: ["ASP.NET Core", "C#", "PostgreSQL", "Supabase", "Node.js"] },
-        { ad: "Mobile", metin: "iOS and Android with Flutter, all the way to the store.", kanit: "2 apps · Google Play and App Store", araclar: ["Flutter", "Dart", "Kotlin", "Android", "React Native"] },
-        { ad: "AI & delivery", metin: "Tool-calling assistants with Claude; shipped through CI.", kanit: "Assistant with a kill switch and fallback", araclar: ["Claude", "Gemini", "GitHub Actions", "Docker", "Vercel"] },
+        { ad: "Mobile", metin: "iOS and Android with Flutter, all the way to the store.", kanit: "2 apps · Google Play and App Store", araclar: ["Flutter", "Dart", "PWA", "WPF"] },
+        { ad: "AI & delivery", metin: "Tool-calling assistants with Claude; shipped through CI.", kanit: "Assistant with a kill switch and fallback", araclar: ["Claude", "GitHub Actions", "Vercel"] },
       ],
     },
     yol: { ust: "Experience", baslik: "Where I've worked.\n*From* *intern* *to* *today.*", simdi: "Now", egitim: "Education" },
@@ -62,8 +62,8 @@ const METIN = {
       liste: [
         { ad: "Arayüz", metin: "React ve Next.js ile hızlı, erişilebilir ekranlar.", kanit: "perabayt.com · 13 dil", araclar: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Vite"] },
         { ad: "Sunucu ve veri", metin: ".NET ve PostgreSQL; kurallar veritabanında yaşar.", kanit: "177 satır düzeyi güvenlik kuralı", araclar: ["ASP.NET Core", "C#", "PostgreSQL", "Supabase", "Node.js"] },
-        { ad: "Mobil", metin: "Flutter ile iOS ve Android; mağazaya kadar.", kanit: "2 uygulama · Google Play ve App Store", araclar: ["Flutter", "Dart", "Kotlin", "Android", "React Native"] },
-        { ad: "Yapay zekâ ve yayın", metin: "Claude ile araç çağıran asistanlar; CI ile yayın.", kanit: "Kapatma anahtarlı, yedekli asistan", araclar: ["Claude", "Gemini", "GitHub Actions", "Docker", "Vercel"] },
+        { ad: "Mobil", metin: "Flutter ile iOS ve Android; mağazaya kadar.", kanit: "2 uygulama · Google Play ve App Store", araclar: ["Flutter", "Dart", "PWA", "WPF"] },
+        { ad: "Yapay zekâ ve yayın", metin: "Claude ile araç çağıran asistanlar; CI ile yayın.", kanit: "Kapatma anahtarlı, yedekli asistan", araclar: ["Claude", "GitHub Actions", "Vercel"] },
       ],
     },
     yol: { ust: "Deneyim", baslik: "Çalıştığım yerler.\n*Stajdan* *bugüne.*", simdi: "Şimdi", egitim: "Eğitim" },

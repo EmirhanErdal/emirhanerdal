@@ -298,6 +298,9 @@ a.a-kart:focus-visible { outline: 2px solid #0071e3; outline-offset: 3px; }
 .a-kart-kast i { width: 8px; height: 8px; border-radius: 50%; background: var(--renk); }
 .a-kart-ad { font-size: 21px; font-weight: 700; line-height: 1.15; letter-spacing: -0.022em; }
 .a-kart-metin { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; font-size: 14px; line-height: 1.45; color: var(--a-ikincil); }
+.a-kart-durum { margin-left: 4px; padding: 2px 8px; border-radius: 980px; background: var(--a-gri); font-size: 11px; font-weight: 600; color: var(--a-ucuncu); }
+.a-kart-durum.canli { background: rgba(48, 209, 88, 0.14); color: #1e8e3e; }
+html[data-tema="koyu"] .a-kart-durum.canli { color: #30d158; }
 .a-kart-alt { margin-top: auto; padding-top: 8px; }
 .a-kart-alt .a-bag { font-size: 14px; }
 .a-kart:hover .a-kart-alt .a-bag { text-decoration: underline; text-underline-offset: 0.18em; }

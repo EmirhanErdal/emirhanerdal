@@ -28,7 +28,7 @@ export const SAYFA = {
       etiket: "Résumé", indir: "Download PDF", yazdir: "Print", ozet: "Summary",
       ozetMetin: "Full-stack software engineer who designs, builds and ships complete products: interface, backend, database and mobile. Comfortable owning a product end to end, from data model to deploy.",
       deneyim: "Experience", projeler: "Selected projects", beceriler: "Skills", egitim: "Education", iletisim: "Contact",
-      beceriGrup: [["Languages", "TypeScript, JavaScript, C#, Dart, Python, SQL"], ["Web", "React, Next.js, Vite, Tailwind CSS, Ant Design, TanStack Query"], ["Backend & data", "ASP.NET Core, Entity Framework Core, Node.js, Supabase, PostgreSQL"], ["Mobile & desktop", "Flutter, PWA, WPF"], ["3D & film", "Three.js, WebGL, Blender, Remotion"], ["Infrastructure", "Git, Docker, GitHub Actions, Vercel"], ["AI", "Claude, Gemini, ChatGPT, Veo, Higgsfield, GitHub Copilot, Hugging Face, Ollama"]],
+      beceriGrup: [["Languages", "TypeScript, JavaScript, C#, Dart, Python, SQL"], ["Web", "React, Next.js, Vite, Tailwind CSS, Ant Design, TanStack Query"], ["Backend & data", "ASP.NET Core, Entity Framework Core, Node.js, Supabase, PostgreSQL"], ["Mobile & desktop", "Flutter, PWA, WPF"], ["3D & film", "Three.js, WebGL, Blender, Remotion"], ["Infrastructure", "Git, GitHub Actions, Vercel"], ["AI", "Claude API (tool calling)"]],
     },
     lab: {
       etiket: "Lab", baslik: "Small things, built properly.", metin: "Experiments that run right here in your browser. Play with them.",
@@ -71,7 +71,7 @@ export const SAYFA = {
       etiket: "Özgeçmiş", indir: "PDF indir", yazdir: "Yazdır", ozet: "Özet",
       ozetMetin: "Ürünleri baştan sona tasarlayan, geliştiren ve yayına alan Full-Stack Yazılım Mühendisi: arayüz, sunucu, veritabanı ve mobil. Veri modelinden yayına kadar bir ürünün tamamını üstlenir.",
       deneyim: "Deneyim", projeler: "Seçili projeler", beceriler: "Beceriler", egitim: "Eğitim", iletisim: "İletişim",
-      beceriGrup: [["Diller", "TypeScript, JavaScript, C#, Dart, Python, SQL"], ["Web", "React, Next.js, Vite, Tailwind CSS, Ant Design, TanStack Query"], ["Sunucu ve veri", "ASP.NET Core, Entity Framework Core, Node.js, Supabase, PostgreSQL"], ["Mobil ve masaüstü", "Flutter, PWA, WPF"], ["3B ve film", "Three.js, WebGL, Blender, Remotion"], ["Altyapı", "Git, Docker, GitHub Actions, Vercel"], ["Yapay zekâ", "Claude, Gemini, ChatGPT, Veo, Higgsfield, GitHub Copilot, Hugging Face, Ollama"]],
+      beceriGrup: [["Diller", "TypeScript, JavaScript, C#, Dart, Python, SQL"], ["Web", "React, Next.js, Vite, Tailwind CSS, Ant Design, TanStack Query"], ["Sunucu ve veri", "ASP.NET Core, Entity Framework Core, Node.js, Supabase, PostgreSQL"], ["Mobil ve masaüstü", "Flutter, PWA, WPF"], ["3B ve film", "Three.js, WebGL, Blender, Remotion"], ["Altyapı", "Git, GitHub Actions, Vercel"], ["Yapay zekâ", "Claude API (araç çağırma)"]],
     },
     lab: {
       etiket: "Lab", baslik: "Küçük şeyler, doğru yapılmış.", metin: "Tarayıcınızda burada çalışan deneyler. Oynayın.",

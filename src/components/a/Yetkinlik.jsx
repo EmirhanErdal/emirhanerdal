@@ -1,9 +1,9 @@
 import React, { useRef } from "react";
 import { Link } from "react-router-dom";
 import { siReact, siNextdotjs, siTypescript, siJavascript, siVite, siTailwindcss, siAntdesign, siReactquery, siLeaflet, siWebgl,
-  siDotnet, siNodedotjs, siPython, siPostgresql, siSupabase, siGit, siDocker, siGithubactions, siVercel, siTurborepo,
-  siFlutter, siDart, siKotlin, siAndroid, siOpenjdk, siCplusplus, siPwa, siUnity, siClaude, siGooglegemini, siGithubcopilot, siHuggingface, siOllama, siGoogle, siBlender, siThreedotjs } from "simple-icons";
-import { siOpenai, siCsharp, siSql, siWindows, siRemotion, higgsfieldResim } from "@/content/ekLogolar";
+  siDotnet, siNodedotjs, siPython, siPostgresql, siSupabase, siGit, siGithubactions, siVercel, siTurborepo,
+  siFlutter, siDart, siPwa, siClaude, siBlender, siThreedotjs } from "simple-icons";
+import { siCsharp, siSql, siWindows, siRemotion } from "@/content/ekLogolar";
 import { useDil, dilYolu } from "@/dil";
 import { BuyukBaslik, Yuksel, useImlec, kaydir, DisOk, Ok } from "@/components/a/parcalar";
 import karbonG from "@/assets/galeri/karbon/1.png?format=webp&w=1600";
@@ -24,7 +24,6 @@ const KILIT = "M12 1.5a5.5 5.5 0 0 0-5.5 5.5v3H5A1.5 1.5 0 0 0 3.5 11.5v10A1.5 1
 const siKilit = { path: KILIT, hex: "30D158" };
 // kartlardaki araçlar: logo + ad (logosu olmayanlar harf rozetiyle; araç kutusundaki listeyle aynı adlar)
 const a = (ad, s) => ({ ad, s });
-const g = (ad, resim) => ({ ad, resim });
 const KOK = "https://perabayt.github.io";
 
 const METIN = {
@@ -77,12 +76,9 @@ const KARTLAR = [
   { id: "guvenlik", renk: "#30d158", sinif: "koyu", araclar: [a("Row-level security", siKilit), a("PostgreSQL", siPostgresql), a("Supabase", siSupabase), a("SQL", siSql)] },
   { id: "veri", renk: "#16a34a", araclar: [a("C#", siCsharp), a("ASP.NET Core", siDotnet), a("Entity Framework Core", siDotnet),
     a("Node.js", siNodedotjs), a("Python", siPython), a("PostgreSQL", siPostgresql), a("Git", siGit), a("GitHub Actions", siGithubactions),
-    a("Docker", siDocker), a("Vercel", siVercel), a("Turborepo", siTurborepo)] },
-  { id: "mobil", renk: "#0891b2", araclar: [a("Flutter", siFlutter), a("Dart", siDart), a("React Native", siReact), a("Kotlin", siKotlin),
-    a("Android", siAndroid), a("Java", siOpenjdk), a("PWA", siPwa), a("WPF", siWindows), a("C++", siCplusplus), a("Unity", siUnity)] },
-  { id: "yz", renk: "#d97757", araclar: [a("Claude", siClaude), a("Gemini", siGooglegemini), a("ChatGPT", siOpenai),
-    a("Veo", siGoogle), g("Higgsfield", higgsfieldResim), a("GitHub Copilot", siGithubcopilot),
-    a("Hugging Face", siHuggingface), a("Ollama", siOllama)] },
+    a("Vercel", siVercel), a("Turborepo", siTurborepo)] },
+  { id: "mobil", renk: "#0891b2", araclar: [a("Flutter", siFlutter), a("Dart", siDart), a("PWA", siPwa), a("WPF", siWindows), a("C#", siCsharp)] },
+  { id: "yz", renk: "#d97757", araclar: [a("Claude API", siClaude)] },
   { id: "tasarim", renk: "#e8590c", sinif: "tam", araclar: [a("Blender", siBlender), a("Three.js", siThreedotjs), a("Remotion", siRemotion)] },
 ];
 
