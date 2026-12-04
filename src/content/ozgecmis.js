@@ -20,7 +20,7 @@ const vaka = (slug) => [`emirhanerdal.com/work/${slug}`, `https://emirhanerdal.c
 export const CV = {
   en: {
     unvan: "Full-Stack Software Engineer",
-    konum: "Istanbul, Türkiye · Open to relocation and remote",
+    konum: "Istanbul · Remote, hybrid or relocation (visa sponsorship) · 2 weeks' notice",
     basliklar: { ozet: "Summary", deneyim: "Experience", projeler: "Selected projects", beceriler: "Skills", egitim: "Education" },
     ozet: "Full-stack software engineer who designs, builds and ships complete products end to end: interface, backend, database and mobile. Strong in *React*, *TypeScript* and *Flutter*, with production experience in *.NET* and *PostgreSQL*. Built my company's two mobile apps on my own and published them on *Google Play and the App Store*; also designed and shipped ERP, CRM, retail and delivery systems.",
     deneyim: [
@@ -31,12 +31,12 @@ export const CV = {
         "Built the mobile app for the *Subcontractor Portal* at Yalova Shipyard.",
       ] },
       { rol: "IT Programmer", yer: "Anpa Gross", tarih: "Nov 2024 – Feb 2026", maddeler: [
-        "Improved ERP automations, automated warehouse-layout and goods-receipt processes, and trained users.",
+        "ERP and e-invoicing support for *15 stores* (*Logo*, *Mikro*, *MYS ERP*, *MWS*, *Veriban*); automated goods receipt.",
       ] },
       { rol: "Software Intern", yer: "Valentura Technology & Investment", tarih: "Feb 2024 – Sep 2024", maddeler: [
         "Built a location-based augmented-reality coin-collecting mobile app in *Unity* (*C#*); contributed to blockchain R&D.",
       ] },
-      { rol: "Web Developer Intern", yer: "AG Yapı", tarih: "Mar 2024 – Jun 2024", kisa: true },
+      { rol: "Freelance Web Developer", yer: "AG Yapı", tarih: "Mar 2024 – Jun 2024", kisa: true },
       { rol: "Software Intern", yer: "Netline Yazılım", tarih: "Sep 2023 – Feb 2024", kisa: true },
       { rol: "Software Intern", yer: "Pera Yönetim", tarih: "Jun 2023 – Sep 2023", kisa: true },
     ],
@@ -70,7 +70,7 @@ export const CV = {
   },
   tr: {
     unvan: "Full-Stack Yazılım Mühendisi",
-    konum: "İstanbul, Türkiye · Taşınmaya ve uzaktan çalışmaya açık",
+    konum: "İstanbul, Türkiye · Uzaktan, hibrit ve taşınmaya açık (vize sponsorluğu) · 2 hafta ihbar",
     basliklar: { ozet: "Özet", deneyim: "Deneyim", projeler: "Seçili projeler", beceriler: "Beceriler", egitim: "Eğitim" },
     ozet: "Ürünleri baştan sona tasarlayan, geliştiren ve yayına alan bir full-stack yazılım mühendisiyim: arayüz, sunucu, veritabanı ve mobil. *React*, *TypeScript* ve *Flutter*'da güçlüyüm; *.NET* ve *PostgreSQL* ile canlı ortam deneyimim var. Şirketimin iki mobil uygulamasını tek başıma yapıp *Google Play ve App Store*'da yayına aldım; ERP, CRM, market operasyonu ve eve teslim sistemlerini de tasarlayıp geliştirdim.",
     deneyim: [
@@ -81,12 +81,12 @@ export const CV = {
         "Yalova Tersanesi'nin *Taşeron Portalı* için mobil uygulamayı da geliştirdim.",
       ] },
       { rol: "Bilgi İşlem Programcısı", yer: "Anpa Gross", tarih: "Kas 2024 – Şub 2026", maddeler: [
-        "ERP otomasyonlarını iyileştirdim, depo düzeni ve mal kabulünü otomatikleştirdim, kullanıcı eğitimi verdim.",
+        "*15 mağazanın* ERP ve e-fatura desteğini verdim (*Logo*, *Mikro*, *MYS ERP*, *MWS*, *Veriban*): kullanıcı sorunlarını çözdüm, ERP otomasyonlarını iyileştirdim, depo düzeni ve mal kabulünü otomatikleştirdim, personele eğitim verdim.",
       ] },
       { rol: "Yazılım Stajyeri", yer: "Valentura Technology & Investment", tarih: "Şub 2024 – Eyl 2024", maddeler: [
         "*Unity* (*C#*) ile konuma dayalı, artırılmış gerçeklikli coin toplama oyunu geliştirdim; blokzincir Ar-Ge'sinde çalıştım.",
       ] },
-      { rol: "Web Geliştirici Stajyeri", yer: "AG Yapı", tarih: "Mar 2024 – Haz 2024", kisa: true },
+      { rol: "Serbest Web Geliştirici", yer: "AG Yapı", tarih: "Mar 2024 – Haz 2024", kisa: true },
       { rol: "Yazılım Stajyeri", yer: "Netline Yazılım", tarih: "Eyl 2023 – Şub 2024", kisa: true },
       { rol: "Yazılım Stajyeri", yer: "Pera Yönetim", tarih: "Haz 2023 – Eyl 2023", kisa: true },
     ],

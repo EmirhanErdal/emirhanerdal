@@ -42,7 +42,8 @@ const METIN = {
       ust: "In short", baslik: "For recruiters,\n*the* *essentials.*",
       egitim: ["Education", "B.Sc. Computer Engineering", "İnönü University · 2020 – 2024 · GPA 3.00 / 4.00"],
       dil: ["Languages", "English · upper intermediate (B2)", "Turkish · native", ["German · elementary (A2)", "work in progress"]],
-      calisma: ["How I can work", "Istanbul · GMT+3", "Full-time, on-site, hybrid or remote; open to relocation"],
+      calisma: ["How I can work", "Istanbul · GMT+3", "Full-time; on-site, hybrid or remote. Open to relocation with visa sponsorship. Two weeks' notice."],
+      arayis: ["What I'm looking for", "Mid-level engineer", "Full-stack, mobile (Flutter), frontend (React) or backend (.NET, Node.js, PostgreSQL) roles."],
     },
     ilke: "How do I work?\n*In* *four* *steps.*",
     arac: "The tools\n*I* *use* *every* *week.*",
@@ -71,7 +72,8 @@ const METIN = {
       ust: "Kısaca", baslik: "İşe alım için\n*bilmeniz* *gerekenler.*",
       egitim: ["Eğitim", "Bilgisayar Mühendisliği (Lisans)", "İnönü Üniversitesi · 2020 – 2024 · Ortalama 3,00 / 4,00"],
       dil: ["Diller", "İngilizce · ileri orta (B2)", "Türkçe · ana dil", ["Almanca · temel (A2)", "geliştiriyorum"]],
-      calisma: ["Çalışma şekli", "İstanbul · GMT+3", "Tam zamanlı; ofiste, hibrit ya da uzaktan; taşınmaya açığım"],
+      calisma: ["Çalışma şekli", "İstanbul · GMT+3", "Tam zamanlı; ofiste, hibrit ya da uzaktan. Vize sponsorluğuyla taşınmaya açığım. İki hafta ihbar süresi."],
+      arayis: ["Aradığım rol", "Mid-level mühendis", "Full-stack, mobil (Flutter), frontend (React) ya da backend (.NET, Node.js, PostgreSQL) rolleri."],
     },
     ilke: "Nasıl çalışırım?\n*Dört* *adımda.*",
     arac: "Her hafta kullandığım\n*araçlar.*",
@@ -198,7 +200,7 @@ const Hakkimda = () => {
       <section className="a-hk-kisa" aria-labelledby="a-hk-kisa-baslik">
         <BuyukBaslik id="a-hk-kisa-baslik" ust={t.kisa.ust} baslik={t.kisa.baslik} />
         <ul className="a-hk-kisa-izgara">
-          {[t.kisa.egitim, t.kisa.dil, t.kisa.calisma].map(([e, a, b, ek], i) => (
+          {[t.kisa.arayis, t.kisa.calisma, t.kisa.egitim, t.kisa.dil].map(([e, a, b, ek], i) => (
             <Yuksel as="li" key={e} gecikme={i * 0.08}>
               <small>{e}{ek ? <span className="a-hk-cip" title="Ich lerne noch!">{ek[1]}<Gulucuk /></span> : null}</small>
               <b>{a}</b>

@@ -155,19 +155,19 @@ export const METIN = {
 export const DENEYIM = {
   en: [
     { tarih: "2026 —", yer: "AKAR GROUP", rol: "Software Specialist", simdi: true, metin: "Developing ADS, the company's IFS-integrated ERP platform, in a three-person team. Built its mobile apps ADS Mobil and ADS Mobil (Ship) on my own in Flutter; live on Google Play and the App Store. I also built the mobile app for the subcontractor portal." },
-    { tarih: "2024 — 2026", yer: "Anpa Gross", rol: "IT Programmer", metin: "Improved ERP automations; automated warehouse layout and goods-receipt processes; ERP support and training." },
+    { tarih: "2024 — 2026", yer: "Anpa Gross", rol: "IT Programmer", metin: "ERP and e-invoicing support for 15 stores (Logo, Mikro, MYS ERP, MWS, Veriban): solved users' problems, improved ERP automations, automated warehouse layout and goods receipt, trained staff." },
     { tarih: "2024", yer: "Valentura Technology & Investment", rol: "Software Intern", metin: "Location-based augmented-reality coin-collecting mobile app (Unity, C#); blockchain R&D." },
-    { tarih: "2024", yer: "AG Yapı", rol: "Web Developer (Intern)" },
-    { tarih: "2023 — 2024", yer: "Netline Yazılım", rol: "Software Intern", metin: "Bug report analysis, release testing and documentation, user support." },
-    { tarih: "2023", yer: "Pera Yönetim", rol: "Software Intern" },
+    { tarih: "2024", yer: "AG Yapı", rol: "Freelance Web Developer", metin: "Paid project alongside my internship: brand identity, a digital catalogue and the company website." },
+    { tarih: "2023 — 2024", yer: "Netline Yazılım", rol: "Software Intern", metin: "Installed camera systems and network switches at factory sites; set up and delivered company computers." },
+    { tarih: "2023", yer: "Pera Yönetim", rol: "Software Intern", metin: "Built the company website; designed graphics and social media videos." },
   ],
   tr: [
     { tarih: "2026 —", yer: "AKAR GROUP", rol: "Yazılım Uzmanı", simdi: true, metin: "Şirketin IFS ile entegre ERP platformu ADS'yi üç kişilik ekipte geliştiriyorum. Mobil uygulamaları ADS Mobil ve ADS Mobil (Ship)'i Flutter ile tek başıma yaptım; Google Play ve App Store'da yayında. Taşeron firmaları için portalın mobil uygulamasını da geliştirdim." },
-    { tarih: "2024 — 2026", yer: "Anpa Gross", rol: "Bilgi İşlem Programcısı", metin: "ERP otomasyonlarının iyileştirilmesi; depo düzeni ve mal kabul süreçlerinin otomatikleştirilmesi; ERP desteği ve eğitimi." },
+    { tarih: "2024 — 2026", yer: "Anpa Gross", rol: "Bilgi İşlem Programcısı", metin: "15 mağazanın ERP ve e-fatura desteği (Logo, Mikro, MYS ERP, MWS, Veriban): kullanıcıların sorunlarını çözdüm, ERP otomasyonlarını iyileştirdim, depo düzeni ve mal kabulünü otomatikleştirdim, personele eğitim verdim." },
     { tarih: "2024", yer: "Valentura Technology & Investment", rol: "Yazılım Stajyeri", metin: "Konuma dayalı, artırılmış gerçeklikle coin toplama mobil uygulaması (Unity, C#); blokzincir Ar-Ge." },
-    { tarih: "2024", yer: "AG Yapı", rol: "Web Geliştirici (Stajyer)" },
-    { tarih: "2023 — 2024", yer: "Netline Yazılım", rol: "Yazılım Stajyeri", metin: "Hata bildirimlerinin analizi, sürümlerin test edilmesi ve belgelenmesi, kullanıcı desteği." },
-    { tarih: "2023", yer: "Pera Yönetim", rol: "Yazılım Stajyeri" },
+    { tarih: "2024", yer: "AG Yapı", rol: "Serbest Web Geliştirici", metin: "Stajımla birlikte ücretli bir iş: marka kimliği, dijital katalog ve şirketin web sitesi." },
+    { tarih: "2023 — 2024", yer: "Netline Yazılım", rol: "Yazılım Stajyeri", metin: "Fabrikalarda kamera sistemleri ve ağ anahtarları (switch) kurdum; şirket bilgisayarlarını kurup teslim ettim." },
+    { tarih: "2023", yer: "Pera Yönetim", rol: "Yazılım Stajyeri", metin: "Şirketin web sitesini yaptım; tasarımlar ve sosyal medya videoları hazırladım." },
   ],
   egitim: { en: { tarih: "2020 — 2024", yer: "İnönü University", rol: "B.Sc. Computer Engineering · GPA 3.00 / 4.00" }, tr: { tarih: "2020 — 2024", yer: "İnönü Üniversitesi", rol: "Bilgisayar Mühendisliği (Lisans) · Ortalama 3,00 / 4,00" } },
 };
