@@ -17,13 +17,13 @@ const METIN = {
   en: {
     yerel: "Work", vakalar: "Case studies", hepsi: "All projects", iletisim: "Contact",
     ust: "Work", baslik: "My projects.\n*From* *idea* *to* *launch.*",
-    alt: (n) => `I've written up eight of them in detail; below are all ${n} projects I've made.`,
+    alt: (n) => `Eight in-depth case studies, and all ${n} projects below.`,
     vaka: "Case study", canli: "Live demo",
   },
   tr: {
     yerel: "Projeler", vakalar: "Vaka çalışmaları", hepsi: "Tüm projeler", iletisim: "İletişim",
     ust: "Projeler", baslik: "Projelerim.\n*Fikirden* *yayına.*",
-    alt: (n) => `Sekiz projemi ayrıntısıyla anlattım; altta yaptığım ${n} projenin tamamı var.`,
+    alt: (n) => `Sekiz projenin ayrıntılı vaka çalışması; altta ${n} projenin tümü.`,
     vaka: "Vaka çalışması", canli: "Canlı demo",
   },
 };

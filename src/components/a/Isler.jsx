@@ -34,13 +34,13 @@ const METIN = {
     vaka: "Case study", canli: "Live demo", site: "Visit the site",
     uclu: {
       ust: "Karbon · Hidrojen · Oksijen",
-      baslik: "I built the software\n*for a travel company.*",
-      alt: "ERP, CRM and agency panel on one database; the booking site runs on the same data.",
+      baslik: "A travel company's\n*ERP, CRM and agency panel.*",
+      alt: "All three on one database; the booking site runs on the same data.",
       vakasi: "case study",
     },
     tp: {
       ust: "A travel start-up I'm a partner in",
-      cumle: ["I wrote the site, the agency panel,", "the CRM and the ERP."],
+      cumle: ["I develop the site, the agency panel,", "the CRM and the ERP."],
       rakam: [["300", "real tours"], ["4", "apps, one database"], ["90", "database tables"]],
     },
     hepsi: { ust: "Every project", baslik: () => "All\n*projects.*", alt: "Websites, apps, desktop software and films. Filter, search, open.", ara: "Search projects", yok: "Nothing matches that.", tumu: (n) => `Show all ${n}`, az: "Show fewer" },
@@ -53,13 +53,13 @@ const METIN = {
     vaka: "Vaka çalışması", canli: "Canlı demo", site: "Siteyi açın",
     uclu: {
       ust: "Karbon · Hidrojen · Oksijen",
-      baslik: "Bir turizm şirketinin\n*yazılımlarını geliştirdim.*",
-      alt: "ERP, CRM ve acente paneli tek veritabanında; satış sitesi de aynı veriden besleniyor.",
+      baslik: "Bir turizm şirketi için\n*ERP, CRM ve acente paneli.*",
+      alt: "Üçü tek veritabanında; satış sitesi de aynı veriden besleniyor.",
       vakasi: "vaka çalışması",
     },
     tp: {
       ust: "Ortağı olduğum seyahat girişimi",
-      cumle: ["Sitesini, acente panelini, CRM'ini ve ERP'sini", "ben yazdım."],
+      cumle: ["Sitesini, acente panelini, CRM'ini ve ERP'sini", "ben geliştiriyorum."],
       rakam: [["300", "gerçek tur"], ["4", "uygulama, tek veritabanı"], ["90", "veritabanı tablosu"]],
     },
     hepsi: { ust: "Tüm projeler", baslik: () => "Tüm\n*projeler.*", alt: "Siteler, uygulamalar, masaüstü yazılımları ve filmler. Süzün, arayın, açın.", ara: "Projelerde arayın", yok: "Bununla eşleşen bir proje yok.", tumu: (n) => `${n} projenin hepsini gösterin`, az: "Daha az gösterin" },
@@ -97,11 +97,11 @@ const useEkranda = (ref, esik = 0.25) => {
 // ------------------------------------------------------------------ Karbon · Hidrojen · Oksijen
 const UCLU = [
   { slug: "karbon", ad: "Karbon", renk: "#d23f66", g: karbonM, rol: ["ERP", "ERP"],
-    cumle: ["I built finance, purchasing and operations on a double-entry ledger that always balances.", "Finans, satın alma ve operasyonu, her zaman denk duran çift taraflı bir defterin üzerine kurdum."] },
+    cumle: ["Finance, purchasing and operations on a double-entry ledger that always balances.", "Finans, satın alma ve operasyon, her zaman denk duran çift taraflı bir defterin üzerinde."] },
   { slug: "hidrojen", ad: "Hidrojen", renk: "#4cc04a", g: hidrojenM, rol: ["CRM", "CRM"],
-    cumle: ["I turned every enquiry into a deal, and every won deal into a booking in one click.", "Her talebi bir fırsata, kazanılan fırsatı tek tıkla rezervasyona dönüştürdüm."] },
+    cumle: ["Every enquiry becomes a deal, and every won deal a booking in one click.", "Her talep bir fırsata, kazanılan fırsat tek tıkla rezervasyona dönüşüyor."] },
   { slug: "oksijen", ad: "Oksijen", renk: "#4d8bff", g: oksijenM, rol: ["Agency panel", "Acente paneli"],
-    cumle: ["I built a four-language panel where partner agencies request, quote, collect and book.", "İş ortağı acenteler için dört dilli bir panel yaptım: talep, teklif, tahsilat, rezervasyon."] },
+    cumle: ["A four-language panel where partner agencies request, quote, collect and book.", "İş ortağı acenteler için dört dilli bir panel: talep, teklif, tahsilat, rezervasyon."] },
 ];
 const UCLU_G = UCLU.map((x) => x.g);
 const TP_G = [tourpigoM];
@@ -194,20 +194,20 @@ const DisBag = ({ href, t }) => (href ? <a href={href} target="_blank" rel="noop
 
 const KARO = {
   en: {
-    peramar: ["I built one store app for every role.", "Owner, aisle, warehouse, driver, auditor: each sees only their own work."],
-    "pera-online": ["I built an ordering system from basket to doorstep.", "Four apps, one order: customer, picker, courier and store."],
-    perasistan: ["I wrote a Windows assistant you talk to.", "It runs Outlook, Excel, PDFs and windows by voice. 333 commands; it asks before anything risky."],
-    lcd: ["I built the concierge association's site.", "Rotatable 3D golden keys, a map-based concierge finder and city guides."],
-    perart: ["I build 3D models from floor plans.", "Isometric, to scale, from plans and satellite images. They rotate in your browser."],
-    perabayt: ["I built a studio website in 13 languages.", "416 pages; I prerendered every one for speed and search."],
+    peramar: ["One store app for every role.", "Owner, aisle, warehouse, driver, auditor: each sees only their own work."],
+    "pera-online": ["An ordering system from basket to doorstep.", "Four apps, one order: customer, picker, courier and store."],
+    perasistan: ["A Windows assistant you talk to.", "It runs Outlook, Excel, PDFs and windows by voice. 333 commands; it asks before anything risky."],
+    lcd: ["A website for a concierge association.", "Rotatable 3D golden keys, a map-based concierge finder and city guides."],
+    perart: ["3D models from floor plans.", "Isometric, to scale, from plans and satellite images. They rotate in your browser."],
+    perabayt: ["A studio website in 13 languages.", "416 pages, every one prerendered for speed and search."],
   },
   tr: {
-    peramar: ["Her rol için tek bir mağaza uygulaması yaptım.", "Patron, reyon, depo, şoför, denetçi: her biri yalnız kendi işini görüyor."],
-    "pera-online": ["Sepetten kapıya bir sipariş sistemi kurdum.", "Dört uygulama, tek sipariş: müşteri, toplayıcı, kurye ve mağaza."],
-    perasistan: ["Sesle çalışan bir Windows asistanı yazdım.", "Outlook, Excel, PDF ve pencereleri yönetiyor. 333 komutu var; riskli bir işte önce soruyor."],
-    lcd: ["Konsiyerj derneğinin sitesini yaptım.", "Döndürülebilen 3B altın anahtarlar, harita üzerinde konsiyerj rehberi ve şehir rehberleri."],
-    perart: ["Plandan 3B maketler kuruyorum.", "Plandan ve uydu görüntüsünden ölçekli izometrik maketler; tarayıcınızda dönüyor."],
-    perabayt: ["13 dilli bir stüdyo sitesi yaptım.", "416 sayfa; hız ve arama için hepsini önceden ürettim."],
+    peramar: ["Her rol için tek bir mağaza uygulaması.", "Patron, reyon, depo, şoför, denetçi: her biri yalnız kendi işini görüyor."],
+    "pera-online": ["Sepetten kapıya bir sipariş sistemi.", "Dört uygulama, tek sipariş: müşteri, toplayıcı, kurye ve mağaza."],
+    perasistan: ["Sesle çalışan bir Windows asistanı.", "Outlook, Excel, PDF ve pencereleri yönetiyor. 333 komutu var; riskli bir işte önce soruyor."],
+    lcd: ["Bir konsiyerj derneğinin sitesi.", "Döndürülebilen 3B altın anahtarlar, harita üzerinde konsiyerj rehberi ve şehir rehberleri."],
+    perart: ["Plandan 3B maketler.", "Plandan ve uydu görüntüsünden ölçekli izometrik maketler; tarayıcınızda dönüyor."],
+    perabayt: ["13 dilli bir stüdyo sitesi.", "416 sayfa; hız ve arama için hepsi önceden üretiliyor."],
   },
 };
 const SELAMLAR = ["Merhaba", "Hello", "Bonjour", "Hallo", "Hola", "你好", "नमस्ते", "مرحبا", "Olá", "Привет", "こんにちは", "Ciao", "안녕하세요"];

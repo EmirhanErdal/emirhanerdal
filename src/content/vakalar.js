@@ -207,16 +207,16 @@ export const MANSET = {
   ants: { en: "Six agents.\n*One* *desktop.*", tr: "Altı ajan.\n*Tek* *masaüstü.*" },
   "pc-audit": { en: "Reads everything.\n*Changes* *nothing.*", tr: "Her şeyi okur.\n*Hiçbir* *şeye* *dokunmaz.*" },
 };
-// İşler sayfasındaki karolarda görünen, benim ağzımdan iki satır (vaka sayfasının manşeti MANSET'te kalır)
+// İşler sayfasındaki karolarda görünen, ürünü anlatan iki satır (vaka sayfasının manşeti MANSET'te kalır)
 export const KART = {
-  karbon: { en: "I wrote an ERP.\n*I* *built* *its* *finance* *on* *double-entry.*", tr: "Bir ERP yazdım.\n*Finansını* *çift* *taraflı* *deftere* *kurdum.*" },
-  hidrojen: { en: "I wrote a CRM.\n*I* *made* *every* *enquiry* *one* *click* *from* *a* *booking.*", tr: "Bir CRM yazdım.\n*Talebi* *tek* *tıkla* *rezervasyona* *çevirdim.*" },
-  oksijen: { en: "I built the agency panel.\n*I* *put* *four* *languages* *in* *one* *cockpit.*", tr: "Acente panelini yazdım.\n*Dört* *dili* *tek* *kokpitte* *topladım.*" },
-  tourpigo: { en: "We started a travel company.\n*I* *wrote* *its* *software.*", tr: "Bir seyahat girişimi kurduk.\n*Yazılımını* *ben* *yazdım.*" },
-  peramar: { en: "I built a store app.\n*I* *gave* *every* *role* *its* *own* *screen.*", tr: "Bir mağaza uygulaması yaptım.\n*Her* *role* *kendi* *ekranını* *verdim.*" },
-  "pera-online": { en: "I built an ordering system.\n*I* *joined* *four* *apps* *around* *one* *order.*", tr: "Bir sipariş sistemi kurdum.\n*Dört* *uygulamayı* *tek* *siparişte* *buluşturdum.*" },
-  "denetim-cebi": { en: "I made it for field auditors.\n*I* *made* *it* *save* *even* *without* *signal.*", tr: "Saha denetçileri için yaptım.\n*Sinyal* *yokken* *de* *kaydetmesini* *sağladım.*" },
-  ants: { en: "I wrote six autonomous agents.\n*I* *run* *them* *all* *on* *one* *desktop.*", tr: "Altı otonom ajan yazdım.\n*Hepsini* *tek* *masaüstünde* *çalıştırdım.*" },
+  karbon: { en: "An ERP.\n*Finance* *on* *double-entry.*", tr: "Bir ERP.\n*Finansı* *çift* *taraflı* *defterde.*" },
+  hidrojen: { en: "A CRM.\n*Every* *enquiry* *one* *click* *from* *a* *booking.*", tr: "Bir CRM.\n*Talep* *tek* *tıkla* *rezervasyona* *dönüşür.*" },
+  oksijen: { en: "An agency panel.\n*Four* *languages,* *one* *cockpit.*", tr: "Bir acente paneli.\n*Dört* *dil,* *tek* *kokpit.*" },
+  tourpigo: { en: "A travel start-up.\n*Site,* *panel,* *CRM* *and* *ERP* *on* *one* *database.*", tr: "Bir seyahat girişimi.\n*Site,* *panel,* *CRM* *ve* *ERP* *tek* *veritabanında.*" },
+  peramar: { en: "A store app.\n*Every* *role* *gets* *its* *own* *screen.*", tr: "Bir mağaza uygulaması.\n*Her* *role* *kendi* *ekranı.*" },
+  "pera-online": { en: "An ordering system.\n*Four* *apps* *around* *one* *order.*", tr: "Bir sipariş sistemi.\n*Dört* *uygulama* *tek* *siparişte* *buluşur.*" },
+  "denetim-cebi": { en: "For field auditors.\n*Saves* *even* *without* *signal.*", tr: "Saha denetçileri için.\n*Sinyal* *yokken* *de* *kaydeder.*" },
+  ants: { en: "Six autonomous agents.\n*All* *on* *one* *desktop.*", tr: "Altı otonom ajan.\n*Hepsi* *tek* *masaüstünde.*" },
 };
 // İşler sayfasında ve vaka sırasında öne çıkan vakalar (PC Audit yalnız "Hepsi" listesinde durur)
 export const ONE_CIKAN = ["karbon", "hidrojen", "oksijen", "tourpigo", "peramar", "pera-online", "denetim-cebi", "ants"];

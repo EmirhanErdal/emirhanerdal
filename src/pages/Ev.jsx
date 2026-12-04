@@ -21,28 +21,28 @@ const FILM = PROJELER.filter((x) => x.tur === "film").length;
 const METIN = {
   en: {
     rakam: {
-      ust: "In numbers", baslik: "My work,\n*in* *numbers.*", alt: "Numbers from real work.",
+      ust: "In numbers", baslik: "The work,\n*in* *numbers.*", alt: "Numbers from real work.",
       liste: [
-        [String(PROJELER.length), "projects", "Websites, apps, desktop software and films. I made every one of them myself.", "This site", "#0071e3"],
-        ["166", "screens", "Pages I designed and coded for the ERP, the CRM and the agency panel.", "Karbon · Hidrojen · Oksijen", "#4d8bff"],
-        ["4", "apps, one database", "I connected the ERP, the CRM, the agency panel and the booking site to the same data.", "Karbon · Hidrojen · Oksijen", "#d23f66"],
-        ["416", "pages in 13 languages", "I prerendered every one of them for speed and search.", "perabayt.com", "#5d8a00"],
-        ["90", "database tables", "I protected them with 177 row-level security policies. One schema, four apps.", "tourpigo", "#ff7300"],
-        [String(FILM), "films", "Brand, ad and launch films; I took each one from script to final cut.", "Films", "#8a6cff"],
+        [String(PROJELER.length), "projects", "Websites, apps, desktop software and films.", "This site", "#0071e3"],
+        ["166", "screens", "Across the ERP, the CRM and the agency panel, from design to code.", "Karbon · Hidrojen · Oksijen", "#4d8bff"],
+        ["4", "apps, one database", "The ERP, the CRM, the agency panel and the booking site run on the same data.", "Karbon · Hidrojen · Oksijen", "#d23f66"],
+        ["416", "pages in 13 languages", "Every one prerendered for speed and search.", "perabayt.com", "#5d8a00"],
+        ["90", "database tables", "Guarded by 177 row-level security policies. One schema, four apps.", "tourpigo", "#ff7300"],
+        [String(FILM), "films", "Brand, ad and launch films, from script to final cut.", "Films", "#8a6cff"],
       ],
     },
     dy: { ust: "Experience", baslik: "Where have I worked?\n*From* *internship* *to* *today.*", alt: "Six years, seven chapters. Scroll slowly.", simdi: "Now", egitim: "Education" },
   },
   tr: {
     rakam: {
-      ust: "Rakamlarla", baslik: "Yaptıklarım,\n*rakamlarla.*", alt: "Gerçek işlerden rakamlar.",
+      ust: "Rakamlarla", baslik: "Projeler,\n*rakamlarla.*", alt: "Gerçek işlerden rakamlar.",
       liste: [
-        [String(PROJELER.length), "proje", "Siteler, uygulamalar, masaüstü yazılımları ve filmler. Hepsini kendim yaptım.", "Bu site", "#0071e3"],
-        ["166", "ekran", "ERP, CRM ve acente paneli için tasarlayıp kodladığım sayfalar.", "Karbon · Hidrojen · Oksijen", "#4d8bff"],
-        ["4", "uygulama, tek veritabanı", "ERP'yi, CRM'i, acente panelini ve satış sitesini aynı veriye bağladım.", "Karbon · Hidrojen · Oksijen", "#d23f66"],
-        ["416", "sayfa, 13 dilde", "Hız ve arama için hepsini önceden ürettim.", "perabayt.com", "#5d8a00"],
-        ["90", "veritabanı tablosu", "Hepsini 177 satır düzeyi güvenlik kuralıyla korudum. Tek şema, dört uygulama.", "tourpigo", "#ff7300"],
-        [String(FILM), "film", "Marka, reklam ve tanıtım filmleri; her birini senaryodan son kurguya kendim götürdüm.", "Filmler", "#8a6cff"],
+        [String(PROJELER.length), "proje", "Siteler, uygulamalar, masaüstü yazılımları ve filmler.", "Bu site", "#0071e3"],
+        ["166", "ekran", "ERP, CRM ve acente panelinde; tasarımdan koda.", "Karbon · Hidrojen · Oksijen", "#4d8bff"],
+        ["4", "uygulama, tek veritabanı", "ERP, CRM, acente paneli ve satış sitesi aynı veriyle çalışıyor.", "Karbon · Hidrojen · Oksijen", "#d23f66"],
+        ["416", "sayfa, 13 dilde", "Hız ve arama için hepsi önceden üretiliyor.", "perabayt.com", "#5d8a00"],
+        ["90", "veritabanı tablosu", "177 satır düzeyi güvenlik kuralıyla korunuyor. Tek şema, dört uygulama.", "tourpigo", "#ff7300"],
+        [String(FILM), "film", "Marka, reklam ve tanıtım filmleri; senaryodan son kurguya.", "Filmler", "#8a6cff"],
       ],
     },
     dy: { ust: "Deneyim", baslik: "Nerelerde çalıştım?\n*Stajdan* *bugüne.*", alt: "Altı yıl, yedi durak. Yavaş kaydırın.", simdi: "Şimdi", egitim: "Eğitim" },
