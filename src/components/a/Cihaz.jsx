@@ -50,11 +50,11 @@ const Cihaz = ({ tur = "mac", gorseller, indeks = 0, gecikme = 0, onAcik, renk =
     <span ref={kap} className={`a-cz a-cz-${tur}${uyandi ? " uyandi" : ""} ${className}`}>
       <span className="a-cz-ekran">
         {gorseller.map((g, i) => (
-          <img key={g} src={g} alt="" className={i === indeks ? "secili" : ""} decoding="async" loading={i === 0 ? "eager" : "lazy"} draggable="false" />
+          <img key={g} src={g} alt="" className={i === indeks ? "secili" : ""} decoding="async" loading="lazy" draggable="false" />
         ))}
         <i className="a-cz-cam" aria-hidden="true" />
       </span>
-      <img className="a-cz-cerceve" src={cerceve} alt="" draggable="false" />
+      <img className="a-cz-cerceve" src={cerceve} alt="" loading="lazy" decoding="async" draggable="false" />
     </span>
   );
 };

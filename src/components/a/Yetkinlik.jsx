@@ -96,7 +96,7 @@ const Logo = ({ s }) => {
 };
 const Arac = ({ x }) => (
   <li>
-    {x.s ? <Logo s={x.s} /> : <img src={x.resim} alt="" />}
+    {x.s ? <Logo s={x.s} /> : <img src={x.resim} alt="" loading="lazy" />}
     {x.ad}
   </li>
 );

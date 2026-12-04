@@ -39,10 +39,11 @@ html[data-tema="koyu"] .a-hero-alt { color: var(--a-ikincil); }
 .a-hero-portre {
   position: absolute; z-index: 1; inset-inline-end: 5%; bottom: 0; height: var(--pb); aspect-ratio: 1610 / 1700;
   transform-origin: 50% 100%; pointer-events: none;
-  opacity: 0; animation: a-portre 1.4s var(--a-yay) 0.3s forwards;
+  animation: a-portre 1.4s var(--a-yay) 0.1s both;
 }
 .a-hero-portre .pb-portre { height: 100%; -webkit-mask-image: none; mask-image: none; }
-@keyframes a-portre { from { opacity: 0; translate: 0 60px; } to { opacity: 1; translate: 0 0; } }
+/* only a slide, no fade: the portrait is the largest element, a fade would delay its first paint (LCP) */
+@keyframes a-portre { from { translate: 0 60px; } to { translate: 0 0; } }
 
 @media (max-width: 1023px) and (min-width: 834px) {
   .a-hero-yazi { width: 62%; }
@@ -57,7 +58,7 @@ html[data-tema="koyu"] .a-hero-alt { color: var(--a-ikincil); }
   .a-hero-alt { font-size: 16px; }
   .a-hero-portre { inset-inline-end: auto; left: 50%; height: 62%; translate: -50% 0; animation-name: a-portre-orta; }
 }
-@keyframes a-portre-orta { from { opacity: 0; translate: -50% 60px; } to { opacity: 1; translate: -50% 0; } }
+@keyframes a-portre-orta { from { translate: -50% 60px; } to { translate: -50% 0; } }
 @media (prefers-reduced-motion: reduce) {
   .a-hero-unvan, .a-hero-baslik, .a-hero-alt, .a-hero-portre { opacity: 1; animation: none; }
 }

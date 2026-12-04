@@ -10,6 +10,9 @@ import "@/styles/portre.css";
 
 const TABAN = "/portre/govde.webp";
 const GOVDE = "/portre/govde_alt.webp";
+// smaller copies for phones; must match the preload in index.html
+export const TABAN_SRCSET = "/portre/govde-640.webp 640w, /portre/govde-960.webp 960w, /portre/govde.webp 1610w";
+export const TABAN_SIZES = "(max-width: 833px) 70vw, 45vw";
 
 const PortreBakis = ({ alt, className = "", onKare = null }) => {
   const azHareket = usePrefersReducedMotion();
@@ -23,18 +26,42 @@ const PortreBakis = ({ alt, className = "", onKare = null }) => {
     let durdur = null;
     let iptal = false;
     const mobil = window.matchMedia("(pointer: coarse)").matches;
-    import("./portreMotoru").then(({ portreBaslat }) => {
-      if (!iptal) durdur = portreBaslat({ kap: basRef.current, tuval: tuvalRef.current, mobil, onKare: (t) => kareRef.current?.(t) });
-    });
-    return () => { iptal = true; durdur?.(); };
+    // The live head streams a few MB of pose frames. Keep it off the critical path: start only after the page has
+    // loaded and the visitor interacts (or the page sits idle for a moment); never on Save-Data or 2G/3G links.
+    const ag = navigator.connection;
+    if (ag?.saveData || /(^|-)?(2g|3g)$/.test(ag?.effectiveType || "")) return undefined;
+    const olaylar = ["pointermove", "pointerdown", "touchstart", "scroll", "keydown"];
+    let zaman = 0;
+    const basla = () => {
+      clearTimeout(zaman);
+      olaylar.forEach((o) => window.removeEventListener(o, basla));
+      window.removeEventListener("load", hazir);
+      if (iptal) return;
+      import("./portreMotoru").then(({ portreBaslat }) => {
+        if (!iptal) durdur = portreBaslat({ kap: basRef.current, tuval: tuvalRef.current, mobil, onKare: (t) => kareRef.current?.(t) });
+      });
+    };
+    function hazir() {
+      olaylar.forEach((o) => window.addEventListener(o, basla, { once: true, passive: true }));
+      zaman = setTimeout(basla, mobil ? 4000 : 2500);
+    }
+    if (document.readyState === "complete") hazir();
+    else window.addEventListener("load", hazir, { once: true });
+    return () => {
+      iptal = true;
+      clearTimeout(zaman);
+      olaylar.forEach((o) => window.removeEventListener(o, basla));
+      window.removeEventListener("load", hazir);
+      durdur?.();
+    };
   }, [azHareket]);
 
   return (
     <div className={`pb-portre ${className}`}>
-      <img src={TABAN} width={1610} height={1700} alt={alt} className="pb-taban" fetchPriority="high" decoding="async" />
+      <img src={TABAN} srcSet={TABAN_SRCSET} sizes={TABAN_SIZES} width={1610} height={1700} alt={alt} className="pb-taban" fetchPriority="high" decoding="async" />
       {!azHareket && (
         <>
-          <img src={GOVDE} width={1610} height={1700} alt="" aria-hidden="true" className="pb-govde" decoding="async" />
+          <img src={GOVDE} width={1610} height={1700} alt="" aria-hidden="true" className="pb-govde" decoding="async" fetchPriority="low" />
           <div ref={basRef} className="pb-bas">
             <canvas ref={tuvalRef} className="pb-tuval" aria-hidden="true" />
           </div>
