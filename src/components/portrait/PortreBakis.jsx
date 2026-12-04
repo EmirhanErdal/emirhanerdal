@@ -8,12 +8,12 @@ import "@/styles/portre.css";
 // Altta her zaman tam taban <img> durur: yüklenirken ve azaltılmış hareket tercihinde görünen odur, alt metni de
 // taşır. Motor hazır olunca onun yerine başı saydam gövde tabanı geçer, baş tuvali fotoğraf karesinin yerine oturur.
 
-const TABAN = "/portre/portre.webp";
+const TABAN = "/portre/ben.webp";
 // Live head is switched off for now: the site shows the static Flow photo only.
 const CANLI = false;
 const GOVDE = "/portre/govde_alt.webp";
 // smaller copies for phones; must match the preload in index.html
-export const TABAN_SRCSET = "/portre/portre-640.webp 640w, /portre/portre-960.webp 960w, /portre/portre.webp 1610w";
+export const TABAN_SRCSET = "/portre/ben-640.webp 640w, /portre/ben-960.webp 960w, /portre/ben.webp 1610w";
 export const TABAN_SIZES = "(max-width: 833px) 70vw, 45vw";
 
 const PortreBakis = ({ alt, className = "", onKare = null }) => {
