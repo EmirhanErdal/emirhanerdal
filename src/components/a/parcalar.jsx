@@ -1,6 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import React, { useEffect, useRef, useState } from "react";
 import "@/styles/a.css";
+import "@/styles/a-dokunma.css";
 
 // Apple dilinin küçük ortak parçaları.
 export const DisOk = () => <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" /></svg>;

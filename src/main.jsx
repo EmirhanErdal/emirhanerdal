@@ -40,5 +40,12 @@ const uygulama = (
     </BrowserRouter>
   </React.StrictMode>
 );
-if (kok.hasChildNodes()) hydrateRoot(kok, uygulama);
-else createRoot(kok).render(uygulama);
+// Unknown addresses are rewritten to the prerendered home page (vercel.json); hydrating the 404 page onto that
+// markup would be a mismatch (React error 418), so a page prerendered for another path is rendered fresh instead.
+const yol = location.pathname.replace(/\/+$/, "") || "/";
+const cizilen = kok.dataset.yol;
+if (kok.hasChildNodes() && (!cizilen || cizilen === yol)) hydrateRoot(kok, uygulama);
+else {
+  kok.replaceChildren();
+  createRoot(kok).render(uygulama);
+}
