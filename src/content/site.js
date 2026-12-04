@@ -8,7 +8,7 @@ import tourpigo from "@/assets/work/tourpigo.png?format=webp&w=1600";
 import peramar from "@/assets/work/peramar.jpg?format=webp&w=1600";
 import peraOnline from "@/assets/work/pera-online.png?format=webp&w=1600";
 import ants from "@/assets/work/ants.png?format=webp&w=1600";
-import denetim from "@/assets/work/denetim-cebi.jpg?format=webp&w=1600";
+import denetim from "@/assets/projeler/denetim-cebi.jpg?format=webp&w=1600";
 
 export const ILETISIM = {
   eposta: "emirhanerdal49@gmail.com",
