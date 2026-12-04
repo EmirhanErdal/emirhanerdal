@@ -8,10 +8,12 @@ import "@/styles/portre.css";
 // Altta her zaman tam taban <img> durur: yüklenirken ve azaltılmış hareket tercihinde görünen odur, alt metni de
 // taşır. Motor hazır olunca onun yerine başı saydam gövde tabanı geçer, baş tuvali fotoğraf karesinin yerine oturur.
 
-const TABAN = "/portre/govde.webp";
+const TABAN = "/portre/foto.webp";
+// Live head is switched off for now: the site shows the static Flow photo only.
+const CANLI = false;
 const GOVDE = "/portre/govde_alt.webp";
 // smaller copies for phones; must match the preload in index.html
-export const TABAN_SRCSET = "/portre/govde-640.webp 640w, /portre/govde-960.webp 960w, /portre/govde.webp 1610w";
+export const TABAN_SRCSET = "/portre/foto-640.webp 640w, /portre/foto-960.webp 960w, /portre/foto.webp 1610w";
 export const TABAN_SIZES = "(max-width: 833px) 70vw, 45vw";
 
 const PortreBakis = ({ alt, className = "", onKare = null }) => {
@@ -22,7 +24,7 @@ const PortreBakis = ({ alt, className = "", onKare = null }) => {
   useEffect(() => { kareRef.current = onKare; }, [onKare]);
 
   useEffect(() => {
-    if (azHareket || !basRef.current || !tuvalRef.current) return undefined;
+    if (!CANLI || azHareket || !basRef.current || !tuvalRef.current) return undefined;
     let durdur = null;
     let iptal = false;
     const mobil = window.matchMedia("(pointer: coarse)").matches;
@@ -59,7 +61,7 @@ const PortreBakis = ({ alt, className = "", onKare = null }) => {
   return (
     <div className={`pb-portre ${className}`}>
       <img src={TABAN} srcSet={TABAN_SRCSET} sizes={TABAN_SIZES} width={1610} height={1700} alt={alt} className="pb-taban" fetchPriority="high" decoding="async" />
-      {!azHareket && (
+      {CANLI && !azHareket && (
         <>
           <img src={GOVDE} width={1610} height={1700} alt="" aria-hidden="true" className="pb-govde" decoding="async" fetchPriority="low" />
           <div ref={basRef} className="pb-bas">
