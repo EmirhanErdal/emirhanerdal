@@ -152,7 +152,6 @@ const MenuCubugu = () => {
       </button>
       {oge(<><span>LinkedIn</span><small>↗</small></>, { href: ILETISIM.linkedin, target: "_blank", rel: "noopener", onClick: () => setAcik(null) })}
       {oge(<><span>GitHub</span><small>↗</small></>, { href: ILETISIM.github, target: "_blank", rel: "noopener", onClick: () => setAcik(null) })}
-      {oge(<><span>Instagram</span><small>↗</small></>, { href: ILETISIM.instagram, target: "_blank", rel: "noopener", onClick: () => setAcik(null) })}
       <hr />
       <button type="button" role="menuitemcheckbox" aria-checked={koyu} tabIndex={-1} onClick={() => { temaYap(!koyu); setAcik(null); }}>
         <span>{t.koyu}</span>

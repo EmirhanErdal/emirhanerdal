@@ -2,6 +2,7 @@ import React, { Suspense, lazy, useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { DilBaglam } from "@/dil";
 import { METIN } from "@/content/site";
+import { sayfaBilgisi, SITE } from "@/seo";
 import { Ust, Alt } from "@/components/Kabuk";
 import Ev from "@/pages/Ev";
 import "@/styles/sayfalar.css";
@@ -18,6 +19,20 @@ const Yok = lazy(() => import("@/pages/Yok"));
 const Sayfa = ({ dil }) => {
   const { pathname, hash } = useLocation();
   useEffect(() => { document.documentElement.lang = dil; }, [dil]);
+  // keep the head in step with client-side navigation (the prerendered HTML already has it for the first load)
+  useEffect(() => {
+    if (document.documentElement.classList.contains("cv-pdf")) return; // the résumé PDF sets its own title
+    const b = sayfaBilgisi(pathname);
+    if (!b) return;
+    document.title = b.title;
+    const yaz = (secici, deger) => document.querySelector(secici)?.setAttribute("content", deger);
+    yaz('meta[name="description"]', b.description);
+    yaz('meta[property="og:title"]', b.title);
+    yaz('meta[property="og:description"]', b.description);
+    const adres = SITE + b.url;
+    yaz('meta[property="og:url"]', adres);
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", adres);
+  }, [pathname]);
   useEffect(() => {
     if (!hash) { window.scrollTo(0, 0); return undefined; }
     // çapalı adres (#contact): sayfa çizilince o bölüme in

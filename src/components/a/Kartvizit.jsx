@@ -7,8 +7,8 @@ import "@/styles/a-kartvizit.css";
 
 // Dijital kartvizit: gerçek bir kartvizit oranında (85 × 55 mm) iki yüzlü TERMİNAL kartı.
 // e_ logosundaki imlecin devamı: ön yüzde "whoami" yazılır, ad ve unvan belirir, alt satırda mavi imleç yanıp söner;
-// altta ince çizginin altında şehir ve site. Arka yüzde "contact --list" çıktısı (e-posta, web, LinkedIn, GitHub,
-// Instagram) ve siteye giden QR. Gradyan yok; tek vurgu rengi mavi. Karta dokununca döner, imleçle hafif eğilir.
+// altta ince çizginin altında şehir ve site. Arka yüzde "contact --list" çıktısı (e-posta, web, LinkedIn, GitHub)
+// ve siteye giden QR. Gradyan yok; tek vurgu rengi mavi. Karta dokununca döner, imleçle hafif eğilir.
 // Altında "Rehbere ekle" (vCard), "Paylaş" ve "Çevir". Esc, arka plan ya da kapat düğmesi kapatır; odak geri döner.
 const M = motion;
 const SITE = "https://emirhanerdal.com";
@@ -68,7 +68,6 @@ const Kartvizit = ({ m, onKapat }) => {
     ["web", "emirhanerdal.com", SITE],
     ["linkedin", "in/emirhanerdal", ILETISIM.linkedin],
     ["github", "EmirhanErdal", ILETISIM.github],
-    ["instagram", "@emiranerdal", ILETISIM.instagram],
   ];
 
   return (

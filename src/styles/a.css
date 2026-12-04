@@ -151,7 +151,7 @@ html[data-tema="koyu"] .a-cta-kart { background: #101012; box-shadow: inset 0 0 
 .a-cta-kopya.tamam .tik { opacity: 1; scale: 1; }
 :is(.a-cta-btn, .a-cta-kopya, .a-cta-baglar a):focus-visible { outline: 2px solid #2997ff; outline-offset: 3px; }
 /* dört bağlantı kartı (uygulama ikonlu) */
-.a-cta-baglar { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: clamp(72px, 11vh, 120px) 0 0; padding: 0; list-style: none; text-align: left; }
+.a-cta-baglar { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: clamp(72px, 11vh, 120px) 0 0; padding: 0; list-style: none; text-align: left; }
 .a-cta-baglar li { opacity: 0; translate: 0 18px; transition: opacity 0.9s var(--a-yay), translate 0.9s var(--a-yay); transition-delay: calc(0.8s + var(--k) * 90ms); }
 .a-cta-kart.gorundu .a-cta-baglar li { opacity: 1; translate: 0 0; }
 .a-cta-baglar a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 14px; align-items: center; padding: 22px 24px; border-radius: 22px; background: rgba(255, 255, 255, 0.045); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); color: #f5f5f7; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); transition: background 0.4s, box-shadow 0.4s, translate 0.55s var(--a-yay); }
@@ -165,7 +165,6 @@ html[data-tema="koyu"] .a-cta-kart { background: #101012; box-shadow: inset 0 0 
 .a-cta-baglar a:hover .a-cta-uyg { scale: 1.06; }
 .a-cta-uyg svg { width: 26px; height: 26px; fill: #fff; }
 .a-cta-uyg svg .cizgi { fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-@media (max-width: 1068px) { .a-cta-baglar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ---------------------------------------------------------------- alt bilgi */
 .a-alt { position: relative; overflow: hidden; background: var(--a-zemin); color: var(--a-ikincil); font-size: 13px; line-height: 1.4; letter-spacing: -0.01em; }
@@ -239,6 +238,8 @@ html[data-tema="koyu"] .a-alt-imza { --imza: 245, 245, 247; }
 /* üstte 0.24em pay: Türkçe büyük harflerin noktaları ve şapkaları (Ö, Ü, İ, Ş, Ç) kırpılmasın */
 .a-bb-kelime { display: inline-block; overflow-x: visible; overflow-y: clip; padding: 0.24em 0.05em 0.11em; margin: -0.22em -0.05em -0.09em; vertical-align: top; }
 .a-bb-kelime:not(:last-child) { margin-right: 0.15em; }
+/* real space between word boxes so copied/extracted text keeps its spaces; zero width, spacing stays the margin */
+.a-bb-bosluk { font-size: 0; }
 .a-bb-kelime > span { display: inline-block; translate: 0 140%; rotate: 4deg; transform-origin: 0 100%; transition: translate 1.1s var(--a-yay), rotate 1.1s var(--a-yay); transition-delay: calc(var(--k) * 70ms + 80ms); }
 .a-bb-kelime > .vurgu { color: var(--vurgu); }
 .a-bb-alt { max-width: 680px; margin: 28px auto 0; font-size: clamp(19px, 1.75vw, 24px); font-weight: 500; line-height: 1.36; letter-spacing: -0.012em; color: var(--a-ikincil); text-wrap: balance; opacity: 0; translate: 0 14px; transition: opacity 1s var(--a-yay), translate 1s var(--a-yay); transition-delay: calc(var(--k) * 70ms + 260ms); }
