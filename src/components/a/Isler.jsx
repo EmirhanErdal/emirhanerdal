@@ -282,7 +282,7 @@ export const Karolar = () => {
           <Pencere src={perartG} />
         </Karo>
         <Karo sinif="perabayt" ad="perabayt.com" cumle={k.perabayt[0]} alt={k.perabayt[1]}
-          baglar={<DisBag href="https://perabayt-new.vercel.app/" t={t.site} />}>
+          baglar={<DisBag href="https://perabayt.com/" t={t.site} />}>
           <Pencere src={perabaytG} adres="perabayt.com" />
           <Selamlar />
         </Karo>

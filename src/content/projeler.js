@@ -46,7 +46,7 @@ export const PROJELER = [
   // ---------------------------------------------------------------- siteler
   p("perabayt", "site", "perabayt.com", "#7fb800", ["Studio website", "Stüdyo sitesi"],
     ["Our studio's site: 416 prerendered pages in 13 languages.", "Stüdyomuzun sitesi: 13 dilde önceden çizilmiş 416 sayfa."],
-    { durum: "canli", kapak: kapak("perabayt"), link: "https://perabayt-new.vercel.app/" }),
+    { durum: "canli", kapak: kapak("perabayt"), link: "https://perabayt.com/" }),
   p("pera-yonetim", "site", "Pera Yönetim", "#1d3f8f", ["Corporate site", "Kurumsal site"],
     ["A retail consultancy's site in six languages, with its own ad films.", "Perakende danışmanlık firmasının altı dilli sitesi ve reklam filmleri."],
     { durum: "canli", kapak: kapak("pera-yonetim"), link: "https://www.perayonetim.com" }),
