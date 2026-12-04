@@ -10,9 +10,9 @@ I build products end to end: the interface, the backend, the database and the mo
 |---|---|---|
 | **tourpigo** | Travel platform: public booking site, agency panel, CRM and ERP sharing one PostgreSQL database | [Case study](https://emirhanerdal.com/work/tourpigo) |
 | **Karbon** | ERP for a travel company: finance on a double-entry ledger, purchasing, operations, invoicing and reporting | [Case study](https://emirhanerdal.com/work/karbon) |
-| **PERAMAR** | Role-based operations app for supermarket chains, from shelf staff to the owner | [Case study](https://emirhanerdal.com/work/peramar) · [Demo](https://emirhanerdal.github.io/peramar/) · [Repo](https://github.com/EmirhanErdal/peramar) |
+| **PERAMAR** | Role-based operations app for supermarket chains, from shelf staff to the owner | [Case study](https://emirhanerdal.com/work/peramar) · [Demo](https://perabayt.github.io/peramar/) · [Repo](https://github.com/EmirhanErdal/peramar) |
 | **Pera Online** | Grocery delivery system: customer, picker and courier apps plus a store panel on one live order flow | [Case study](https://emirhanerdal.com/work/pera-online) · [Demo](https://perabayt.github.io/pera-online/) |
-| **Denetim Cebi** | Offline-first field audit PWA with checklists, photos, signatures and automatic reports | [Case study](https://emirhanerdal.com/work/denetim-cebi) · [App](https://emirhanerdal.github.io/denetim-cebi/) · [Repo](https://github.com/EmirhanErdal/denetim-cebi) |
+| **Denetim Cebi** | Offline-first field audit PWA with checklists, photos, signatures and automatic reports | [Case study](https://emirhanerdal.com/work/denetim-cebi) · [App](https://perabayt.github.io/denetim-cebi/) · [Repo](https://github.com/EmirhanErdal/denetim-cebi) |
 
 More on [emirhanerdal.com](https://emirhanerdal.com).
 

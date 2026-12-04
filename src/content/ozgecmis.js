@@ -47,7 +47,7 @@ export const CV = {
           "Immutable *double-entry ledger* written only through database functions, with a deferred constraint that keeps every journal balanced; *177 row-level security policies* hide cost prices from agencies and customers.",
           "*300 tours, 2,675 departures and 1,080 images* validated and loaded by scripts; a Claude tool-use assistant behind a kill switch with a rule-based fallback.",
         ] },
-      { ad: "PERAMAR", tanim: "role-based operations app for supermarket chains", bag: ["live demo", "https://emirhanerdal.github.io/peramar/"],
+      { ad: "PERAMAR", tanim: "role-based operations app for supermarket chains", bag: ["live demo", "https://perabayt.github.io/peramar/"],
         yigin: "React · TypeScript (strict) · Vite", maddeler: [
           "*9 role-based apps and 40+ screens* for shelf staff, pickers, drivers, auditors, purchasing and the owner: ordering and approvals, *EAN-13 barcode picking*, GPS dispatch, store audits and messaging.",
         ] },
@@ -97,7 +97,7 @@ export const CV = {
           "Yalnız veritabanı fonksiyonlarıyla yazılan, ertelenmiş kısıtla hep denk kalan değiştirilemez *çift taraflı yevmiye*; *177 satır düzeyi güvenlik kuralı* maliyeti acente ve müşteriden gizler.",
           "*300 tur, 2.675 kalkış ve 1.080 görsel* betiklerle doğrulanıp yüklendi; araç kullanan Claude asistanı kapatma anahtarlı, kural tabanlı yedekli.",
         ] },
-      { ad: "PERAMAR", tanim: "market zincirleri için rol bazlı operasyon uygulaması", bag: ["canlı demo", "https://emirhanerdal.github.io/peramar/"],
+      { ad: "PERAMAR", tanim: "market zincirleri için rol bazlı operasyon uygulaması", bag: ["canlı demo", "https://perabayt.github.io/peramar/"],
         yigin: "React · TypeScript (strict) · Vite", maddeler: [
           "Reyon, toplayıcı, şoför, denetçi, satın alma ve patron için *9 rol bazlı uygulama ve 40'tan fazla ekran*: sipariş ve onay, *EAN-13 barkodla toplama*, GPS'li sevkiyat, mağaza denetimi ve mesajlaşma.",
         ] },
