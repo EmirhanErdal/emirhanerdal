@@ -15,7 +15,8 @@ const AkisAlani = ({ m }) => {
   const api = useRef(null);
   const [ayar, setAyar] = useState({ olcek: 3, kivrim: 2 });
   const ayarRef = useRef(ayar);
-  const [tohum, setTohum] = useState(() => 1 + Math.floor(Math.random() * 9999));
+  // fixed first seed keeps the prerendered page and hydration identical; "new seed" randomises
+  const [tohum, setTohum] = useState(2026);
   const tohumRef = useRef(tohum);
 
   useEffect(() => {

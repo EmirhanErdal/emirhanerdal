@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { useIstemci } from "@/hooks/useIstemci";
 
 // Küçük ortak parçalar: ok simgeleri, görününce beliren kap, İstanbul saati, e-posta kopyalama.
 
@@ -23,12 +24,14 @@ export const Gorun = ({ as: Etiket = "div", className = "", gecikme = 0, childre
 // İstanbul saati (Europe/Istanbul), saniyesiyle
 const SAAT = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Istanbul", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
 export const IstanbulSaati = () => {
+  // empty in the prerendered HTML and during hydration; the live clock starts after mount
+  const istemci = useIstemci();
   const [s, setS] = useState(() => SAAT.format(new Date()));
   useEffect(() => {
     const z = setInterval(() => setS(SAAT.format(new Date())), 1000);
     return () => clearInterval(z);
   }, []);
-  return <time className="mono" dateTime={s}>{s}</time>;
+  return <time className="mono" dateTime={istemci ? s : undefined}>{istemci ? s : " "}</time>;
 };
 
 // E-postayı panoya kopyalar; kısa süre "kopyalandı" der

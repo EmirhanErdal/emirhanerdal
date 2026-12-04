@@ -6,7 +6,7 @@
   "description": "emirhanerdal.com — Emirhan Erdal'ın kişisel sitesi (portfolyo ve özgeçmiş)",
   "scripts": {
     "dev": "vite --port 4600",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview --port 4601",
     "lint": "eslint ."
   },
