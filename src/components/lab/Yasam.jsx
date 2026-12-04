@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { sahneKur, konum } from "./ortak";
 import { Olcum } from "./Kontroller";
+import { useSayiBicim } from "@/dil";
 
 // 07 · Conway'in yaşam oyunu: kenarları birbirine bağlı (simit) ızgara, iki Uint8Array arasında gidip gelen nesiller.
 // Saniyede 14 nesil; parmakla/imleçle hücre çizilir. Planör tabancası RLE biçiminden okunur.
@@ -20,6 +21,7 @@ const rleOku = (rle) => {
 };
 
 const Yasam = ({ m }) => {
+  const bicim = useSayiBicim();
   const tuvalRef = useRef(null);
   const api = useRef(null);
   const [oynuyor, setOynuyor] = useState(false);
@@ -135,7 +137,7 @@ const Yasam = ({ m }) => {
         <button type="button" className="lbd-dugme" onClick={() => api.current?.tabanca()}>{m.tabanca}</button>
         <button type="button" className="lbd-dugme" onClick={() => api.current?.temizle()}>{m.temizle}</button>
       </div>
-      <Olcum ogeler={[[m.nesil, say.nesil.toLocaleString()], [m.nufus, say.nufus.toLocaleString()]]} />
+      <Olcum ogeler={[[m.nesil, bicim(say.nesil)], [m.nufus, bicim(say.nufus)]]} />
     </>
   );
 };

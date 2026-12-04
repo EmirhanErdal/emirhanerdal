@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { ayristir, anahtarSirala, JsonHatasi } from "./jsonAyristirici";
+import { useSayiBicim } from "@/dil";
 
 // 20 · JSON ayrıştırıcı: jsonAyristirici.js'teki elle yazılmış ayrıştırıcı her tuşta çalışır. Hata varsa satır/sütun
 // ve hatalı satırın altında bir imleç gösterilir. Biçimlendirme, küçültme ve anahtar sıralama yalnız geçerli JSON'da açık.
@@ -17,6 +18,7 @@ const ORNEK = `{
 }`;
 
 const JsonAraci = ({ m }) => {
+  const bicim = useSayiBicim();
   const [metin, setMetin] = useState(ORNEK);
   const sonuc = useMemo(() => {
     if (!metin.trim()) return null;
@@ -49,7 +51,7 @@ const JsonAraci = ({ m }) => {
           <pre className="lbd-imlec">{imlec}<i>^</i></pre>
         </div>
       ) : sonuc ? (
-        <p className="lbd-durum iyi" aria-live="polite">{m.gecerli} · <b>{sonuc.anahtar}</b> {m.anahtar} · {m.derinlik} <b>{sonuc.derinlik}</b> · <b>{bayt.toLocaleString()}</b> {m.bayt}</p>
+        <p className="lbd-durum iyi" aria-live="polite">{m.gecerli} · <b>{sonuc.anahtar}</b> {m.anahtar} · {m.derinlik} <b>{sonuc.derinlik}</b> · <b>{bicim(bayt)}</b> {m.bayt}</p>
       ) : <p className="lbd-durum" />}
     </>
   );
