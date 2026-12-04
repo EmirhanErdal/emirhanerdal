@@ -45,6 +45,7 @@ const METIN = {
     },
     hepsi: { ust: "Every project", baslik: () => "All\n*projects.*", alt: "Websites, apps, desktop software and films. Filter, search, open.", ara: "Search projects", yok: "Nothing matches that.", tumu: (n) => `Show all ${n}`, az: "Show fewer" },
     ac: "Open", film: "Film", ozel: "Private",
+    durum: { canli: "In use", prototip: "Prototype", konsept: "Concept" },
   },
   tr: {
     ust: "Projeler",
@@ -64,6 +65,7 @@ const METIN = {
     },
     hepsi: { ust: "Tüm projeler", baslik: () => "Tüm\n*projeler.*", alt: "Siteler, uygulamalar, masaüstü yazılımları ve filmler. Süzün, arayın, açın.", ara: "Projelerde arayın", yok: "Bununla eşleşen bir proje yok.", tumu: (n) => `${n} projenin hepsini gösterin`, az: "Daha az gösterin" },
     ac: "Aç", film: "Film", ozel: "Gizli",
+    durum: { canli: "Kullanımda", prototip: "Prototip", konsept: "Konsept" },
   },
 };
 
@@ -306,7 +308,7 @@ const ProjeKart = ({ x, d, t }) => {
         {x.sure ? <span className="a-kart-sure">▶ {x.sure}</span> : null}
       </span>
       <span className="a-kart-yazi">
-        <span className="a-kart-kast"><i />{x.kast[d]}</span>
+        <span className="a-kart-kast"><i />{x.kast[d]}{x.durum ? <span className={`a-kart-durum ${x.durum}`}>{t.durum[x.durum]}</span> : null}</span>
         <span className="a-kart-ad">{ad}</span>
         <span className="a-kart-metin">{x.metin[d]}</span>
         <span className="a-kart-alt">

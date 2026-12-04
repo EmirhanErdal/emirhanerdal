@@ -22,7 +22,7 @@ export const CV = {
     unvan: "Full-Stack Software Engineer",
     konum: "Istanbul, Türkiye · Open to relocation and remote",
     basliklar: { ozet: "Summary", deneyim: "Experience", projeler: "Selected projects", beceriler: "Skills", egitim: "Education" },
-    ozet: "Full-stack software engineer who designs, builds and ships complete products end to end: interface, backend, database and mobile. Strong in *React*, *TypeScript* and *Flutter*, with production experience in *.NET* and *PostgreSQL*. Built my company's two mobile apps on my own and published them on *Google Play and the App Store*; also designed and shipped ERP, CRM, retail and delivery systems and a real-time WebGL engine.",
+    ozet: "Full-stack software engineer who designs, builds and ships complete products end to end: interface, backend, database and mobile. Strong in *React*, *TypeScript* and *Flutter*, with production experience in *.NET* and *PostgreSQL*. Built my company's two mobile apps on my own and published them on *Google Play and the App Store*; also designed and shipped ERP, CRM, retail and delivery systems.",
     deneyim: [
       { rol: "Software Specialist", yer: "AKAR GROUP", tarih: "Feb 2026 – Present", maddeler: [
         "Develop *ADS*, the group's IFS-integrated operations platform for purchasing, approvals, stock, crew and fleet, in a three-person team: *React* and *TypeScript* frontend and the metadata-driven screen generator.",
@@ -57,13 +57,13 @@ export const CV = {
         ] },
     ],
     beceriler: [
-      ["Programming", "TypeScript, JavaScript, C#, SQL, Dart, Python, Java, Kotlin, C++"],
+      ["Programming", "TypeScript, JavaScript, C#, SQL, Dart, Python"],
       ["Frontend", "React, Next.js, Vite, Tailwind CSS, Ant Design, TanStack Query, Leaflet"],
       ["Backend & data", "ASP.NET Core, Entity Framework Core, Node.js, PostgreSQL, Supabase (RLS, edge functions)"],
-      ["Mobile & desktop", "Flutter, React Native, Android (Kotlin), PWA, WPF, Unity"],
+      ["Mobile & desktop", "Flutter, PWA, WPF"],
       ["3D & motion", "WebGL2, Three.js, Blender, Remotion"],
-      ["Tooling", "Git, GitHub Actions, Docker, Vercel, Turborepo"],
-      ["AI", "Claude, Gemini, ChatGPT, Veo, Higgsfield, GitHub Copilot, Hugging Face, Ollama"],
+      ["Tooling", "Git, GitHub Actions, Vercel, Turborepo"],
+      ["AI", "Claude API (tool calling, rule-based fallback)"],
       ["Languages", "English (upper intermediate, B2), Turkish (native), German (elementary, A2)"],
     ],
     egitim: { ad: "B.Sc. Computer Engineering", yer: "İnönü University", tarih: "2020 – 2024", not: "GPA 3.00 / 4.00" },
@@ -72,7 +72,7 @@ export const CV = {
     unvan: "Full-Stack Yazılım Mühendisi",
     konum: "İstanbul, Türkiye · Taşınmaya ve uzaktan çalışmaya açık",
     basliklar: { ozet: "Özet", deneyim: "Deneyim", projeler: "Seçili projeler", beceriler: "Beceriler", egitim: "Eğitim" },
-    ozet: "Ürünleri baştan sona tasarlayan, geliştiren ve yayına alan bir full-stack yazılım mühendisiyim: arayüz, sunucu, veritabanı ve mobil. *React*, *TypeScript* ve *Flutter*'da güçlüyüm; *.NET* ve *PostgreSQL* ile canlı ortam deneyimim var. Şirketimin iki mobil uygulamasını tek başıma yapıp *Google Play ve App Store*'da yayına aldım; ERP, CRM, market operasyonu ve eve teslim sistemlerini ve gerçek zamanlı bir WebGL motorunu da tasarlayıp yayına aldım.",
+    ozet: "Ürünleri baştan sona tasarlayan, geliştiren ve yayına alan bir full-stack yazılım mühendisiyim: arayüz, sunucu, veritabanı ve mobil. *React*, *TypeScript* ve *Flutter*'da güçlüyüm; *.NET* ve *PostgreSQL* ile canlı ortam deneyimim var. Şirketimin iki mobil uygulamasını tek başıma yapıp *Google Play ve App Store*'da yayına aldım; ERP, CRM, market operasyonu ve eve teslim sistemlerini de tasarlayıp geliştirdim.",
     deneyim: [
       { rol: "Yazılım Uzmanı", yer: "AKAR GROUP", tarih: "Şub 2026 – Günümüz", maddeler: [
         "Grubun satın alma, onay, stok, mürettebat ve filo işlerini yürüten, IFS ile entegre platformu *ADS*'yi üç kişilik ekipte geliştiriyorum: *React* ve *TypeScript* arayüzü ve tanım dosyalarından ekran üreten ekran üreticisi.",
@@ -107,13 +107,13 @@ export const CV = {
         ] },
     ],
     beceriler: [
-      ["Programlama", "TypeScript, JavaScript, C#, SQL, Dart, Python, Java, Kotlin, C++"],
+      ["Programlama", "TypeScript, JavaScript, C#, SQL, Dart, Python"],
       ["Arayüz", "React, Next.js, Vite, Tailwind CSS, Ant Design, TanStack Query, Leaflet"],
       ["Sunucu ve veri", "ASP.NET Core, Entity Framework Core, Node.js, PostgreSQL, Supabase (RLS, edge functions)"],
-      ["Mobil ve masaüstü", "Flutter, React Native, Android (Kotlin), PWA, WPF, Unity"],
+      ["Mobil ve masaüstü", "Flutter, PWA, WPF"],
       ["3B ve hareket", "WebGL2, Three.js, Blender, Remotion"],
-      ["Araçlar", "Git, GitHub Actions, Docker, Vercel, Turborepo"],
-      ["Yapay zekâ", "Claude, Gemini, ChatGPT, Veo, Higgsfield, GitHub Copilot, Hugging Face, Ollama"],
+      ["Araçlar", "Git, GitHub Actions, Vercel, Turborepo"],
+      ["Yapay zekâ", "Claude API (araç çağırma, kural tabanlı yedek)"],
       ["Diller", "İngilizce (ileri orta, B2), Türkçe (ana dil), Almanca (temel, A2)"],
     ],
     egitim: { ad: "Bilgisayar Mühendisliği (Lisans)", yer: "İnönü Üniversitesi", tarih: "2020 – 2024", not: "Ortalama 3,00 / 4,00" },
