@@ -70,14 +70,14 @@ const FizikKutu = forwardRef(({ ogeler, className = "", tavan = true, gecikme = 
     govdeler.forEach((b) => { b.el.style.transform = `translate3d(${b.position.x - b.w / 2}px, ${b.position.y - b.h / 2}px, 0) rotate(${b.angle}rad)`; });
     const baslat = setTimeout(() => { Composite.add(dunya, govdeler); Runner.run(kosucu, motor); }, gecikme);
 
-    let fare = null, kisit = null;
+    let fare = null;
     if (!dokunmatik) {
       fare = Mouse.create(alan);
       fare.pixelRatio = 1;
       fare.element.removeEventListener("wheel", fare.mousewheel);
       fare.element.removeEventListener("mousewheel", fare.mousewheel);
       fare.element.removeEventListener("DOMMouseScroll", fare.mousewheel);
-      kisit = MouseConstraint.create(motor, { mouse: fare, constraint: { stiffness: 0.2, damping: 0.1, render: { visible: false } } });
+      const kisit = MouseConstraint.create(motor, { mouse: fare, constraint: { stiffness: 0.2, damping: 0.1, render: { visible: false } } });
       Composite.add(dunya, kisit);
       Events.on(kisit, "startdrag", (e) => { alan.classList.add("tutuyor"); e.body?.el?.classList.add("tutulan"); onTut?.(); });
       Events.on(kisit, "enddrag", (e) => { alan.classList.remove("tutuyor"); e.body?.el?.classList.remove("tutulan"); });

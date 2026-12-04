@@ -17,7 +17,7 @@
     : /Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : /curl|wget|python|go-http|bot/i.test(ua) ? L("bir betik (ne sürpriz)", "a script (what a surprise)") : L("bilinmiyor", "unknown");
   var sistem = /Windows NT/.test(ua) ? "Windows" : /iPhone|iPad/.test(ua) ? "iOS" : /Mac OS X/.test(ua) ? "macOS" : /Android/.test(ua) ? "Android"
     : /Linux/.test(ua) ? L("Linux (tabii ki)", "Linux (of course)") : L("bilinmiyor", "unknown");
-  var bolge = ""; try { bolge = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch { bolge = ""; }
+  var bolge; try { bolge = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch { bolge = ""; }
   var simdi = new Date();
   var saat = String(simdi.getHours()).padStart(2, "0") + ":" + String(simdi.getMinutes()).padStart(2, "0");
   var h = simdi.getHours(), gun = simdi.getDay();

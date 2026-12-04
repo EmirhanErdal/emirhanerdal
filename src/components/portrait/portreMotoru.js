@@ -559,7 +559,6 @@ export function portreBaslat({ kap, tuval, mobil = false, onKare = null }) {
         const [, r, c] = yedek.match(/r(\d+)_c(\d+)/).map(Number);
         koseler = [[r, c]];
         tb[0] = onbellek.harita.get(yedek); tp[0] = onbellek.harita.get(`p/${pozAd(r, c)}.webp`); tf[0] = null;
-        tek = 0;
       } else {
         koseler = [koseler[tek]];
         tb[0] = tb[tek]; tp[0] = tp[tek]; tf[0] = tf[tek];

@@ -23,9 +23,8 @@ const YazmaHizi = ({ m, cumleler }) => {
     if (bitis) return;
     const v = e.target.value.slice(0, hedef.length);
     const t = performance.now();
-    let b = bas;
-    if (!b) {
-      b = t; setBas(t);
+    if (!bas) {
+      setBas(t);
       clearInterval(saat.current);
       saat.current = setInterval(() => setSimdi(performance.now()), 250);
     }
