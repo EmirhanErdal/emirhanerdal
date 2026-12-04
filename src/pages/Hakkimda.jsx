@@ -26,7 +26,7 @@ const METIN = {
       ["2", "mobile apps I built on my own, live on Google Play and the App Store"],
       ["129", "pages of an operations platform, brought to the phone"],
       ["4", "apps on one database: booking site, ERP, CRM and agency portal"],
-      ["13", "languages on a 416-page company site I designed and built"],
+      ["13", "languages on a 416-page company site, from design to code"],
     ],
     alan: {
       ust: "What I do", baslik: "Where can I help?\n*Four* *areas.*",
@@ -55,7 +55,7 @@ const METIN = {
       ["2", "mobil uygulamayı tek başıma yaptım; Google Play ve App Store'da yayında"],
       ["129", "sayfalık bir operasyon platformunu telefona taşıdım"],
       ["4", "uygulama tek veritabanında: satış sitesi, ERP, CRM ve acente paneli"],
-      ["13", "dilde, 416 sayfalık bir şirket sitesini tasarlayıp yazdım"],
+      ["13", "dilde, 416 sayfalık bir şirket sitesi; tasarımdan koda"],
     ],
     alan: {
       ust: "Neler yaparım", baslik: "Nerede işe yararım?\n*Dört* *alanda.*",

@@ -78,7 +78,7 @@ export const CV = {
         "Grubun satın alma, onay, stok, mürettebat ve filo işlerini yürüten, IFS ile entegre platformu *ADS*'yi üç kişilik ekipte geliştiriyorum: *React* ve *TypeScript* arayüzü ve tanım dosyalarından ekran üreten ekran üreticisi.",
         "*ADS Mobil* ve *ADS Mobil (Ship)* uygulamalarını *Flutter* ile tek başıma yaptım: tek kod tabanı, iki uygulama, *Google Play ve App Store'da yayında*. Ofis çalışanları merkeze HTTPS ve anlık bildirimle bağlanır; gemi personeli internet olmasa da geminin Wi-Fi ağındaki kendi sunucusuna.",
         "Ekran motoru ADS'nin ekran tanımlarını telefonda yerel ekrana çevirir: web'deki *129 sayfanın tamamı*, aynı rol ve yetkilerle; *~82.000 satır Dart*, *1.000'den fazla otomatik test*, biyometrik kilit, iki adımlı giriş ve PDF bordro.",
-        "Yalova Tersanesi'nin *Taşeron Portalı* için mobil uygulamayı da ben yaptım.",
+        "Yalova Tersanesi'nin *Taşeron Portalı* için mobil uygulamayı da geliştirdim.",
       ] },
       { rol: "Bilgi İşlem Programcısı", yer: "Anpa Gross", tarih: "Kas 2024 – Şub 2026", maddeler: [
         "ERP otomasyonlarını iyileştirdim, depo düzeni ve mal kabulünü otomatikleştirdim, kullanıcı eğitimi verdim.",

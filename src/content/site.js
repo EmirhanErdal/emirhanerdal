@@ -163,7 +163,7 @@ export const DENEYIM = {
     { tarih: "2023", yer: "Pera Yönetim", rol: "Software Intern" },
   ],
   tr: [
-    { tarih: "2026 —", yer: "AKAR GROUP", rol: "Yazılım Uzmanı", simdi: true, metin: "Şirketin IFS ile entegre ERP platformu ADS'yi üç kişilik ekipte geliştiriyorum. Mobil uygulamaları ADS Mobil ve ADS Mobil (Ship)'i Flutter ile tek başıma yaptım; Google Play ve App Store'da yayında. Taşeron firmaları için portalın mobil uygulamasını da ben yaptım." },
+    { tarih: "2026 —", yer: "AKAR GROUP", rol: "Yazılım Uzmanı", simdi: true, metin: "Şirketin IFS ile entegre ERP platformu ADS'yi üç kişilik ekipte geliştiriyorum. Mobil uygulamaları ADS Mobil ve ADS Mobil (Ship)'i Flutter ile tek başıma yaptım; Google Play ve App Store'da yayında. Taşeron firmaları için portalın mobil uygulamasını da geliştirdim." },
     { tarih: "2024 — 2026", yer: "Anpa Gross", rol: "Bilgi İşlem Programcısı", metin: "ERP otomasyonlarının iyileştirilmesi; depo düzeni ve mal kabul süreçlerinin otomatikleştirilmesi; ERP desteği ve eğitimi." },
     { tarih: "2024", yer: "Valentura Technology & Investment", rol: "Yazılım Stajyeri", metin: "Konuma dayalı, artırılmış gerçeklikle coin toplama mobil uygulaması (Unity, C#); blokzincir Ar-Ge." },
     { tarih: "2024", yer: "AG Yapı", rol: "Web Geliştirici (Stajyer)" },
