@@ -16,7 +16,7 @@ const sablon = fs.readFileSync(path.join(DIST, "index.html"), "utf8");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 const metaDegistir = (html, ad, deger, attr = "name") =>
-  html.replace(new RegExp(`(<meta ${attr}="${ad}" content=")[^"]*(")`), `$1${esc(deger)}$2`);
+  html.replace(new RegExp(`(<meta ${attr}="${ad}" content=")[^"]*(")`), (_, a, b) => a + esc(deger) + b);
 
 let sayi = 0;
 for (const r of routes()) {
@@ -26,11 +26,12 @@ for (const r of routes()) {
   const kendi = r.dil === "tr" ? trUrl : enUrl;
   let html = sablon
     .replace(/<html lang="[^"]*">/, `<html lang="${r.dil}">`)
-    .replace(/<title>[^<]*<\/title>/, `<title>${esc(r.title)}</title>`)
+    .replace(/<title>[^<]*<\/title>/, () => `<title>${esc(r.title)}</title>`)
     .replace(/<link rel="alternate" hreflang="en" href="[^"]*" \/>/, `<link rel="alternate" hreflang="en" href="${enUrl}" />`)
     .replace(/<link rel="alternate" hreflang="tr" href="[^"]*" \/>/, `<link rel="alternate" hreflang="tr" href="${trUrl}" />`)
     .replace(/<link rel="alternate" hreflang="x-default" href="[^"]*" \/>/, `<link rel="alternate" hreflang="x-default" href="${enUrl}" />\n    <link rel="canonical" href="${kendi}" />`)
-    .replace('<div id="root"></div>', `<div id="root">${govde}</div>`);
+    // function replacers: the markup may contain "$$" (SQL in a code excerpt), which a string replacement would eat
+    .replace('<div id="root"></div>', () => `<div id="root">${govde}</div>`);
   html = metaDegistir(html, "description", r.description);
   html = metaDegistir(html, "og:title", r.title, "property");
   html = metaDegistir(html, "og:description", r.description, "property");
