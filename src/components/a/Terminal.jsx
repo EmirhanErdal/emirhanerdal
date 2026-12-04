@@ -6,6 +6,7 @@ import { PROJELER, projeAdi } from "@/content/projeler";
 import { useImlec } from "@/components/a/parcalar";
 import { karincalar, yercekimi, kodYagmuru, konfeti, temaYap, hareketAzalt } from "./efektler";
 import { kartvizitAc } from "@/components/a/kartvizitAc";
+import { useIstemci } from "@/hooks/useIstemci";
 import "@/styles/a-terminal.css";
 
 // Laboratuvar terminali (macOS Terminal görünümü). Gerçek komutlar; bazıları sayfanın kendisini değiştirir:
@@ -39,6 +40,10 @@ const Terminal = () => {
   const d = m.dil;
   const tr = d === "tr";
   const git = useNavigate();
+  // filled after mount so the prerendered markup and the first client render match
+  const istemci = useIstemci();
+  const [ilkTarih] = useState(() => new Date().toDateString());
+  const girisTarihi = istemci ? ilkTarih : "";
   const [satirlar, setSatirlar] = useState([]);
   const [girdi, setGirdi] = useState("");
   const [durum, setDurum] = useState("acik"); // acik | kapali | kucuk
@@ -274,7 +279,7 @@ const Terminal = () => {
           <span className="a-term-boyut" aria-hidden="true">{tam ? "" : "80×24"}</span>
         </div>
         <div className="a-term-govde" ref={govde} aria-live="polite">
-          <p className="a-term-son">Last login: {new Date().toDateString()} on ttys001</p>
+          <p className="a-term-son">Last login: {girisTarihi} on ttys001</p>
           {satirlar.map((s, i) => (s.s === "komut"
             ? <div key={i} className="a-term-satir komut" style={{ "--g": s.g }}><span className="istem"><i aria-hidden="true">➜</i> <b>~</b></span> {s.t}</div>
             : s.href

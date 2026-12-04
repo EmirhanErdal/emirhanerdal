@@ -4,6 +4,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { useDil, useSayfa, dilYolu, otekiDil } from "@/dil";
 import { ILETISIM } from "@/content/site";
 import { useKopyala } from "@/components/Ortak";
+import { useIstemci } from "@/hooks/useIstemci";
 import { kaydir } from "@/components/a/parcalar";
 import { temaYap } from "@/components/a/efektler";
 import Kartvizit from "@/components/a/Kartvizit";
@@ -33,9 +34,12 @@ export const Logo = ({ className = "" }) => (
 );
 
 const useSaat = (dil) => {
+  // empty on the prerendered page and during hydration (build time ≠ visit time), real time right after mount
+  const istemci = useIstemci();
   const [t, setT] = useState(() => new Date());
   useEffect(() => { const z = setInterval(() => setT(new Date()), 10000); return () => clearInterval(z); }, []);
-  const p = Object.fromEntries(new Intl.DateTimeFormat(dil === "tr" ? "tr-TR" : "en-GB", { timeZone: "Europe/Istanbul", weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+  if (!istemci) return { tam: "", kisa: "" };
+  const p =Object.fromEntries(new Intl.DateTimeFormat(dil === "tr" ? "tr-TR" : "en-GB", { timeZone: "Europe/Istanbul", weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
     .formatToParts(t).map((x) => [x.type, x.value]));
   return { tam: `${p.weekday} ${p.day} ${p.month}  ${p.hour}:${p.minute}`, kisa: `${p.hour}:${p.minute}` };
 };
