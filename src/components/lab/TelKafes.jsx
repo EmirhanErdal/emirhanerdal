@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { sahneKur, konum, rgba } from "./ortak";
 import { Secim, Olcum } from "./Kontroller";
+import { useSayiBicim } from "@/dil";
 
 // 17 · Tel kafes 3B: kütüphane yok. Şekiller köşe + kenar listesi olarak üretilir, her karede iki dönme matrisi ve
 // perspektif bölmesiyle ekrana izdüşürülür. Kenarlar derinliğe göre beş kovaya ayrılır; yakındakiler koyu, uzaktakiler
@@ -56,6 +57,7 @@ const SEKIL = {
 };
 
 const TelKafes = ({ m }) => {
+  const bicim = useSayiBicim();
   const tuvalRef = useRef(null);
   const [sekil, setSekil] = useState("simit");
   const sekilRef = useRef(null);
@@ -142,7 +144,7 @@ const TelKafes = ({ m }) => {
       <div className="lbd-sahne lbd-tel"><canvas ref={tuvalRef} className="lbd-tuval lbd-dokun" aria-hidden="true" /></div>
       <Secim etiket="Şekil" deger={sekil} onChange={(k) => { setSekil(k); sekilRef.current?.(k); }}
         secenekler={[["simit", m.simit], ["kure", m.kure], ["dugum", m.dugum], ["yuzey", m.yuzey]]} />
-      <Olcum ogeler={[[m.kose, say.v.toLocaleString()], [m.kenar, say.e.toLocaleString()]]} />
+      <Olcum ogeler={[[m.kose, bicim(say.v)], [m.kenar, bicim(say.e)]]} />
     </>
   );
 };

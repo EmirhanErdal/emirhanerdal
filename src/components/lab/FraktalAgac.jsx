@@ -1,12 +1,14 @@
 import React, { useEffect, useRef, useState } from "react";
 import { sahneKur, konum, rgba } from "./ortak";
 import { Kaydirici } from "./Kontroller";
+import { useSayiBicim } from "@/dil";
 
 // 15 · Fraktal ağaç: tek bir özyineli fonksiyon; her dal iki kısa dala ayrılır. Sol ve sağ dallar bilerek farklı
 // açı ve uzunlukta (doğal görünsün, simetrik bir yıldız deseni oluşmasın). Çizgiler derinliğe göre gruplanıp her
 // düzey tek bir yol olarak çizilir; 4000 dal bile tek karede rahatça çizilir. İmlecin yatay konumu rüzgârı belirler.
 
 const FraktalAgac = ({ m }) => {
+  const bicim = useSayiBicim();
   const tuvalRef = useRef(null);
   const api = useRef(null);
   const [ayar, setAyar] = useState({ aci: 24, derinlik: 10, oran: 0.74 });
@@ -62,7 +64,7 @@ const FraktalAgac = ({ m }) => {
     <>
       <div className="lbd-sahne lbd-agac">
         <canvas ref={tuvalRef} className="lbd-tuval lbd-kaydir" aria-hidden="true" />
-        <p className="lbd-not sag ust">{(2 ** ayar.derinlik - 1).toLocaleString()} {m.dal}</p>
+        <p className="lbd-not sag ust">{bicim(2 ** ayar.derinlik - 1)} {m.dal}</p>
       </div>
       <div className="lbd-kaylar">
         <Kaydirici ad={m.aci} min={8} max={42} deger={ayar.aci} onChange={(v) => degistir("aci", v)} goster={(v) => `${v}°`} />

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { sahneKur, rgba } from "./ortak";
 import { ALGORITMALAR } from "./siralamaMotoru";
 import { Secim, Kaydirici, Olcum } from "./Kontroller";
+import { useSayiBicim } from "@/dil";
 
 // 06 · Sıralama: algoritmalar üreteç olarak yazıldı; her kare hız ayarı kadar adım oynatılır. Karşılaştırılan çubuklar
 // mavi, son yazılan/takas edilen koyu çizilir. Sıralama bitince soldan sağa bir onay taraması geçer.
@@ -15,6 +16,7 @@ const karistir = (n) => {
 };
 
 const Siralama = ({ m }) => {
+  const bicim = useSayiBicim();
   const tuvalRef = useRef(null);
   const api = useRef(null);
   const [algo, setAlgo] = useState("hizli");
@@ -97,7 +99,7 @@ const Siralama = ({ m }) => {
       <div className="lbd-kaylar">
         <Kaydirici ad={m.hiz} min={1} max={10} deger={hiz} onChange={(v) => { setHiz(v); ayar.current.hiz = v; }} goster={(v) => `${HIZLAR[v - 1]}×`} />
       </div>
-      <Olcum ogeler={[[m.kars, say.k.toLocaleString()], [m.takas, say.d.toLocaleString()]]} />
+      <Olcum ogeler={[[m.kars, bicim(say.k)], [m.takas, bicim(say.d)]]} />
     </>
   );
 };

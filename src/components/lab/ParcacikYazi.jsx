@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { sahneKur, konum } from "./ortak";
+import { useSayiBicim } from "@/dil";
 
 // 09 · Parçacıklarla yazı: kelime görünmeyen bir tuvale yazılır, piksellerinden hedef noktalar örneklenir ve her
 // parçacık kendi hedefine yayla bağlanır. İmleç parçacıkları iter; durulunca döngü kendiliğinden uyur.
@@ -8,6 +9,7 @@ import { sahneKur, konum } from "./ortak";
 const EN_COK = 2600;
 
 const ParcacikYazi = ({ m, ilk = "Emirhan" }) => {
+  const bicim = useSayiBicim();
   const tuvalRef = useRef(null);
   const api = useRef(null);
   const [kelime, setKelime] = useState(ilk);
@@ -105,7 +107,7 @@ const ParcacikYazi = ({ m, ilk = "Emirhan" }) => {
     <>
       <div className="lbd-sahne lbd-parcacik">
         <canvas ref={tuvalRef} className="lbd-tuval lbd-kaydir" aria-label={kelime} role="img" />
-        <p className="lbd-not sag">{sayi.toLocaleString()} {m.parcacik}</p>
+        <p className="lbd-not sag">{bicim(sayi)} {m.parcacik}</p>
       </div>
       <label className="lbs-kinetik-girdi lbd-kelime">
         <span className="mono">{m.yaz}</span>
