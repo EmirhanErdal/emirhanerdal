@@ -83,7 +83,7 @@ const AracLogo = ({ a }) => (a.yol
   ? <svg viewBox={a.kutu} aria-hidden="true">{a.cizgi
     ? <path d={a.yol} fill="none" stroke={a.renk} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     : <path d={a.yol} fill={a.renk} />}</svg>
-  : <img src={a.resim} alt="" draggable="false" />);
+  : <img src={a.resim} alt="" loading="lazy" draggable="false" />);
 
 const IndirOk = () => <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5L8 11l3.5-3.5M3 13.5h10" /></svg>;
 const Kart = () => <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11v8h-11zM5 7h3M5 9.3h5" /></svg>;

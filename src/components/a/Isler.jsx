@@ -123,7 +123,7 @@ const Uclu = ({ d, t }) => {
         {UCLU.map((u, j) => (
           <button key={u.slug} type="button" role="tab" id={`a-uclu-${u.slug}`} aria-selected={i === j} aria-controls="a-uclu-panel"
             className={i === j ? "secili" : ""} style={{ "--r": u.renk }} onClick={() => setI(j)}>
-            <img src={IKON[u.slug]} alt="" />
+            <img src={IKON[u.slug]} alt="" loading="lazy" />
             <span><b>{u.ad}</b><small>{u.rol[d === "tr" ? 1 : 0]}</small></span>
             {i === j ? <i key={j} className={`a-uclu-dolum${oyna ? "" : " durdu"}`} style={{ "--sure": `${SURE}ms` }} onAnimationEnd={() => setI((k) => (k + 1) % UCLU.length)} aria-hidden="true" /> : null}
           </button>
@@ -180,7 +180,7 @@ const Karo = ({ sinif, ad, logo, cumle, alt, baglar, children }) => {
   return (
     <article ref={ref} className={`a-k ${sinif}`}>
       <div className="a-k-yazi">
-        <h3 className="a-k-ad">{logo ? <img src={logo} alt="" /> : null}<span>{ad}</span></h3>
+        <h3 className="a-k-ad">{logo ? <img src={logo} alt="" loading="lazy" /> : null}<span>{ad}</span></h3>
         <p className="a-k-cumle">{cumle}</p>
         {alt ? <p className="a-k-alt">{alt}</p> : null}
         {baglar ? <div className="a-k-bag">{baglar}</div> : null}

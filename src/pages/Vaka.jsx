@@ -135,7 +135,7 @@ const DigerSahne = ({ slug }) => {
   return (
     <span className="a-k-pencere a-vk-pencere">
       <span className="a-k-pencere-ust" aria-hidden="true"><i /><i /><i /></span>
-      <span className="a-k-pencere-ic"><img src={g[0].src} alt="" decoding="async" /></span>
+      <span className="a-k-pencere-ic"><img src={g[0].src} alt="" loading="lazy" decoding="async" /></span>
     </span>
   );
 };
@@ -150,7 +150,7 @@ const Sonraki = ({ is, d, s }) => {
       <span className="a-vk-sonraki-yazi">
         <span className="a-vk-sonraki-ust">{s.sonraki}</span>
         <span className="a-vk-sonraki-ad">
-          {IKON[is.slug] ? <img src={IKON[is.slug]} alt="" className={is.slug === "ants" ? "ant" : undefined} /> : null}{is.ad}
+          {IKON[is.slug] ? <img src={IKON[is.slug]} alt="" className={is.slug === "ants" ? "ant" : undefined} loading="lazy" /> : null}{is.ad}
         </span>
         <span className="a-vk-sonraki-manset">{MANSET[is.slug][d].replace(/\*/g, "").replace("\n", " ")}</span>
         <span className="a-bag">{d === "tr" ? "Vaka çalışmasına geçin" : "Read the case study"} <Ok /></span>

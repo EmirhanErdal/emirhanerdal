@@ -70,7 +70,7 @@ const VakaKaro = ({ is, d, t }) => {
     <article ref={ref} className={`a-k a-is-k ${is.slug}${is.slug === "pera-online" ? " online" : ""}`}>
       <div className="a-k-yazi">
         <h3 className="a-k-ad">
-          {IKON[is.slug] ? <img src={IKON[is.slug]} alt="" /> : null}
+          {IKON[is.slug] ? <img src={IKON[is.slug]} alt="" loading="lazy" /> : null}
           <span className={is.slug === "tourpigo" ? "a-is-tp" : undefined}>{is.ad}</span>
         </h3>
         <p className="a-k-cumle a-is-manset">
