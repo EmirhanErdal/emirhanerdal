@@ -31,7 +31,7 @@ for (const r of routes()) {
     .replace(/<link rel="alternate" hreflang="tr" href="[^"]*" \/>/, `<link rel="alternate" hreflang="tr" href="${trUrl}" />`)
     .replace(/<link rel="alternate" hreflang="x-default" href="[^"]*" \/>/, `<link rel="alternate" hreflang="x-default" href="${enUrl}" />\n    <link rel="canonical" href="${kendi}" />`)
     // function replacers: the markup may contain "$$" (SQL in a code excerpt), which a string replacement would eat
-    .replace('<div id="root"></div>', () => `<div id="root">${govde}</div>`);
+    .replace('<div id="root"></div>', () => `<div id="root" data-yol="${r.url}">${govde}</div>`);
   html = metaDegistir(html, "description", r.description);
   html = metaDegistir(html, "og:title", r.title, "property");
   html = metaDegistir(html, "og:description", r.description, "property");

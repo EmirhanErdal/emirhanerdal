@@ -213,7 +213,8 @@ html[data-tema="koyu"] .a-alt-imza { --imza: 245, 245, 247; }
   .a-cta-baglar a { padding: 18px 20px; border-radius: 18px; }
   .a-alt-ust { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .a-alt-yukari { justify-self: start; }
-  .a-alt-sutunlar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
+  /* iletişim sütunu daha geniş: e-posta adresi tek satıra sığsın */
+  .a-alt-sutunlar { grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr); gap: 28px 20px; }
   .a-alt-isler { grid-column: 1 / -1; grid-row: 2; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -235,6 +236,8 @@ html[data-tema="koyu"] .a-alt-imza { --imza: 245, 245, 247; }
 .a-bb-ust i { width: 26px; height: 2px; border-radius: 2px; background: var(--vurgu-cizgi, var(--a-yazi)); transform-origin: left; scale: 0 1; transition: scale 0.9s var(--a-yay) 0.15s; }
 .a-bb-baslik { margin: 0; font-size: clamp(46px, 7.4vw, 118px); font-weight: 700; line-height: 0.98; letter-spacing: -0.038em; text-wrap: balance; }
 .a-bb-satir { display: block; }
+/* dar telefonlar: en uzun tek kelime ("Deneyebilirsiniz.") ekrana sığsın */
+@media (max-width: 410px) { .a-bb-baslik { font-size: 11.2vw; } }
 /* üstte 0.24em pay: Türkçe büyük harflerin noktaları ve şapkaları (Ö, Ü, İ, Ş, Ç) kırpılmasın */
 .a-bb-kelime { display: inline-block; overflow-x: visible; overflow-y: clip; padding: 0.24em 0.05em 0.11em; margin: -0.22em -0.05em -0.09em; vertical-align: top; }
 .a-bb-kelime:not(:last-child) { margin-right: 0.15em; }

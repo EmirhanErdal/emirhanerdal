@@ -1,0 +1,32 @@
+/* a-dokunma.css — dokunmatik ekranlar (pointer: coarse). Küçük düğme ve bağlantıların basılabilir alanı ~44 px'e çıkar;
+   görünüm aynı kalır: alan, görünmez bir ::before ile ya da dolgu + eksi kenar boşluğuyla büyür. Form alanları 16 px:
+   iOS daha küçük yazılı alana odaklanınca sayfayı yakınlaştırır.
+   Seçiciler "html" ile başlar: sayfa stilleri (Lab gibi) sonradan yüklense de bu kurallar geçerli kalır. */
+@media (pointer: coarse) {
+  /* görünmez dokunma alanı: öğenin çevresine taşan ::before (öğenin kendi ::before'u yok) */
+  html .a-mc-baslik, html .a-mc-ad, html .a-bag, html .a-btn.kucuk, html .a-yerel-sag .a-btn, html .a-yk-kanit a, html .a-dy-ray button,
+  html .lbd-dugme, html .lbd-secim button, html .lbd-bayraklar button, html .a-oneri button, html .lbs-dugmeler button, html .cv-bag, html .cv-iletisim a {
+    position: relative;
+  }
+  html :is(.a-mc-baslik, .a-mc-ad)::before { content: ""; position: absolute; inset: -6px -2px; }
+  html :is(.a-bag, .a-yk-kanit a)::before { content: ""; position: absolute; inset: -10px -6px; }
+  html :is(.a-btn.kucuk, .lbd-dugme, .a-oneri button, .lbs-dugmeler button)::before { content: ""; position: absolute; inset: -5px -3px; }
+  html .a-yerel-sag .a-btn::before { content: ""; position: absolute; inset: -11px -8px; }
+  html .a-dy-ray button::before { content: ""; position: absolute; inset: -7px 0; }
+  html .lbd-secim button::before { content: ""; position: absolute; inset: -8px -1px; }
+  html .lbd-bayraklar button::before { content: ""; position: absolute; inset: -8px -1px; }
+  html :is(.cv-bag, .cv-iletisim a)::before { content: ""; position: absolute; inset: -12px -4px; }
+  html .a-term-isik button::before { content: ""; position: absolute; inset: -14px -4px; }
+
+  /* vaka sayfası ekran noktaları: düğme 30 → 40 px (nokta aynı) */
+  html .vk-cihaz-noktalar { gap: 0; }
+  html .vk-cihaz-noktalar button { width: 40px; height: 40px; }
+
+  /* altbilgi bağlantıları: satırlar parmakla seçilecek kadar yüksek */
+  html .a-alt-sutunlar a { margin: 0; padding: 11px 0; }
+  html .a-alt-sutunlar h4 { margin-bottom: 4px; }
+  html .a-alt-sutunlar p { margin: 11px 0; }
+
+  /* form alanları en az 16 px (iOS odakta yakınlaştırmasın) */
+  html .a-hs-ara input, html .lbd-girdi, html .lbd-girdi.mono, html .lbd-alan.mono, html .lbd-json .lbd-alan, html .lbd-regex-desen, html .lbd-alan { font-size: 16px; }
+}
