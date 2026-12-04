@@ -6,7 +6,7 @@ import { ILETISIM, ISLER } from "@/content/site";
 import { IstanbulSaati, OkCapraz, OkSag, useKopyala } from "@/components/Ortak";
 import { useImlec, useGorun } from "@/components/a/parcalar";
 import MenuCubugu, { Logo } from "@/components/a/MenuCubugu";
-import { siGithub, siInstagram } from "simple-icons";
+import { siGithub } from "simple-icons";
 import { kartvizitAc } from "@/components/a/kartvizitAc";
 
 const M = motion;
@@ -58,7 +58,6 @@ export const Alt = () => {
   const baglar = [
     { href: ILETISIM.linkedin, ad: "LinkedIn", alt: "in/emirhanerdal", ikon: <UygIkon yol={LINKEDIN} renk="#0a66c2" /> },
     { href: ILETISIM.github, ad: "GitHub", alt: "EmirhanErdal", ikon: <UygIkon yol={siGithub.path} renk="#24292f" /> },
-    { href: ILETISIM.instagram, ad: "Instagram", alt: "@emiranerdal", ikon: <UygIkon yol={siInstagram.path} renk="#e4405f" /> },
     { tikla: kartvizitAc, ad: tr ? "Kartvizit" : "Business card", alt: tr ? "Rehbere ekle" : "Save contact", ikon: <UygIkon yol={KART} renk="#48484a" cizgi /> },
   ];
   return (
@@ -71,9 +70,12 @@ export const Alt = () => {
             <p className="a-cta-durum"><i aria-hidden="true" />{m.durum}<span aria-hidden="true">·</span>{m.saat} <IstanbulSaati /></p>
             <h2 id="a-cta-baslik" className="a-cta-baslik" aria-label={BASLIK[m.dil].map(([k]) => k).join(" ").replace(" .", ".")}>
               {BASLIK[m.dil].map(([k, vurgu], i) => (
-                <span key={i} className={`a-cta-kelime${k === "." ? " nokta" : ""}`} aria-hidden="true">
-                  <span className={vurgu ? "vurgu" : undefined} style={{ "--k": i }}>{k}</span>
-                </span>
+                <React.Fragment key={i}>
+                  {i ? <span className="a-bb-bosluk" aria-hidden="true"> </span> : null}
+                  <span className={`a-cta-kelime${k === "." ? " nokta" : ""}`} aria-hidden="true">
+                    <span className={vurgu ? "vurgu" : undefined} style={{ "--k": i }}>{k}</span>
+                  </span>
+                </React.Fragment>
               ))}
             </h2>
             <p className="a-cta-metin">{m.contact.metin}</p>
@@ -128,7 +130,6 @@ export const Alt = () => {
               <a href={`mailto:${ILETISIM.eposta}`}>{ILETISIM.eposta}</a>
               <a href={ILETISIM.linkedin} target="_blank" rel="noopener">LinkedIn</a>
               <a href={ILETISIM.github} target="_blank" rel="noopener">GitHub</a>
-              <a href={ILETISIM.instagram} target="_blank" rel="noopener">Instagram</a>
               <a href="#kartvizit" aria-haspopup="dialog" onClick={(e) => { e.preventDefault(); kartvizitAc(); }}>{tr ? "Kartvizit" : "Business card"}</a>
               <p>{m.hero.konum}</p>
             </div>

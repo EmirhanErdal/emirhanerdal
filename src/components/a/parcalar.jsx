@@ -37,7 +37,9 @@ export const Sayac = ({ deger, dil = "en" }) => {
   const ref = useRef(null);
   const sayi = /^[\d.,]+$/.test(deger) ? Number(String(deger).replace(/[.,]/g, "")) : null;
   const [azalt] = useState(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  const [n, setN] = useState(() => (azalt ? sayi : 0));
+  // the real value is in the markup (prerendered HTML, crawlers, no-JS); the count-up from 0 starts the moment
+  // the number's box starts entering the viewport
+  const [n, setN] = useState(sayi);
   useEffect(() => {
     const el = ref.current;
     if (sayi === null || !el || azalt) return undefined;
@@ -45,10 +47,11 @@ export const Sayac = ({ deger, dil = "en" }) => {
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io.disconnect();
+      setN(0);
       const bas = performance.now(), sure = 1800;
       const adim = (t) => { const p = Math.min(1, (t - bas) / sure); setN(Math.round(sayi * (1 - (1 - p) ** 4))); if (p < 1) kare = requestAnimationFrame(adim); };
       kare = requestAnimationFrame(adim);
-    }, { threshold: 0.5 });
+    }, { threshold: 0 });
     io.observe(el);
     return () => { io.disconnect(); cancelAnimationFrame(kare); };
   }, [sayi, azalt]);
@@ -78,8 +81,12 @@ export const BuyukBaslik = ({ ust, baslik, alt, id, as: Etiket = "h2", className
       <Etiket id={id} className="a-bb-baslik" aria-label={baslik.replace(/\*/g, "").replace(/\n/g, " ")}>
         {kelimeler(baslik).map((satir, si) => (
           <span key={si} className="a-bb-satir" aria-hidden="true">
+            {si ? <span className="a-bb-bosluk"> </span> : null}
             {satir.map(({ k, vurgu }, ki) => (
-              <span key={ki} className="a-bb-kelime"><span className={vurgu ? "vurgu" : undefined} style={{ "--k": n++ }}>{k}</span></span>
+              <React.Fragment key={ki}>
+                {ki ? <span className="a-bb-bosluk"> </span> : null}
+                <span className="a-bb-kelime"><span className={vurgu ? "vurgu" : undefined} style={{ "--k": n++ }}>{k}</span></span>
+              </React.Fragment>
             ))}
           </span>
         ))}

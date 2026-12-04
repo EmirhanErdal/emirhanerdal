@@ -14,7 +14,6 @@ export const ILETISIM = {
   eposta: "emirhanerdal49@gmail.com",
   linkedin: "https://www.linkedin.com/in/emirhanerdal",
   github: "https://github.com/EmirhanErdal",
-  instagram: "https://www.instagram.com/emiranerdal/",
   cv: "/cv/emirhan-erdal-cv.pdf",
   cvTr: "/cv/emirhan-erdal-ozgecmis.pdf",
   vcf: "/cv/emirhan-erdal.vcf",

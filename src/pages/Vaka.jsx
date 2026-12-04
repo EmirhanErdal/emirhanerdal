@@ -172,7 +172,6 @@ const Vaka = () => {
   const t = METIN[d];
   const is = ISLER.find((x) => x.slug === slug);
   const v = VAKALAR[slug];
-  useEffect(() => { if (is) document.title = `${is.ad} — Emirhan Erdal`; return () => { document.title = "Emirhan Erdal — Full-stack software engineer"; }; }, [is]);
   if (!is || !v) return <Yok />;
   const sira = ONE_CIKAN.indexOf(slug);
   const sonraki = ISLER.find((x) => x.slug === ONE_CIKAN[(sira + 1) % ONE_CIKAN.length]);

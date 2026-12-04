@@ -8,7 +8,7 @@ import { pathToFileURL } from "node:url";
 const KOK = path.resolve(import.meta.dirname, "..");
 const DIST = path.join(KOK, "dist");
 const SSR = path.join(KOK, "dist-ssr");
-const SITE = "https://emirhanerdal.com";
+const SITE = "https://emirhanerdal.com"; // same as SITE in src/seo.js
 
 const giris = fs.readdirSync(SSR).find((f) => /^entry-server\.m?js$/.test(f));
 const { render, routes } = await import(pathToFileURL(path.join(SSR, giris)).href);

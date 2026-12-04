@@ -117,7 +117,7 @@ const Terminal = () => {
       case "stack":
         return yaz(...m.range.alanlar.map((x) => `  ${x.ad.padEnd(22)}${x.araclar}`));
       case "contact":
-        return yaz({ t: `  email     ${ILETISIM.eposta}`, href: `mailto:${ILETISIM.eposta}` }, { t: "  linkedin  linkedin.com/in/emirhanerdal", href: ILETISIM.linkedin }, { t: "  github    github.com/EmirhanErdal", href: ILETISIM.github }, { t: "  instagram instagram.com/emiranerdal", href: ILETISIM.instagram });
+        return yaz({ t: `  email     ${ILETISIM.eposta}`, href: `mailto:${ILETISIM.eposta}` }, { t: "  linkedin  linkedin.com/in/emirhanerdal", href: ILETISIM.linkedin }, { t: "  github    github.com/EmirhanErdal", href: ILETISIM.github });
       case "card": case "kartvizit": case "open contact.vcf": case "cat contact.vcf":
         kartvizitAc();
         return yaz(L("Opening my business card…", "Kartvizitim açılıyor…"));
