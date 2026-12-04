@@ -34,7 +34,7 @@ const ParcacikYazi = ({ m, ilk = "Emirhan" }) => {
       gc.textAlign = "center"; gc.textBaseline = "middle"; gc.fillStyle = "#000";
       gc.fillText(metin, W / 2, H / 2 + fs * 0.04);
       const veri = gc.getImageData(0, 0, W, H).data;
-      let adim = Math.max(3, Math.round(fs / 42)), noktalar = [];
+      let adim = Math.max(3, Math.round(fs / 42)), noktalar;
       for (;;) {
         noktalar = [];
         for (let y = 0; y < H; y += adim) for (let x = 0; x < W; x += adim) if (veri[(y * W + x) * 4 + 3] > 128) noktalar.push(x, y);
