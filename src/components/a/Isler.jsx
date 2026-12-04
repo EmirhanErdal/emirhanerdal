@@ -281,11 +281,15 @@ export const Karolar = () => {
           baglar={<DisBag href={`${KOK}/perart/`} t={t.site} />}>
           <Pencere src={perartG} />
         </Karo>
-        <Karo sinif="perabayt" ad="perabayt.com" cumle={k.perabayt[0]} alt={k.perabayt[1]}>
+        <Karo sinif="perabayt" ad="perabayt.com" cumle={k.perabayt[0]} alt={k.perabayt[1]}
+          baglar={<DisBag href="https://perabayt-new.vercel.app/" t={t.site} />}>
           <Pencere src={perabaytG} adres="perabayt.com" />
           <Selamlar />
         </Karo>
       </div>
+      <p className="a-isler-hepsi">
+        <Link to={`${dilYolu(d, "/work")}#all`} className="a-btn">{t.hepsi.tumu(PROJELER.length)} <Ok /></Link>
+      </p>
     </section>
   );
 };

@@ -5,7 +5,7 @@ import { DENEYIM } from "@/content/site";
 import { PROJELER } from "@/content/projeler";
 import { Sayac, BuyukBaslik, Yuksel } from "@/components/a/parcalar";
 import Acilis from "@/components/a/Acilis";
-import { Karolar, HerSey } from "@/components/a/Isler";
+import { Karolar } from "@/components/a/Isler";
 import Yetkinlik from "@/components/a/Yetkinlik";
 import "@/styles/a-ev.css";
 
@@ -181,7 +181,6 @@ const Ev = () => {
     <div className="a-ev">
       <Acilis />
       <Karolar />
-      <HerSey />
       <Rakamlar d={d} t={t.rakam} />
       <Yetkinlik />
       <Deneyim d={d} t={t.dy} />
