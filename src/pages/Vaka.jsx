@@ -8,6 +8,8 @@ import { IKON } from "@/content/ikonlar";
 import { BuyukBaslik, YerelMenu, Yuksel, Sayac, useImlec, kaydir, DisOk, Ok } from "@/components/a/parcalar";
 import { Mac, Tel } from "@/components/a/Cihaz";
 import { Iphone } from "@/components/a/Isler";
+import VakaDerin from "@/components/a/VakaDerin";
+import { derinBaglar } from "@/content/vakaDerin";
 import Yok from "@/pages/Yok";
 import "@/styles/a-sayfalar.css";
 
@@ -179,7 +181,7 @@ const Vaka = () => {
   const telG = telefonEkranlari(slug);
   const ekranlar = galeri(slug);
   const canli = v.canli ? <a href={v.canli} target="_blank" rel="noopener" className="a-btn">{d === "tr" ? "Canlı demo" : "Live demo"}</a> : null;
-  const baglar = [["#overview", s.ozet], ["#features", s.ozellik], ["#hood", s.muhendislik]];
+  const baglar = [["#overview", s.ozet], ["#features", s.ozellik], ["#hood", s.muhendislik], ...derinBaglar(slug, d)];
   if (ekranlar.length) baglar.push(["#screens", s.galeri]);
   return (
     <article key={slug} className="a-sy a-vk" style={{ "--renk": is.renk }}>
@@ -248,6 +250,8 @@ const Vaka = () => {
           </div>
         </div>
       </section>
+
+      <VakaDerin slug={slug} d={d} />
 
       <Galeri is={is} liste={ekranlar} s={s} t={t} />
 
