@@ -3,7 +3,7 @@
 //
 // Varlıklar (public/portre, ~/LivePortrait/paketle.py üretir; 21×15 baş pozu, 1192×1600):
 //   b/r_c.webp  taban kare (arka planı saydam, orijinal fotoğrafın ayrıntısıyla netleştirilmiş)
-//   p/r_c.webp  yama atlası: göz kırpma k1 (%66) ve k3 (kapalı)
+//   p/r_c.webp  yama atlası: göz kırpma k1 (yarı kapalı) ve k3 (kapalı); kaynak fotoğrafın Flow düzenlemelerinden
 //   f/r_c.webp  akış atlası: sağ ve alt komşu poza kaba akış + göz bölgesinde 8 göz yönü akışı ve komşulara ince akış
 //
 // Çizim: baş pozu sürekli bir değerdir. İçinde bulunduğu hücrenin dört köşe karesi, pozlar arası akışla aynı
@@ -30,12 +30,20 @@ const IST = { kare: 0, eksik: 0, hicbiri: 0, yuklenen: 0, yukleMs: 0, dongMs: 0,
 if (RAPOR && typeof window !== "undefined") window.__portreIst = IST;
 
 const sinirla = (v, a = -1, b = 1) => Math.max(a, Math.min(b, v));
+// kırpma katmanları arasında saydam geçiş kısa tutulur: uzun çapraz geçişte yarı saydam kapak ve altından görünen
+// iris "hayalet" gibi duruyordu; her kare çoğunlukla tek bir gerçek göz hâli gösterir (0.0001: yamayı yine yükle)
+const kirpmaGecis = (x) => { if (x <= 0) return 0; const u = Math.min(1, Math.max(0, (x - 0.3) / 0.4)); return Math.max(0.0001, u * u * (3 - 2 * u)); };
 const rastgele = (a, b) => a + Math.random() * (b - a);
 const yay = (s, hedef, w, dt) => {
-  // kritik sönümlü yay (s: { x, v })
-  const ivme = w * w * (hedef - s.x) - 2 * w * s.v;
-  s.v += ivme * dt;
-  s.x += s.v * dt;
+  // kritik sönümlü yay (s: { x, v }). Yarı örtük Euler yalnız w·dt < 1 iken kararlı: hızlı göz yayı (w 48) 48 fps'nin
+  // altında (yavaş cihaz, takılan kare) salınıp patlıyordu, bakış sıçrıyordu. Adım w·h ≤ 0.5 olacak biçimde bölünür.
+  const n = Math.max(1, Math.ceil((w * dt) / 0.5));
+  const h = dt / n;
+  for (let i = 0; i < n; i++) {
+    const ivme = w * w * (hedef - s.x) - 2 * w * s.v;
+    s.v += ivme * h;
+    s.x += s.v * h;
+  }
 };
 // yumuşak, tekrar etmeyen gürültü (birkaç sinüs toplamı)
 const gurultu = (t, tohum) =>
@@ -68,7 +76,9 @@ uniform vec4 uFR, uFD;      // köşe 0 akış atlasında sağ/alt akış bölge
 uniform vec2 uGoz;          // göz hareketi: iki komşu yönün ağırlığı (0..1)
 uniform vec4 uBR[4];        // göz kırpma dikdörtgeni (kare uv)
 uniform vec4 uGR[4];        // göz dikdörtgeni (kare uv)
-uniform vec4 uAB[4];        // atlasta seçili kırpma yaması (uv; z=0 → yok)
+uniform vec4 uAB[4];        // atlasta yarı kapalı (k1) kırpma yaması (uv; z=0 → kırpma yok)
+uniform vec4 uAB3[4];       // atlasta kapalı (k3) kırpma yaması (uv)
+uniform vec2 uKir;          // kırpma ağırlıkları: x k1, y k3 (kapanırken k1 belirir, sonra k3 onun üstüne gelir)
 uniform vec4 uFG1[4];       // akış atlasında 1. yönün göz akışı (uv)
 uniform vec4 uFG2[4];       // akış atlasında 2. yönün göz akışı (uv)
 uniform vec4 uFRg, uFDg;    // köşe 0: göz dikdörtgeninde sağ/alt komşuya ince akış (uv; z=0 → yok)
@@ -96,13 +106,14 @@ vec4 kose(sampler2D B, sampler2D P, sampler2D F, int i, vec2 q) {
     }
   }
   vec4 c = texture(B, q);
-  // göz kırpma yaması (kapak) bükülmemiş noktadan: göz bebeğinin akışıyla kaymaz
+  // göz kırpma yaması (kapak) bükülmemiş noktadan: göz bebeğinin akışıyla kaymaz. Kapak sürekli iner: açık → yarı
+  // (k1 ağırlığı 0→1) → kapalı (k3 ağırlığı 0→1); kare arası ara konumlar hareket bulanıklığı gibi görünür
   if (uAB[i].z > 0.0) {
     vec4 r = uBR[i];
     vec2 l = (q0 - r.xy) / r.zw;
     if (icinde(l)) {
-      vec4 p = texture(P, uAB[i].xy + l * uAB[i].zw);
-      c = c * (1.0 - p.a) + p;
+      if (uKir.x > 0.0) { vec4 p = texture(P, uAB[i].xy + l * uAB[i].zw); c = c * (1.0 - p.a * uKir.x) + p * uKir.x; }
+      if (uKir.y > 0.0) { vec4 p = texture(P, uAB3[i].xy + l * uAB3[i].zw); c = c * (1.0 - p.a * uKir.y) + p * uKir.y; }
     }
   }
   return c;
@@ -162,7 +173,7 @@ function glKur(tuval) {
     for (let i = 0; i < KOSE_SAYISI; i++) gl.uniform1i(u(`${on}${i}`), j * KOSE_SAYISI + i);
   });
   const yer = {};
-  for (const ad of ["uKes", "uAg", "uDonus", "uPivot", "uPozAkis", "uKod", "uBoyut", "uFR", "uFD", "uFRg", "uFDg", "uGoz", "uBR", "uGR", "uAB", "uFG1", "uFG2"]) yer[ad] = u(ad);
+  for (const ad of ["uKes", "uAg", "uDonus", "uPivot", "uPozAkis", "uKod", "uBoyut", "uFR", "uFD", "uFRg", "uFDg", "uGoz", "uBR", "uGR", "uAB", "uAB3", "uKir", "uFG1", "uFG2"]) yer[ad] = u(ad);
   // boş doku (eksik köşe için)
   const bos = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, bos);
@@ -425,22 +436,30 @@ export function portreBaslat({ kap, tuval, mobil = false, onKare = null }) {
   let sonKirpmaCizildi = false;             // (geliştirme ölçümü) son karede kırpma yaması çizildi mi                    // son çizimde dört köşenin kırpma yaması hazır mıydı
 
   const kirpmaZamanla = (t) => {
-    // insanlarda aralıklar düzensiz: kısa aralıklar sık, uzunlar seyrek
-    sonrakiKirpma = t + Math.min(8000, 1300 + -Math.log(1 - Math.random()) * 2600);
+    // insanlarda aralıklar düzensiz: başlangıçtan başlangıca 2–6 sn (kırpmanın kendisi ~0.3 sn), kısalar daha sık
+    sonrakiKirpma = t + 1700 + Math.pow(Math.random(), 1.35) * 4000;
   };
   const kirpmaBaslat = (t) => {
     if (kirpma || t - sonKirpma < 1500) return;
     if (!yamaHazir) { sonrakiKirpma = t + 300; return; }   // yamalar hazır olunca başla
-    kirpma = { bas: t, cift: false };      // çift kırpma yok: "üst üste kırpıyor" gibi görünüyordu
+    kirpma = { bas: t, cift: Math.random() < 0.07 };       // seyrek çift kırpma
   };
-  // göz kırpma zaman çizelgesi (ms): k1 → k3 (kapanma + kapalı) → k1 (açılma) → açık
-  const KIRPMA = [[1, 35], [3, 95], [1, 120]];
+  // göz kırpma (ms; seviye 0 açık, 1 yarı kapalı, 2 kapalı): kapanma ~85 (yarıdan geçerek, hızlanarak), kapalı ~50,
+  // açılma ~180 (yarıdan geçerek, yavaşlayarak). Gerçek kırpmada kapak hızla iner, daha yavaş kalkar.
+  const KIRPMA = [[0, 2, 85, "hiz"], [2, 2, 50], [2, 0, 180, "yav"]];
   const kirpmaSeviyesi = (t) => {
     if (!kirpma) return 0;
     let g = t - kirpma.bas;
-    for (const [s, sure] of KIRPMA) { if (g < sure) return s; g -= sure; }
+    for (const [a, b, sure, tur] of KIRPMA) {
+      if (g < sure) {
+        let u = g / sure;
+        u = tur === "hiz" ? u * u : tur === "yav" ? 1 - (1 - u) * (1 - u) : u;
+        return Math.max(0.0001, a + (b - a) * u);
+      }
+      g -= sure;
+    }
     sonKirpma = t;
-    if (kirpma.cift) { kirpma = { bas: t + 90, cift: false }; return 0; }
+    if (kirpma.cift) { kirpma = { bas: t + rastgele(80, 140), cift: false }; return 0; }
     kirpma = null;
     kirpmaZamanla(t);
     return 0;
@@ -605,17 +624,17 @@ export function portreBaslat({ kap, tuval, mobil = false, onKare = null }) {
       // yarım piksel içeriden: komşu bölgeye taşmasın
       const r4 = (x, y, w, h, tw, th) => [(x + 0.5) / tw, (y + 0.5) / th, (w - 1) / tw, (h - 1) / th];
       const satir = (m, i) => r4(0, A.akis[1] + pad + i * (m.ge[1] + pad), m.ge[0], m.ge[1], m.f[0], m.f[1]);
-      const BR = [], GR = [], AB = [], FG1 = [], FG2 = [];
+      const BR = [], GR = [], AB = [], AB3 = [], FG1 = [], FG2 = [];
       for (let i = 0; i < 4; i++) {
         const k = koseler[i];
         const m = k && A.pozlar[pozAd(k[0], k[1])];
-        if (!m || i >= n) { BR.push(0, 0, 1, 1); GR.push(0, 0, 1, 1); AB.push(0, 0, 0, 0); FG1.push(0, 0, 0, 0); FG2.push(0, 0, 0, 0); continue; }
+        if (!m || i >= n) { BR.push(0, 0, 1, 1); GR.push(0, 0, 1, 1); AB.push(0, 0, 0, 0); AB3.push(0, 0, 0, 0); FG1.push(0, 0, 0, 0); FG2.push(0, 0, 0, 0); continue; }
         const [bx, by, bw, bh] = m.b, [gx2, gy2, gw, gh] = m.g, [aw, ah] = m.a;
         BR.push(bx / W, by / Hh, bw / W, bh / Hh);
         GR.push(gx2 / W, gy2 / Hh, gw / W, gh / Hh);
         if (yamaTamam && kirpmaSev && tp[i]) kirpmaCizildi = true;
-        if (yamaTamam && kirpmaSev && tp[i]) AB.push(...r4(0, (kirpmaSev === 1 ? 0 : 1) * (bh + pad), bw, bh, aw, ah));
-        else AB.push(0, 0, 0, 0);
+        if (yamaTamam && kirpmaSev && tp[i]) { AB.push(...r4(0, 0, bw, bh, aw, ah)); AB3.push(...r4(0, bh + pad, bw, bh, aw, ah)); }
+        else { AB.push(0, 0, 0, 0); AB3.push(0, 0, 0, 0); }
         FG1.push(...satir(m, y1));
         FG2.push(...satir(m, y2));
       }
@@ -641,7 +660,8 @@ export function portreBaslat({ kap, tuval, mobil = false, onKare = null }) {
       g.uniform4fv(Y.uFRg, ince ? satir(m0, 8) : [0, 0, 0, 0]);
       g.uniform4fv(Y.uFDg, ince ? satir(m0, 9) : [0, 0, 0, 0]);
       g.uniform2f(Y.uGoz, e1, e2);
-      g.uniform4fv(Y.uBR, BR); g.uniform4fv(Y.uGR, GR); g.uniform4fv(Y.uAB, AB); g.uniform4fv(Y.uFG1, FG1); g.uniform4fv(Y.uFG2, FG2);
+      g.uniform2f(Y.uKir, kirpmaGecis(Math.min(1, kirpmaSev)), kirpmaGecis(Math.max(0, kirpmaSev - 1)));
+      g.uniform4fv(Y.uBR, BR); g.uniform4fv(Y.uGR, GR); g.uniform4fv(Y.uAB, AB); g.uniform4fv(Y.uAB3, AB3); g.uniform4fv(Y.uFG1, FG1); g.uniform4fv(Y.uFG2, FG2);
       g.drawArrays(g.TRIANGLES, 0, 3);
       sonKirpmaCizildi = kirpmaCizildi;
     } else {
@@ -663,7 +683,9 @@ export function portreBaslat({ kap, tuval, mobil = false, onKare = null }) {
       if (kirpmaSev && at && m) {
         const [bx, by, bw, bh] = m.b;
         const sx = w / A.gen, sy = h / A.yuk, ao = at.width / m.a[0];
-        ctx2.drawImage(at, 0, (kirpmaSev === 1 ? 0 : 1) * (bh + A.pad) * ao, bw * ao, bh * ao, bx * sx, by * sy, bw * sx, bh * sy);
+        ctx2.globalAlpha = kirpmaGecis(Math.min(1, kirpmaSev));
+        ctx2.drawImage(at, 0, (kirpmaSev < 1.5 ? 0 : 1) * (bh + A.pad) * ao, bw * ao, bh * ao, bx * sx, by * sy, bw * sx, bh * sy);
+        ctx2.globalAlpha = 1;
       }
     }
     return true;
@@ -755,7 +777,9 @@ export function portreBaslat({ kap, tuval, mobil = false, onKare = null }) {
     if (sicrama > 0.6 && Math.random() < 0.35 && !OLCUM) kirpmaBaslat(t);
     oncekiT = hedef;
     if (!kirpma && t >= sonrakiKirpma && !OLCUM) kirpmaBaslat(t);
-    const kirpmaSev = kirpma && t >= kirpma.bas ? kirpmaSeviyesi(t) : 0;
+    let kirpmaSev = kirpma && t >= kirpma.bas ? kirpmaSeviyesi(t) : 0;
+    // yalnız geliştirmede, denetim görüntüleri için: window.__kirpmaSabit = 1.5 → kırpma bu seviyede sabit (0 açık, 1 yarı, 2 kapalı)
+    if (import.meta.env.DEV && window.__kirpmaSabit >= 0) kirpmaSev = window.__kirpmaSabit;
 
     // --- küçük göz sıçramaları (bakarken)
     if (t > sonrakiMikro) {

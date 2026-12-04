@@ -9,8 +9,8 @@ import "@/styles/portre.css";
 // taşır. Motor hazır olunca onun yerine başı saydam gövde tabanı geçer, baş tuvali fotoğraf karesinin yerine oturur.
 
 const TABAN = "/portre/ben.webp";
-// Live head is switched off for now: the site shows the static Flow photo only.
-const CANLI = false;
+// Canlı baş açık: dinlenme pozu ben.webp ile birebir aynı, yalnız baş hareket eder (gövde govde_alt.webp, sabit).
+const CANLI = true;
 const GOVDE = "/portre/govde_alt.webp";
 // smaller copies for phones; must match the preload in index.html
 export const TABAN_SRCSET = "/portre/ben-640.webp 640w, /portre/ben-960.webp 960w, /portre/ben.webp 1610w";
