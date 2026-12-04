@@ -96,7 +96,7 @@ export const VAKALAR = {
   },
   peramar: {
     rol: { en: "Product design · Frontend", tr: "Ürün tasarımı · Arayüz" },
-    canli: "https://emirhanerdal.github.io/peramar/",
+    canli: "https://perabayt.github.io/peramar/",
     ozet: {
       en: ["PERAMAR is an operations app for supermarket chains where everyone — from the shelf to the owner — uses the same system and sees only their own work: shelf staff, warehouse pickers, drivers, store managers, auditors, regional managers, purchasing and the owner.",
         "It replaces WhatsApp groups, paper forms and Excel files with one app on the phone, tablet and computer."],
@@ -152,7 +152,7 @@ export const VAKALAR = {
   },
   "denetim-cebi": {
     rol: { en: "Product design · Frontend", tr: "Ürün tasarımı · Arayüz" },
-    canli: "https://emirhanerdal.github.io/denetim-cebi/",
+    canli: "https://perabayt.github.io/denetim-cebi/",
     ozet: {
       en: ["Denetim Cebi is a free phone app for field auditors of a cargo company: tick the checklist, photograph what's wrong, dictate notes — and the report text, PDF and Excel are ready when the visit ends.",
         "It works offline and keeps everything on the phone: there is no server, so there is nothing to leak."],
