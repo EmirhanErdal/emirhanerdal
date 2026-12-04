@@ -31,7 +31,7 @@ const METIN = {
         [String(FILM), "films", "Brand, ad and launch films, from script to final cut.", "Films", "#8a6cff"],
       ],
     },
-    dy: { ust: "Experience", baslik: "Where have I worked?\n*From* *internship* *to* *today.*", alt: "Six years, seven chapters. Scroll slowly.", simdi: "Now", egitim: "Education" },
+    dy: { ust: "Experience", baslik: "Where have I worked?\n*From* *internship* *to* *today.*", alt: "Four internships, then full-time since November 2024.", simdi: "Now", egitim: "Education" },
   },
   tr: {
     rakam: {
@@ -45,7 +45,7 @@ const METIN = {
         [String(FILM), "film", "Marka, reklam ve tanıtım filmleri; senaryodan son kurguya.", "Filmler", "#8a6cff"],
       ],
     },
-    dy: { ust: "Deneyim", baslik: "Nerelerde çalıştım?\n*Stajdan* *bugüne.*", alt: "Altı yıl, yedi durak. Yavaş kaydırın.", simdi: "Şimdi", egitim: "Eğitim" },
+    dy: { ust: "Deneyim", baslik: "Nerelerde çalıştım?\n*Stajdan* *bugüne.*", alt: "Dört staj, ardından Kasım 2024’ten beri tam zamanlı.", simdi: "Şimdi", egitim: "Eğitim" },
   },
 };
 
