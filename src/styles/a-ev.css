@@ -22,7 +22,7 @@
 
 /* ---------------------------------------------------------------- deneyim: yapışık sahne */
 .a-dy { padding: clamp(110px, 15vh, 180px) 0 0; background: var(--a-zemin); }
-.a-dy-kap { position: relative; height: calc(var(--n) * 72vh + 100vh); margin-top: clamp(16px, 3vh, 40px); }
+.a-dy-kap { position: relative; height: calc(var(--n) * 42vh + 100vh); margin-top: clamp(16px, 3vh, 40px); }
 .a-dy-sahne {
   position: sticky; top: var(--ust); display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; align-items: center;
   column-gap: clamp(32px, 5vw, 104px); width: var(--a-genis); height: calc(100svh - var(--ust)); margin: 0 auto; padding: 0 clamp(0px, 3vw, 40px) clamp(26px, 5vh, 52px);
@@ -64,7 +64,7 @@
   .a-rk-izgara { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 833px) {
-  .a-dy-kap { height: calc(var(--n) * 64vh + 100vh); }
+  .a-dy-kap { height: calc(var(--n) * 38vh + 100vh); }
   .a-dy-sahne { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; align-items: start; top: 44px; height: calc(100svh - 44px); padding-top: clamp(18px, 4vh, 40px); }
   .a-dy-sol { text-align: left; }
   .a-dy-yil { font-size: clamp(92px, 27vw, 150px); }

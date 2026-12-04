@@ -16,6 +16,15 @@ if (import.meta.env.PROD) {
   );
 }
 
+// Vercel Web Analytics: cookieless page views, served from this origin (fits the CSP). Production only; it needs
+// Web Analytics turned on for the project in the Vercel dashboard, otherwise the script is a harmless 404.
+if (import.meta.env.PROD) {
+  const olcum = document.createElement("script");
+  olcum.defer = true;
+  olcum.src = "/_vercel/insights/script.js";
+  document.head.appendChild(olcum);
+}
+
 // The "tourpigo" wordmark font (a 8-letter subset) is not needed for the first paint: load it without blocking.
 const yaziTipi = document.createElement("link");
 yaziTipi.rel = "stylesheet";
