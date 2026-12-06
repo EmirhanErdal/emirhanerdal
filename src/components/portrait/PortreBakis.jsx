@@ -8,12 +8,14 @@ import "@/styles/portre.css";
 // Altta her zaman tam taban <img> durur: yüklenirken ve azaltılmış hareket tercihinde görünen odur, alt metni de
 // taşır. Motor hazır olunca onun yerine başı saydam gövde tabanı geçer, baş tuvali fotoğraf karesinin yerine oturur.
 
-const TABAN = "/portre/ben.webp";
+// ?v=: portre dosyalarının içerik özeti (vite.config.js); dosya değişince adres de değişir, eski önbellek kullanılmaz
+const V = `?v=${import.meta.env.VITE_PORTRE_SURUM}`;
+const TABAN = `/portre/ben.webp${V}`;
 // Canlı baş açık: dinlenme pozu ben.webp ile birebir aynı, yalnız baş hareket eder (gövde govde_alt.webp, sabit).
 const CANLI = true;
-const GOVDE = "/portre/govde_alt.webp";
+const GOVDE = `/portre/govde_alt.webp${V}`;
 // smaller copies for phones; must match the preload in index.html
-export const TABAN_SRCSET = "/portre/ben-640.webp 640w, /portre/ben-960.webp 960w, /portre/ben.webp 1610w";
+export const TABAN_SRCSET = `/portre/ben-640.webp${V} 640w, /portre/ben-960.webp${V} 960w, /portre/ben.webp${V} 1610w`;
 export const TABAN_SIZES = "(max-width: 833px) 70vw, 45vw";
 
 const PortreBakis = ({ alt, className = "", onKare = null }) => {
