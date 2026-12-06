@@ -21,6 +21,8 @@
 // imleç pencereden çıkınca izleyiciye döner.
 
 const KOK = "/portre/";
+// dosyalar aynı adla güncellenir: adres içerik özetini taşır (vite.config.js), eski önbellek kullanılmaz
+const SURUM = `?v=${import.meta.env.VITE_PORTRE_SURUM}`;
 // yalnız geliştirmede, ölçüm için: ?olcum → göz kırpma kapalı (titreme ölçümünü bozmasın)
 const OLCUM = import.meta.env.DEV && typeof location !== "undefined" && location.search.includes("olcum");
 // ?rapor: gerçek tarayıcıda (Safari) kullanıcının kendi hareketiyle 20 sn ölçüm; özet yerel rapor sunucusuna
@@ -339,7 +341,7 @@ export function portreBaslat({ kap, tuval, mobil = false, onKare = null }) {
   const indir = async (yol) => {
     if (bloblar.has(yol)) return;
     try {
-      const y = await fetch(KOK + yol);
+      const y = await fetch(KOK + yol + SURUM);
       if (y.ok) bloblar.set(yol, await y.blob());
     } catch { /* yeniden denenmez; o poz atlanır */ }
   };
@@ -860,7 +862,7 @@ export function portreBaslat({ kap, tuval, mobil = false, onKare = null }) {
 
   (async () => {
     try {
-      A = await (await fetch(KOK + "ayarlar.json")).json();
+      A = await (await fetch(KOK + "ayarlar.json" + SURUM)).json();
     } catch { return; }
     if (iptal) return;
     try { gl = glKur(tuval); } catch { gl = null; }

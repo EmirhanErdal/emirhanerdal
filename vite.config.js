@@ -3,6 +3,27 @@ import { fileURLToPath, URL } from "node:url";
 import react from "@vitejs/plugin-react";
 import { imagetools } from "vite-imagetools";
 import { tuzakEklentisi } from "./tools/tuzak.js";
+import { createHash } from "node:crypto";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+
+// Portre dosyaları aynı adla güncellenir ama tarayıcıda 7 gün önbellekte kalır (vercel.json): eski gövde yeni başla
+// karışmasın diye adreslerine içeriklerinin özeti eklenir (?v=…). Kodda import.meta.env.VITE_PORTRE_SURUM,
+// index.html'de %VITE_PORTRE_SURUM%.
+const portreSurumu = () => {
+  const kok = fileURLToPath(new URL("./public/portre", import.meta.url));
+  const h = createHash("sha1");
+  const gez = (d) => {
+    for (const ad of readdirSync(d).sort()) {
+      const yol = join(d, ad);
+      if (statSync(yol).isDirectory()) gez(yol);
+      else h.update(yol.slice(kok.length)).update(readFileSync(yol));
+    }
+  };
+  gez(kok);
+  return h.digest("hex").slice(0, 10);
+};
+process.env.VITE_PORTRE_SURUM = portreSurumu();
 
 // emirhanerdal.com — Vite + React. "@" kaynak klasörü; görseller imagetools ile webp ve srcset'e çevrilir.
 // tuzakEklentisi: /wp-admin, /.env gibi saldırı yollarını geliştirmede de "İyi deneme" sayfasına düşürür (yayında vercel.json).
