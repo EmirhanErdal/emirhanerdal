@@ -61,7 +61,7 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
     },
     {
-      "source": "/og.png",
+      "source": "/og(-tr|-en)?.png",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=86400" },
         { "key": "Cross-Origin-Resource-Policy", "value": "cross-origin" }
