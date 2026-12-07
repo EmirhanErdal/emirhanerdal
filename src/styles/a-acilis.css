@@ -53,8 +53,9 @@ html[data-tema="koyu"] .a-hero-alt { color: var(--a-ikincil); }
 /* telefon: yazı ortada ve başın hemen üstünde, portre altında ortada. Sahne akışa döner (sabit yükseklik yok):
    portrenin üstündeki boşluk (~%29) eksi kenar boşluğuyla yenir, böylece selam saçın ~24 px üstünde durur. */
 @media (max-width: 833px) {
-  .a-hero-ic { --pb: min(132vw, 560px); width: calc(100% - 16px); height: auto; display: flex; flex-direction: column; align-items: center; padding-top: clamp(32px, 6vh, 56px); }
-  .a-hero-yazi { position: relative; inset: auto; translate: none; width: 100%; padding-inline: 20px; justify-items: center; gap: 12px; text-align: center; }
+  /* sahne en az ilk ekran boyunda; fazla boşluk yazının ÜSTÜNE gider (margin-top: auto), portre ekranın altına oturur */
+  .a-hero-ic { --pb: min(132vw, 560px); width: calc(100% - 16px); height: auto; min-height: calc(100svh - var(--ust)); display: flex; flex-direction: column; align-items: center; padding-top: clamp(32px, 6vh, 56px); }
+  .a-hero-yazi { position: relative; inset: auto; translate: none; width: 100%; margin-top: auto; padding-inline: 20px; justify-items: center; gap: 12px; text-align: center; }
   .a-hero-baslik { font-size: clamp(34px, 10vw, 60px); }
   .a-hero-baslik.bk-glitch { justify-content: center; }
   .a-hero-alt { font-size: 16px; }

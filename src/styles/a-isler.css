@@ -326,6 +326,7 @@ html[data-tema="koyu"] .a-kart-durum.canli { color: #30d158; }
   .a-uclu-sekmeler small { display: none; }
   .a-uclu-sekmeler img { width: 32px; height: 32px; }
   .a-uclu-dolum { left: 16px; right: 16px; }
+  .a-isler { padding-top: 64px; } /* portrenin hemen altından başlar */
   .a-tp { padding: 56px 20px 48px; }
   /* telefon: üç sayı tek sırada, her biri kendi sütununun ortasında */
   .a-tp-rakam { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; }
