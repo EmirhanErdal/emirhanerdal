@@ -256,3 +256,17 @@ html[data-tema="koyu"] .a-alt-imza { --imza: 245, 245, 247; }
   .a-bb-ust, .a-bb-alt, .a-bb-kelime > span { opacity: 1; translate: none; rotate: none; transition: none; }
   .a-bb-ust i { scale: 1 1; }
 }
+
+/* yana kaydırılan şerit ipucu (parcalar.jsx YanIpucu): "Kaydır →" (ok hafifçe gidip gelir; bir kez kaydırınca söner) ve noktalar */
+.a-yan-ipucu { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.a-yan-yazi { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 13px; font-weight: 600; letter-spacing: -0.005em; color: var(--a-ucuncu); transition: opacity 0.5s var(--a-yay); }
+.a-yan-yazi svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; animation: a-yan-ok 1.6s var(--a-yay) infinite; }
+.a-yan-ipucu.kaydi .a-yan-yazi { opacity: 0; }
+@keyframes a-yan-ok { 0%, 100% { translate: 0 0; } 50% { translate: 5px 0; } }
+.a-yan-noktalar { display: inline-flex; align-items: center; gap: 2px; margin-inline-start: auto; }
+.a-yan-noktalar > i, .a-yan-noktalar button i { display: block; width: 7px; height: 7px; border-radius: 999px; background: currentColor; opacity: 0.22; transition: width 0.4s var(--a-yay), opacity 0.4s; }
+.a-yan-noktalar > i { margin: 0 3px; }
+.a-yan-noktalar button { display: grid; place-items: center; min-width: 22px; height: 44px; padding: 0 4px; border: 0; background: none; color: inherit; cursor: pointer; }
+.a-yan-noktalar .simdi, .a-yan-noktalar .simdi i { width: 22px; opacity: 0.85; }
+.a-yan-noktalar button.simdi { width: auto; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .a-yan-yazi svg { animation: none; } }

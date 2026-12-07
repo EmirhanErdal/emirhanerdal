@@ -144,3 +144,63 @@ export const YerelMenu = ({ ad, baglar, eylem }) => (
     </div>
   </nav>
 );
+
+// ------------------------------------------------------------------ yana kaydırılan şerit (telefon)
+// useYanSira: kaydırılan kabın içinde şu an hangi öğenin başta durduğunu verir (CSS "order" ile dizilse bile görsel
+// sıraya göre) ve o öğeye kaydıran git(j). YanIpucu: altında noktalar ve kayan ok ile "Kaydır" yazısı; kullanıcı bir kez
+// kaydırınca yazı söner, noktalar kalır. dugme=false: aria-hidden bir görselin içinde (noktalar düğme olmaz).
+export const useYanSira = (ref) => {
+  const [sira, setSira] = useState(0);
+  const [kaydi, setKaydi] = useState(false);
+  // öğelerin kabın içeriğine göre sol kenarı (offsetParent'tan bağımsız), soldan sağa sıralı
+  const ogeler = () => {
+    const el = ref.current;
+    if (!el) return [];
+    const kok = el.getBoundingClientRect().left - el.scrollLeft;
+    return [...el.children].filter((c) => c.offsetWidth > 0)
+      .map((c) => ({ c, x: c.getBoundingClientRect().left - kok })).sort((a, b) => a.x - b.x);
+  };
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    let kare = 0;
+    const olc = () => {
+      kare = 0;
+      const liste = ogeler();
+      if (!liste.length) return;
+      const pay = parseFloat(getComputedStyle(el).scrollPaddingInlineStart) || 0;
+      const sol = el.scrollLeft + pay;
+      let en = 0;
+      liste.forEach((o, j) => { if (Math.abs(o.x - sol) < Math.abs(liste[en].x - sol)) en = j; });
+      // en sağa varınca son öğe (son öğe başa gelemeyebilir)
+      if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 4) en = liste.length - 1;
+      setSira(en);
+      if (en > 0 || el.scrollLeft > 40) setKaydi(true);
+    };
+    const dinle = () => { if (!kare) kare = requestAnimationFrame(olc); };
+    el.addEventListener("scroll", dinle, { passive: true });
+    olc();
+    return () => { el.removeEventListener("scroll", dinle); cancelAnimationFrame(kare); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ref]);
+  const git = (j) => {
+    const el = ref.current;
+    const o = ogeler()[j];
+    if (!el || !o) return;
+    const pay = parseFloat(getComputedStyle(el).scrollPaddingInlineStart) || 0;
+    const azalt = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollTo({ left: o.x - pay, behavior: azalt ? "auto" : "smooth" });
+  };
+  return { sira, kaydi, git };
+};
+
+export const YanIpucu = ({ n, sira, kaydi, git, yazi, etiketler, dugme = true, className = "" }) => (
+  <div className={`a-yan-ipucu${kaydi ? " kaydi" : ""} ${className}`}>
+    <span className="a-yan-yazi" aria-hidden="true">{yazi}<svg viewBox="0 0 16 16"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" /></svg></span>
+    <span className="a-yan-noktalar">
+      {Array.from({ length: n }, (_, j) => (dugme
+        ? <button key={j} type="button" className={j === sira ? "simdi" : ""} onClick={() => git(j)} aria-label={etiketler?.[j] || String(j + 1)} aria-current={j === sira ? "true" : undefined}><i /></button>
+        : <i key={j} className={j === sira ? "simdi" : ""} />))}
+    </span>
+  </div>
+);

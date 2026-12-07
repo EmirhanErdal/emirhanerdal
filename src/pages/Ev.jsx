@@ -3,7 +3,7 @@ import { motion, AnimatePresence, useScroll, useMotionValueEvent, useReducedMoti
 import { useDil } from "@/dil";
 import { DENEYIM } from "@/content/site";
 import { PROJELER } from "@/content/projeler";
-import { Sayac, BuyukBaslik, Yuksel } from "@/components/a/parcalar";
+import { Sayac, BuyukBaslik, Yuksel, useYanSira, YanIpucu } from "@/components/a/parcalar";
 import Acilis from "@/components/a/Acilis";
 import { Karolar } from "@/components/a/Isler";
 import Yetkinlik from "@/components/a/Yetkinlik";
@@ -31,7 +31,7 @@ const METIN = {
         [String(FILM), "films", "Brand, ad and launch films, from script to final cut.", "Films", "#8a6cff"],
       ],
     },
-    dy: { ust: "Experience", baslik: "Where have I worked?\n*From* *internship* *to* *today.*", alt: "Four internships, then full-time since November 2024.", simdi: "Now", egitim: "Education" },
+    dy: { ust: "Experience", baslik: "Where have I worked?\n*From* *internship* *to* *today.*", alt: "Four internships, then full-time since November 2024.", simdi: "Now", egitim: "Education", kaydir: "Swipe" },
   },
   tr: {
     rakam: {
@@ -45,7 +45,7 @@ const METIN = {
         [String(FILM), "film", "Marka, reklam ve tanıtım filmleri; senaryodan son kurguya.", "Filmler", "#8a6cff"],
       ],
     },
-    dy: { ust: "Deneyim", baslik: "Nerelerde çalıştım?\n*Stajdan* *bugüne.*", alt: "Dört staj, ardından Kasım 2024’ten beri tam zamanlı.", simdi: "Şimdi", egitim: "Eğitim" },
+    dy: { ust: "Deneyim", baslik: "Nerelerde çalıştım?\n*Stajdan* *bugüne.*", alt: "Dört staj, ardından Kasım 2024’ten beri tam zamanlı.", simdi: "Şimdi", egitim: "Eğitim", kaydir: "Kaydırın" },
   },
 };
 
@@ -91,6 +91,29 @@ const Yil = ({ yil }) => (
 const Cumle = ({ metin }) => {
   const k = metin.split(" ");
   return <span className="a-dy-cumle-ic" style={{ "--wn": k.length }}>{k.map((w, i) => <span key={i} style={{ "--w": i }}>{w} </span>)}</span>;
+};
+
+// telefonda deneyim: yapışık sahne yerine yana kaydırılan kartlar (sıradakinin kenarı görünür), altında "kaydırın"
+// ipucu ve her durağa atlatan noktalar. İki görünüm de çizilir, CSS ekrana göre birini gizler (önceden çizimle uyumlu).
+const DeneyimYan = ({ liste, t }) => {
+  const ref = useRef(null);
+  const { sira, kaydi, git } = useYanSira(ref);
+  return (
+    <div className="a-dy-yan">
+      <ol ref={ref} className="a-dy-seritler">
+        {liste.map((x) => (
+          <li key={`${x.yer}-${x.yil}`} className="a-dy-yk">
+            <span className="a-dy-yk-yil">{x.yil}</span>
+            <p className="a-dy-tarih">{x.tarih}{x.simdi ? <b>{t.simdi}</b> : null}</p>
+            <p className="a-dy-yer">{x.yer}</p>
+            <h3 className="a-dy-rol">{x.rol}</h3>
+            <p className="a-dy-yk-cumle">{x.cumle}</p>
+          </li>
+        ))}
+      </ol>
+      <YanIpucu className="a-dy-yan-ipucu" n={liste.length} sira={sira} kaydi={kaydi} git={git} yazi={t.kaydir} etiketler={liste.map((x) => `${x.yil} · ${x.yer}`)} />
+    </div>
+  );
 };
 
 const Deneyim = ({ d, t }) => {
@@ -141,6 +164,7 @@ const Deneyim = ({ d, t }) => {
   return (
     <section id="experience" className="a-dy" aria-labelledby="a-dy-baslik">
       <BuyukBaslik id="a-dy-baslik" ust={t.ust} baslik={t.baslik} alt={t.alt} />
+      <DeneyimYan liste={liste} t={t} />
       <div ref={kap} className="a-dy-kap" style={{ "--n": n }}>
         <div className="a-dy-sahne">
           <div className="a-dy-sol">

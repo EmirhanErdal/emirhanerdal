@@ -50,15 +50,16 @@ html[data-tema="koyu"] .a-hero-alt { color: var(--a-ikincil); }
   .a-hero-ic { --pb: min(80%, 64vw); }
   .a-hero-portre { inset-inline-end: 0; }
 }
-/* telefon: yazı üstte, portre altta ortada */
+/* telefon: yazı ortada ve başın hemen üstünde, portre altında ortada. Sahne akışa döner (sabit yükseklik yok):
+   portrenin üstündeki boşluk (~%29) eksi kenar boşluğuyla yenir, böylece selam saçın ~24 px üstünde durur. */
 @media (max-width: 833px) {
-  .a-hero-ic { width: calc(100% - 16px); height: max(600px, calc(100svh - var(--ust))); }
-  .a-hero-yazi { inset-inline: 20px; top: clamp(28px, 6vh, 56px); bottom: auto; translate: none; width: auto; gap: 12px; }
+  .a-hero-ic { --pb: min(132vw, 560px); width: calc(100% - 16px); height: auto; display: flex; flex-direction: column; align-items: center; padding-top: clamp(32px, 6vh, 56px); }
+  .a-hero-yazi { position: relative; inset: auto; translate: none; width: 100%; padding-inline: 20px; justify-items: center; gap: 12px; text-align: center; }
   .a-hero-baslik { font-size: clamp(34px, 10vw, 60px); }
+  .a-hero-baslik.bk-glitch { justify-content: center; }
   .a-hero-alt { font-size: 16px; }
-  .a-hero-portre { inset-inline-end: auto; left: 50%; height: 62%; translate: -50% 0; animation-name: a-portre-orta; }
+  .a-hero-portre { position: relative; inset: auto; flex: none; height: var(--pb); margin-top: calc(var(--pb) * -0.245); }
 }
-@keyframes a-portre-orta { from { translate: -50% 60px; } to { translate: -50% 0; } }
 @media (prefers-reduced-motion: reduce) {
   .a-hero-unvan, .a-hero-baslik, .a-hero-alt, .a-hero-portre { opacity: 1; animation: none; }
 }

@@ -68,6 +68,9 @@
 .a-yk-pencere-ust i:nth-child(2) { background: #febc2e; }
 .a-yk-pencere-ust i:nth-child(3) { background: #28c840; }
 .a-yk-pencere img { display: block; width: 100%; height: auto; }
+/* telefonda kaydırılan şerit; masaüstünde kap yok sayılır (pencereler doğrudan görsele göre konumlanır) */
+.a-yk-pencereler { display: contents; }
+.a-yk-pencere-ad, .a-yk-yan { display: none; }
 
 /* 02 güvenlik: kayıtlar; yalnız sizinki açık, ötekiler kilitli ve bulanık */
 .a-yk-guvenlik .a-yk-gorsel, .a-yk-veri .a-yk-gorsel { display: flex; flex-direction: column; justify-content: flex-end; }
@@ -142,20 +145,20 @@ html[data-tema="koyu"] .a-yk-defter .sutun:last-of-type .yigin i { background: c
 @keyframes a-yk-don { to { rotate: 360deg; } }
 .a-yk-sohbet .o { align-self: flex-start; padding: 11px 15px; border-radius: 20px 20px 20px 6px; background: var(--a-gri); transition-delay: 1.9s; }
 
-/* 06 tasarım · 3B · film: yelpaze; imleç gelince açılır */
+/* 06 tasarım · 3B · film: dikey film kareleri (sessiz döngü videolar) ve perArt yelpazesi; imleç gelince açılır */
 .a-yk-yelpaze { position: absolute; inset: 0; display: block; }
 .a-yk-yelpaze .kare {
-  position: absolute; left: 50%; top: 50%; width: 64%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 16px; background: #111;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 30px 60px -24px rgba(0, 0, 0, 0.5); z-index: calc(3 - var(--a));
-  translate: calc(-50% + var(--i) * (26% + var(--ic, 0) * 22%)) calc(-50% + var(--a) * (6% - var(--ic, 0) * 4%));
-  rotate: calc(var(--i) * (5deg + var(--ic, 0) * 3deg)); scale: calc(1 - var(--a) * 0.12);
+  position: absolute; left: 50%; top: 50%; width: clamp(150px, 26%, 230px); aspect-ratio: 9 / 16; overflow: hidden; border-radius: 18px; background: #111;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 30px 60px -24px rgba(0, 0, 0, 0.5); z-index: calc(10 - var(--a) * 2);
+  translate: calc(-50% + var(--i) * (54% + var(--ic, 0) * 16%)) calc(-50% + var(--a) * (5% - var(--ic, 0) * 3%));
+  rotate: calc(var(--i) * (3.5deg + var(--ic, 0) * 1.5deg)); scale: calc(1 - var(--a) * 0.07);
 }
-.a-yk-yelpaze .kare img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.a-yk-yelpaze .kare video, .a-yk-yelpaze .kare img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .a-yk-yelpaze .kare b {
-  position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px 6px 8px; border-radius: 999px;
-  background: rgba(0, 0, 0, 0.6); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fff; font-size: 12px; font-weight: 600;
+  position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 5px; max-width: calc(100% - 20px); padding: 6px 11px 6px 8px; border-radius: 999px;
+  background: rgba(0, 0, 0, 0.6); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fff; font-size: 12px; font-weight: 600; white-space: nowrap;
 }
-.a-yk-yelpaze .kare b svg { width: 12px; height: 12px; fill: currentColor; }
+.a-yk-yelpaze .kare b svg { flex: none; width: 12px; height: 12px; fill: currentColor; }
 
 @media (max-width: 1068px) {
   .a-yk-izgara { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -168,12 +171,42 @@ html[data-tema="koyu"] .a-yk-defter .sutun:last-of-type .yigin i { background: c
   .a-yk.genis, .a-yk.tam { display: flex; }
   .a-yk-gorsel { min-height: 300px; }
   .a-yk.genis .a-yk-gorsel, .a-yk.tam .a-yk-gorsel { min-height: 260px; margin-top: 28px; }
-  .a-yk-pencere { width: 150%; top: 20%; }
-  .a-yk-pencere.arka { top: 10%; }
-  .a-yk-pencere.en-arka { top: 0; }
+  /* 01 arayüz: üç uygulama yan yana, parmakla kaydırılır; sıradakinin kenarı görünür, altında noktalar */
+  .a-yk-arayuz .a-yk-gorsel, .a-yk.genis.a-yk-arayuz .a-yk-gorsel { min-height: 0; margin-inline: calc(-1 * clamp(28px, 2.8vw, 44px)); }
+  .a-yk-pencereler {
+    display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 28px;
+    padding: 6px 28px 24px; scrollbar-width: none;
+  }
+  .a-yk-pencereler::-webkit-scrollbar { display: none; }
+  .a-yk-pencereler::after { content: ""; flex: 0 0 1px; order: 9; }
+  .a-yk-pencere, .a-yk-pencere.arka, .a-yk-pencere.en-arka {
+    position: relative; left: auto; top: auto; flex: 0 0 84%; width: auto; border-radius: 12px; opacity: 1; filter: none; transform: none;
+    scroll-snap-align: start; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 18px 30px -18px rgba(20, 40, 120, 0.45);
+  }
+  .a-yk-pencere.on { order: 1; }
+  .a-yk-pencere.arka { order: 2; }
+  .a-yk-pencere.en-arka { order: 3; }
+  .a-yk-pencere-ust { height: 20px; gap: 5px; padding: 0 9px; }
+  .a-yk-pencere-ust i { width: 7px; height: 7px; }
+  .a-yk-pencere-ad {
+    position: absolute; left: 10px; bottom: 10px; display: inline-flex; padding: 6px 11px; border-radius: 999px;
+    background: rgba(0, 0, 0, 0.66); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fff; font-size: 12px; font-weight: 600; letter-spacing: -0.01em;
+  }
+  .a-yk-yan { display: flex; padding: 0 28px; color: var(--a-yazi); }
   .a-yk-tel { width: min(58%, 210px); }
   .a-yk-mobil .a-yk-gorsel { min-height: 380px; }
-  .a-yk-yelpaze .kare { width: 72%; }
+  /* 06 film: kareler yan yana, parmakla kaydırılır */
+  .a-yk-tasarim .a-yk-gorsel, .a-yk.tam.a-yk-tasarim .a-yk-gorsel { min-height: 0; margin-inline: calc(-1 * clamp(28px, 2.8vw, 44px)); }
+  .a-yk-yelpaze {
+    position: relative; inset: auto; display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    scroll-padding-inline: 28px; padding: 6px 28px 24px; scrollbar-width: none;
+  }
+  .a-yk-yelpaze::-webkit-scrollbar { display: none; }
+  .a-yk-yelpaze::after { content: ""; flex: 0 0 1px; }
+  .a-yk-yelpaze .kare {
+    position: relative; left: auto; top: auto; flex: 0 0 min(54%, 240px); width: auto; z-index: auto; translate: none; rotate: none; scale: none;
+    border-radius: 16px; scroll-snap-align: start; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 18px 30px -18px rgba(0, 0, 0, 0.45);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .a-yk-defter .yigin i, .a-yk-defter .denk, .a-yk-sohbet > span { scale: 1; opacity: 1; translate: none; transition: none; }

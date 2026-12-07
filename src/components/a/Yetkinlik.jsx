@@ -1,18 +1,16 @@
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { siReact, siNextdotjs, siTypescript, siJavascript, siVite, siTailwindcss, siAntdesign, siReactquery, siLeaflet, siWebgl,
   siDotnet, siNodedotjs, siPython, siPostgresql, siSupabase, siGit, siGithubactions, siVercel, siTurborepo,
   siFlutter, siDart, siPwa, siClaude, siBlender, siThreedotjs } from "simple-icons";
 import { siCsharp, siSql, siWindows, siRemotion } from "@/content/ekLogolar";
 import { useDil, dilYolu } from "@/dil";
-import { BuyukBaslik, Yuksel, useImlec, kaydir, DisOk, Ok } from "@/components/a/parcalar";
+import { BuyukBaslik, Yuksel, useImlec, kaydir, DisOk, Ok, useYanSira, YanIpucu } from "@/components/a/parcalar";
 import karbonG from "@/assets/galeri/karbon/1.png?format=webp&w=1600";
 import hidrojenG from "@/assets/galeri/hidrojen/1.png?format=webp&w=1600";
 import oksijenG from "@/assets/galeri/oksijen/1.png?format=webp&w=1600";
 import kuryeG from "@/assets/galeri/pera-online/m-kurye.png?format=webp&w=520";
 import perartG from "@/assets/projeler/perart.jpg?format=webp&w=900";
-import reklamG from "@/assets/projeler/film-pera-reklam.jpg?format=webp&w=900";
-import tpFilmG from "@/assets/projeler/film-tourpigo.jpg?format=webp&w=900";
 import "@/styles/a-yetkinlik.css";
 
 // Yetkinlik (ana sayfa), işlerdeki karolarla aynı dilde: ortada büyük başlık, altında yığının altı katmanı birer kart.
@@ -45,7 +43,8 @@ const METIN = {
     },
     satir: "You", borc: "Debit", alacak: "Credit", denk: "Balanced", yolda: "Courier on the way", teslim: "Delivered",
     soru: "Any Cappadocia tours in June?", arac: "search_tours(region: \"Cappadocia\", month: \"June\")", yanit: "Here are the June departures, with dates and prices.",
-    film: "Film",
+    film: "Film", kaydir: "Swipe", anahtar: "Turnkey store",
+    uygulamalar: { karbon: "Karbon · ERP", hidrojen: "Hidrojen · CRM", oksijen: "Oksijen · Agency panel" },
   },
   tr: {
     ust: "Yetkinlik", baslik: "Neler yapabiliyorum?", alt: "Tek bir alanda değil, ürünün tamamında çalışıyorum: ekrandan veritabanına.",
@@ -65,7 +64,8 @@ const METIN = {
     },
     satir: "Siz", borc: "Borç", alacak: "Alacak", denk: "Denk", yolda: "Kurye yolda", teslim: "Teslim edildi",
     soru: "Haziranda Kapadokya turu var mı?", arac: "tur_ara(bolge: \"Kapadokya\", ay: \"Haziran\")", yanit: "Haziran kalkışları burada; tarihler ve fiyatlarla.",
-    film: "Film",
+    film: "Film", kaydir: "Kaydırın", anahtar: "Anahtar teslim",
+    uygulamalar: { karbon: "Karbon · ERP", hidrojen: "Hidrojen · CRM", oksijen: "Oksijen · Acente paneli" },
   },
 };
 
@@ -128,6 +128,80 @@ const Kart = ({ k, no, d, t, gecikme, children }) => {
   );
 };
 
+// 01 arayüz görseli: masaüstünde üç ekran üst üste (imlece eğilir); telefonda yana kaydırılan şerit, her ekranın
+// üstünde uygulamanın adı ve altında noktalar (Karbon başta; sıra CSS "order" ile)
+const Pencereler = ({ t }) => {
+  const ref = useRef(null);
+  const { sira, kaydi, git } = useYanSira(ref);
+  return (
+    <>
+      <span ref={ref} className="a-yk-pencereler">
+        {[[oksijenG, "en-arka", "oksijen"], [hidrojenG, "arka", "hidrojen"], [karbonG, "on", "karbon"]].map(([src, sinif, ad]) => (
+          <span key={sinif} className={`a-yk-pencere ${sinif}`}>
+            <span className="a-yk-pencere-ust"><i /><i /><i /></span>
+            <img src={src} alt="" loading="lazy" decoding="async" />
+            <b className="a-yk-pencere-ad">{t.uygulamalar[ad]}</b>
+          </span>
+        ))}
+      </span>
+      <YanIpucu className="a-yk-yan" n={3} sira={sira} kaydi={kaydi} git={git} yazi={t.kaydir} dugme={false} />
+    </>
+  );
+};
+
+// 06 tasarım · 3B · film: filmlerden 7 saniyelik sessiz döngüler (public/film, 432×768) ve perArt'ın 3B görüntüsü.
+// Masaüstünde yelpaze (imleç gelince açılır), telefonda yana kaydırılan şerit. Video yalnız ekrandayken oynar,
+// hareketi azaltan kullanıcıya yalnız afiş gösterilir. Dile göre metinli filmler (reklam, Les Clefs d'Or) TR/EN.
+const FILMLER = [
+  { ad: "anahtar", baslik: (t) => t.anahtar },
+  { ad: "reklam", dilli: true, baslik: () => "Pera Yönetim" },
+  { ad: "perabayt", baslik: () => "Perabayt" },
+  { ad: "lcd", dilli: true, baslik: () => "Les Clefs d'Or" },
+  { ad: "tourpigo", baslik: () => "tourpigo" },
+];
+const Oynat = () => <svg viewBox="0 0 16 16"><path d="M5 3.5v9l7.5-4.5z" /></svg>;
+
+const FilmKare = ({ src, afis }) => {
+  const ref = useRef(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { v.preload = "auto"; v.play().catch(() => {}); } else v.pause();
+    }, { threshold: 0.4 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+  return <video ref={ref} src={src} poster={afis} muted loop playsInline preload="none" disablePictureInPicture />;
+};
+
+const Filmler = ({ d, t }) => {
+  const ref = useRef(null);
+  const { sira, kaydi, git } = useYanSira(ref);
+  const n = FILMLER.length + 1;
+  return (
+    <>
+      <span ref={ref} className="a-yk-yelpaze">
+        {FILMLER.map((f, j) => {
+          const ad = f.dilli ? `${f.ad}-${d === "tr" ? "tr" : "en"}` : f.ad;
+          const i = j - (n - 1) / 2;
+          return (
+            <span key={f.ad} className="kare" style={{ "--i": i, "--a": Math.abs(i) }}>
+              <FilmKare src={`/film/${ad}.mp4`} afis={`/film/${ad}.webp`} />
+              <b><Oynat />{f.baslik(t)}</b>
+            </span>
+          );
+        })}
+        <span className="kare" style={{ "--i": (n - 1) / 2, "--a": (n - 1) / 2 }}>
+          <img src={perartG} alt="" loading="lazy" decoding="async" />
+          <b>3D · perArt</b>
+        </span>
+      </span>
+      <YanIpucu className="a-yk-yan" n={n} sira={sira} kaydi={kaydi} git={git} yazi={t.kaydir} dugme={false} />
+    </>
+  );
+};
+
 const Yetkinlik = () => {
   const m = useDil();
   const d = m.dil;
@@ -139,12 +213,7 @@ const Yetkinlik = () => {
       <BuyukBaslik id="a-yk-bb" ust={t.ust} baslik={t.baslik} alt={t.alt} />
       <ul className="a-yk-izgara">
         <Kart k={kart("arayuz")} no={sira("arayuz")} d={d} t={t} gecikme={0}>
-          {[[oksijenG, "en-arka"], [hidrojenG, "arka"], [karbonG, "on"]].map(([src, sinif]) => (
-            <span key={sinif} className={`a-yk-pencere ${sinif}`}>
-              <span className="a-yk-pencere-ust"><i /><i /><i /></span>
-              <img src={src} alt="" loading="lazy" decoding="async" />
-            </span>
-          ))}
+          <Pencereler t={t} />
         </Kart>
 
         <Kart k={kart("guvenlik")} no={sira("guvenlik")} d={d} t={t} gecikme={0.1}>
@@ -186,14 +255,7 @@ const Yetkinlik = () => {
         </Kart>
 
         <Kart k={kart("tasarim")} no={sira("tasarim")} d={d} t={t} gecikme={0}>
-          <span className="a-yk-yelpaze">
-            {[[reklamG, -1, true], [tpFilmG, 1, true], [perartG, 0, false]].map(([src, i, film]) => (
-              <span key={src} className="kare" style={{ "--i": i, "--a": Math.abs(i) }}>
-                <img src={src} alt="" loading="lazy" decoding="async" />
-                {film ? <b><svg viewBox="0 0 16 16"><path d="M5 3.5v9l7.5-4.5z" /></svg>{t.film}</b> : null}
-              </span>
-            ))}
-          </span>
+          <Filmler d={d} t={t} />
         </Kart>
       </ul>
     </section>

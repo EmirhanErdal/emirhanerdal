@@ -53,6 +53,8 @@
 .a-dy-ray i b { display: block; height: 100%; background: var(--a-yazi); transform-origin: left; transform: scaleX(0); will-change: transform; }
 .a-dy-ray span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 
+/* telefon görünümü (DeneyimYan); masaüstünde gizli */
+.a-dy-yan { display: none; }
 .a-dy.sakin { padding-bottom: clamp(100px, 14vh, 160px); }
 .a-dy-liste { width: var(--a-kap); margin: clamp(48px, 7vh, 72px) auto 0; padding: 0; list-style: none; }
 .a-dy-liste li { padding: 24px 0; border-top: 1px solid var(--a-cizgi); }
@@ -64,6 +66,26 @@
   .a-rk-izgara { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 833px) {
+  /* deneyim telefonda: yapışık sahne yerine yana kaydırılan kartlar */
+  .a-dy { padding-bottom: clamp(90px, 12vh, 130px); }
+  .a-dy-kap { display: none; }
+  .a-dy-yan { display: block; margin-top: clamp(36px, 6vh, 56px); }
+  .a-dy-seritler {
+    display: flex; gap: 12px; margin: 0; padding: 4px 22px 18px; list-style: none; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: 22px; scrollbar-width: none;
+  }
+  .a-dy-seritler::-webkit-scrollbar { display: none; }
+  .a-dy-seritler::after { content: ""; flex: 0 0 1px; }
+  .a-dy-yk {
+    flex: 0 0 min(84%, 420px); display: flex; flex-direction: column; padding: 26px 24px 28px; border-radius: 26px;
+    background: var(--a-gri); scroll-snap-align: start;
+  }
+  .a-dy-yk-yil { font-size: clamp(64px, 19vw, 96px); font-weight: 700; line-height: 1; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
+  .a-dy-yk .a-dy-tarih { justify-content: flex-start; flex-wrap: wrap; margin-top: 8px; font-size: 15px; }
+  .a-dy-yk .a-dy-yer { margin-top: auto; padding-top: 40px; font-size: 16px; } /* yıl üstte, bilgi altta: kartlar eşit boyda */
+  .a-dy-yk .a-dy-rol { margin-top: 10px; font-size: 28px; }
+  .a-dy-yk-cumle { margin: 14px 0 0; font-size: 17px; line-height: 1.47; letter-spacing: -0.01em; color: var(--a-ikincil); text-wrap: pretty; }
+  .a-dy-yan-ipucu { padding: 0 22px; color: var(--a-yazi); }
   .a-dy-kap { height: calc(var(--n) * 38vh + 100vh); }
   .a-dy-sahne { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; align-items: start; top: 44px; height: calc(100svh - 44px); padding-top: clamp(18px, 4vh, 40px); }
   .a-dy-sol { text-align: left; }

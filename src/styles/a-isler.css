@@ -315,6 +315,7 @@ html[data-tema="koyu"] .a-kart-durum.canli { color: #30d158; }
   .a-tp-icerik { display: flex; flex-direction: column; align-items: center; }
   .a-tp-cumle { margin-inline: auto; }
   .a-tp-rakam { justify-content: center; }
+  .a-tp-rakam li { align-items: center; text-align: center; }
   .a-tp-sahne { order: 0; width: min(720px, 100%); margin: 0 auto; }
 }
 @media (max-width: 833px) {
@@ -326,7 +327,9 @@ html[data-tema="koyu"] .a-kart-durum.canli { color: #30d158; }
   .a-uclu-sekmeler img { width: 32px; height: 32px; }
   .a-uclu-dolum { left: 16px; right: 16px; }
   .a-tp { padding: 56px 20px 48px; }
-  .a-tp-rakam { gap: 18px 26px; }
+  /* telefon: üç sayı tek sırada, her biri kendi sütununun ortasında */
+  .a-tp-rakam { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; }
+  .a-tp-rakam span { max-width: none; text-wrap: balance; }
   .a-izgara { grid-template-columns: minmax(0, 1fr); }
   .a-k { min-height: 0; padding: 44px 20px 0; }
   .a-k-gorsel { min-height: 260px; }
