@@ -1,4 +1,4 @@
-// Build step 3/3: writes one static HTML file per route into dist/ (dist/index.html, dist/tr.html,
+// Build step 3/3: writes one static HTML file per route into dist/ (dist/index.html, dist/en.html,
 // dist/work/karbon.html ...). Each file carries the rendered page plus its own <title>, description, canonical,
 // hreflang pair and Open Graph tags; Vercel serves them through cleanUrls before the SPA rewrite.
 import fs from "node:fs";
@@ -21,15 +21,15 @@ const metaDegistir = (html, ad, deger, attr = "name") =>
 let sayi = 0;
 for (const r of routes()) {
   const govde = await render(r.url);
-  const enUrl = SITE + (r.yol || "/");
-  const trUrl = SITE + "/tr" + r.yol;
+  const trUrl = SITE + (r.yol || "/");
+  const enUrl = SITE + "/en" + r.yol;
   const kendi = r.dil === "tr" ? trUrl : enUrl;
   let html = sablon
     .replace(/<html lang="[^"]*">/, `<html lang="${r.dil}">`)
     .replace(/<title>[^<]*<\/title>/, () => `<title>${esc(r.title)}</title>`)
     .replace(/<link rel="alternate" hreflang="en" href="[^"]*" \/>/, `<link rel="alternate" hreflang="en" href="${enUrl}" />`)
     .replace(/<link rel="alternate" hreflang="tr" href="[^"]*" \/>/, `<link rel="alternate" hreflang="tr" href="${trUrl}" />`)
-    .replace(/<link rel="alternate" hreflang="x-default" href="[^"]*" \/>/, `<link rel="alternate" hreflang="x-default" href="${enUrl}" />\n    <link rel="canonical" href="${kendi}" />`)
+    .replace(/<link rel="alternate" hreflang="x-default" href="[^"]*" \/>/, `<link rel="alternate" hreflang="x-default" href="${trUrl}" />\n    <link rel="canonical" href="${kendi}" />`)
     // function replacers: the markup may contain "$$" (SQL in a code excerpt), which a string replacement would eat
     .replace('<div id="root"></div>', () => `<div id="root" data-yol="${r.url}">${govde}</div>`);
   html = metaDegistir(html, "description", r.description);

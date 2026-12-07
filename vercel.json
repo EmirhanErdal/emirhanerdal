@@ -6,6 +6,10 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/tr", "destination": "/", "permanent": true },
+    { "source": "/tr/:yol*", "destination": "/:yol*", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/wp-admin/:yol*", "destination": "/yakalandin" },
     { "source": "/wp-login.php", "destination": "/yakalandin" },

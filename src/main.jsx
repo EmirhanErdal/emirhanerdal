@@ -4,9 +4,9 @@ import { BrowserRouter } from "react-router-dom";
 import App from "@/App";
 import "@/styles/base.css";
 
-// Geliştirici araçlarını açanlara küçük bir selam (yalnız yayındaki sürümde; tarayıcı diline göre TR/EN)
+// Geliştirici araçlarını açanlara küçük bir selam (yalnız yayındaki sürümde; sayfanın diline göre TR/EN)
 if (import.meta.env.PROD) {
-  const tr = location.pathname.startsWith("/tr") || (navigator.language || "").toLowerCase().startsWith("tr");
+  const tr = !/^\/en(\/|$)/.test(location.pathname);
   console.log(
     `%ce_%c ${tr ? "Kaynak koduna mı bakıyorsun? Ben de öyle yapardım." : "Reading the source? I'd do the same."}
 ` +

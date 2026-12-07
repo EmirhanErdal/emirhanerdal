@@ -15,7 +15,7 @@ const Ozgecmis = lazy(() => import("@/pages/Ozgecmis"));
 const LabSayfa = lazy(() => import("@/pages/LabSayfa"));
 const Yok = lazy(() => import("@/pages/Yok"));
 
-// Rotalar: "/" İngilizce, "/tr" Türkçe; iki dilde aynı yollar (/work, /work/:slug, /about, /resume, /lab).
+// Rotalar: "/" Türkçe, "/en" İngilizce; iki dilde aynı yollar (/work, /work/:slug, /about, /resume, /lab).
 const Sayfa = ({ dil }) => {
   const { pathname, hash } = useLocation();
   useEffect(() => { document.documentElement.lang = dil; }, [dil]);
@@ -66,8 +66,8 @@ const Sayfa = ({ dil }) => {
 
 const App = () => (
   <Routes>
-    <Route path="/tr/*" element={<Sayfa dil="tr" />} />
-    <Route path="/*" element={<Sayfa dil="en" />} />
+    <Route path="/en/*" element={<Sayfa dil="en" />} />
+    <Route path="/*" element={<Sayfa dil="tr" />} />
   </Routes>
 );
 

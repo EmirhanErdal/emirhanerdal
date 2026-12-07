@@ -32,7 +32,7 @@ const SAYFALAR = {
 export function routes() {
   const list = [];
   for (const dil of ["en", "tr"]) {
-    const on = dil === "tr" ? "/tr" : "";
+    const on = dil === "en" ? "/en" : "";
     for (const [yol, m] of Object.entries(SAYFALAR)) {
       list.push({ url: (on + (yol ? `/${yol}` : "")) || "/", yol: yol ? `/${yol}` : "", dil, title: m[dil][0], description: m[dil][1] });
     }
@@ -46,9 +46,9 @@ export function routes() {
   return list;
 }
 
-// Head data for a pathname ("/tr/work/karbon"); unknown paths fall back to the home page of that language.
+// Head data for a pathname ("/en/work/karbon"); unknown paths fall back to the home page of that language.
 export function sayfaBilgisi(pathname) {
   const yol = pathname.replace(/\/+$/, "") || "/";
   const hepsi = routes();
-  return hepsi.find((r) => r.url === yol) || hepsi.find((r) => r.url === (yol.startsWith("/tr") ? "/tr" : "/"));
+  return hepsi.find((r) => r.url === yol) || hepsi.find((r) => r.url === (/^\/en(\/|$)/.test(yol) ? "/en" : "/"));
 }
