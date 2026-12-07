@@ -36,9 +36,11 @@ for (const r of routes()) {
   html = metaDegistir(html, "og:title", r.title, "property");
   html = metaDegistir(html, "og:description", r.description, "property");
   html = metaDegistir(html, "og:url", kendi, "property");
-  // share image in the page language (WhatsApp, LinkedIn previews): og-tr.png / og-en.png
-  html = metaDegistir(html, "og:image", `${SITE}/og-${r.dil}.png`, "property");
-  html = metaDegistir(html, "og:image:alt", r.dil === "tr" ? "Emirhan Erdal, full-stack yazılım mühendisi" : "Emirhan Erdal, full-stack software engineer", "property");
+  // share image per page and language (WhatsApp, LinkedIn previews):
+  // home -> og-tr.png / og-en.png, other pages -> og/<page or case slug>-<lang>.png
+  const ogAd = r.yol ? r.yol.replace(/^\/(work\/)?/, "") : "";
+  html = metaDegistir(html, "og:image", ogAd ? `${SITE}/og/${ogAd}-${r.dil}.png` : `${SITE}/og-${r.dil}.png`, "property");
+  html = metaDegistir(html, "og:image:alt", ogAd ? r.title : r.dil === "tr" ? "Emirhan Erdal, full-stack yazılım mühendisi" : "Emirhan Erdal, full-stack software engineer", "property");
   html = html.replace(/(<meta property="og:type" content=")[^"]*(")/, `$1${r.yol ? "website" : "profile"}$2`);
   html = html.replace(/<meta property="og:type"[^>]*>/, (m) => `${m}\n    <meta property="og:locale" content="${r.dil === "tr" ? "tr_TR" : "en_US"}" />`);
   const dosya = r.url === "/" ? path.join(DIST, "index.html") : path.join(DIST, `${r.url.slice(1)}.html`);
