@@ -30,9 +30,12 @@ html[data-tema="koyu"] .cv { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 
 .cv-ozet-blok { padding-top: 0.9em; }
 .cv-ozet-blok .cv-etiket { padding: 0 0 0.35em; }
 .cv-ust + .cv-blok { border-top: 0; }
-/* portre yer kapladığı için fotoğraflı PDF'te bölüm aralıkları biraz sıkılır; sayfa yine tek A4 */
-.cv-pdf .cv:has(.cv-ust) .cv-blok { padding: 0.75em 0; }
-.cv-pdf .cv:has(.cv-ust) .cv-liste { gap: 0.66em; }
+/* fotoğraflı PDF'te soldaki etiket sütunu kalkar: bölüm adı üstte, içerik tam genişlikte (sol taraf boş kalmaz) */
+.cv-pdf .cv:has(.cv-ust) .cv-blok { grid-template-columns: minmax(0, 1fr); gap: 0.45em; padding: 0.8em 0; }
+.cv-pdf .cv:has(.cv-ust) .cv-blok > .cv-etiket { padding-top: 0; }
+.cv-pdf .cv:has(.cv-ust) .cv-etiket br { display: none; }
+.cv-pdf .cv:has(.cv-ust) .cv-beceri { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.32em 2.4em; }
+.cv-pdf .cv:has(.cv-ust) .cv-beceri div { grid-template-columns: 9.4em minmax(0, 1fr); gap: 0.7em; }
 .cv-iletisim { display: grid; gap: 0.18em; padding: 0; list-style: none; text-align: right; font-size: 0.9em; color: var(--cv-y2); font-variant-numeric: tabular-nums; }
 
 /* bölüm: solda dar etiket, sağda içerik */
