@@ -31,7 +31,7 @@ html[data-tema="koyu"] .cv { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 
 .cv-ozet-blok .cv-etiket { padding: 0 0 0.35em; }
 .cv-ust + .cv-blok { border-top: 0; }
 /* fotoğraflı PDF'te soldaki etiket sütunu kalkar: bölüm adı üstte, içerik tam genişlikte (sol taraf boş kalmaz) */
-.cv-pdf .cv:has(.cv-ust) .cv-blok { grid-template-columns: minmax(0, 1fr); gap: 0.45em; padding: 0.8em 0; }
+.cv-pdf .cv:has(.cv-ust) .cv-blok { grid-template-columns: minmax(0, 1fr); gap: 0.42em; padding: 0.72em 0; }
 .cv-pdf .cv:has(.cv-ust) .cv-blok > .cv-etiket { padding-top: 0; }
 .cv-pdf .cv:has(.cv-ust) .cv-etiket br { display: none; }
 .cv-pdf .cv:has(.cv-ust) .cv-beceri { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.32em 2.4em; }
