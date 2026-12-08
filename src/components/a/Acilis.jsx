@@ -11,8 +11,8 @@ import "@/styles/a-acilis.css";
 const M = motion;
 
 const METIN = {
-  en: { unvan: "Full-Stack Software Engineer", alt: "From frontend to backend, database to mobile: I design and build products from the first idea to launch." },
-  tr: { unvan: "Full-Stack Yazılım Mühendisi", alt: "Arayüzden sunucuya, veritabanından mobile; ürünleri ilk fikirden yayına kadar tasarlayıp geliştiriyorum." },
+  en: { unvan: "Mobile & Full-Stack Engineer", alt: "From mobile apps to the web, backend and database: I design and build products from the first idea to launch." },
+  tr: { unvan: "Mobil & Full-Stack Yazılım Mühendisi", alt: "Mobil uygulamadan web arayüzüne, sunucudan veritabanına; ürünleri ilk fikirden yayına kadar tasarlayıp geliştiriyorum." },
 };
 
 const Acilis = () => {

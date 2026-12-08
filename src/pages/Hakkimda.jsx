@@ -20,7 +20,7 @@ const M = motion;
 const METIN = {
   en: {
     baslik: "I build products\n*end* *to* *end.*",
-    ozet: "I'm a full-stack software engineer in Istanbul. I take a product from the first sketch to release: interface, backend, database and mobile.",
+    ozet: "I'm a mobile and full-stack engineer in Istanbul. I take a product from the first sketch to release: mobile apps, interface, backend and database.",
     cv: "Download résumé", kartvizit: "Business card", eposta: "Email me",
     rakam: [
       ["2", "mobile apps I built on my own, live on Google Play and the App Store"],
@@ -43,14 +43,14 @@ const METIN = {
       egitim: ["Education", "B.Sc. Computer Engineering", "İnönü University · 2020 – 2024 · GPA 3.00 / 4.00"],
       dil: ["Languages", "English · upper intermediate (B2)", "Turkish · native", ["German · elementary (A2)", "work in progress"]],
       calisma: ["How I can work", "Istanbul · GMT+3", "Full-time; on-site, hybrid or remote. Open to relocation with visa sponsorship. Two weeks' notice."],
-      arayis: ["What I'm looking for", "Mid-level engineer", "Full-stack, mobile (Flutter), frontend (React) or backend (.NET, Node.js, PostgreSQL) roles."],
+      arayis: ["What I'm looking for", "Mid-level engineer", "Mobile (Flutter), full-stack, frontend (React) or backend (.NET, Node.js, PostgreSQL) roles."],
     },
     ilke: "How do I work?\n*In* *four* *steps.*",
     arac: "The tools\n*I* *use* *every* *week.*",
   },
   tr: {
     baslik: "Ürünleri\n*uçtan* *uca* *geliştiriyorum.*",
-    ozet: "İstanbul'da Full-Stack Yazılım Mühendisiyim. Bir ürünü ilk çizimden yayına kadar götürürüm: arayüz, sunucu, veritabanı ve mobil.",
+    ozet: "İstanbul'da Mobil & Full-Stack Yazılım Mühendisiyim. Bir ürünü ilk çizimden yayına kadar götürürüm: mobil uygulama, arayüz, sunucu ve veritabanı.",
     cv: "Özgeçmişi indir", kartvizit: "Kartvizit", eposta: "E-posta gönder",
     rakam: [
       ["2", "mobil uygulamayı tek başıma yaptım; Google Play ve App Store'da yayında"],
@@ -73,7 +73,7 @@ const METIN = {
       egitim: ["Eğitim", "Bilgisayar Mühendisliği (Lisans)", "İnönü Üniversitesi · 2020 – 2024 · Ortalama 3,00 / 4,00"],
       dil: ["Diller", "İngilizce · ileri orta (B2)", "Türkçe · ana dil", ["Almanca · temel (A2)", "geliştiriyorum"]],
       calisma: ["Çalışma şekli", "İstanbul · GMT+3", "Tam zamanlı; ofiste, hibrit ya da uzaktan. Vize sponsorluğuyla taşınmaya açığım. İki hafta ihbar süresi."],
-      arayis: ["Aradığım rol", "Mid-level mühendis", "Full-stack, mobil (Flutter), frontend (React) ya da backend (.NET, Node.js, PostgreSQL) rolleri."],
+      arayis: ["Aradığım rol", "Mid-level mühendis", "Mobil (Flutter), full-stack, frontend (React) ya da backend (.NET, Node.js, PostgreSQL) rolleri."],
     },
     ilke: "Nasıl çalışırım?\n*Dört* *adımda.*",
     arac: "Her hafta kullandığım\n*araçlar.*",

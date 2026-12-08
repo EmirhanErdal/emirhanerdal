@@ -7,16 +7,16 @@ export const SITE = "https://emirhanerdal.com";
 const AD = "Emirhan Erdal";
 const SAYFALAR = {
   "": {
-    en: [`${AD} — Full-stack software engineer`, "Full-stack software engineer in Istanbul. Interface, backend, database and mobile: products from the first sketch to release."],
-    tr: [`${AD} — Full-stack yazılım mühendisi`, "İstanbul'da full-stack yazılım mühendisi. Arayüz, sunucu, veritabanı ve mobil: ürünleri ilk çizimden yayına kadar geliştiriyorum."],
+    en: [`${AD} — Mobile & full-stack engineer`, "Mobile and full-stack engineer in Istanbul. Mobile apps, interface, backend and database: products from the first sketch to release."],
+    tr: [`${AD} — Mobil & full-stack yazılım mühendisi`, "İstanbul'da mobil ve full-stack yazılım mühendisi. Mobil uygulama, arayüz, sunucu ve veritabanı: ürünleri ilk çizimden yayına kadar geliştiriyorum."],
   },
   work: {
     en: [`Work — ${AD}`, "Case studies and every project: ERP, CRM, booking platform, retail and delivery apps, desktop software and films."],
     tr: [`Projeler — ${AD}`, "Vaka çalışmaları ve tüm projeler: ERP, CRM, tur satış platformu, market ve teslimat uygulamaları, masaüstü yazılımlar ve filmler."],
   },
   about: {
-    en: [`About — ${AD}`, "Full-stack software engineer in Istanbul, open to relocation and remote work. Experience, skills and how I work."],
-    tr: [`Hakkımda — ${AD}`, "İstanbul'da full-stack yazılım mühendisi; taşınmaya ve uzaktan çalışmaya açık. Deneyim, yetkinlikler ve çalışma şekli."],
+    en: [`About — ${AD}`, "Mobile and full-stack engineer in Istanbul, open to relocation and remote work. Experience, skills and how I work."],
+    tr: [`Hakkımda — ${AD}`, "İstanbul'da mobil ve full-stack yazılım mühendisi; taşınmaya ve uzaktan çalışmaya açık. Deneyim, yetkinlikler ve çalışma şekli."],
   },
   resume: {
     en: [`Résumé — ${AD}`, "One-page résumé: experience, selected projects, skills and education. Read online or download the PDF."],
