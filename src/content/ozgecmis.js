@@ -19,10 +19,10 @@ const vaka = (slug) => [`emirhanerdal.com/work/${slug}`, `https://emirhanerdal.c
 
 export const CV = {
   en: {
-    unvan: "Full-Stack Software Engineer",
+    unvan: "Mobile & Full-Stack Engineer",
     konum: "Istanbul · Remote, hybrid or relocation (visa sponsorship) · 2 weeks' notice",
     basliklar: { ozet: "Summary", deneyim: "Experience", projeler: "Selected projects", beceriler: "Skills", egitim: "Education" },
-    ozet: "Full-stack software engineer who designs, builds and ships complete products end to end: interface, backend, database and mobile. Strong in *React*, *TypeScript* and *Flutter*, with production experience in *.NET* and *PostgreSQL*. Built my company's two mobile apps on my own and published them on *Google Play and the App Store*; also designed and shipped ERP, CRM, retail and delivery systems.",
+    ozet: "Mobile and full-stack engineer who ships complete products end to end: mobile apps, interface, backend and database. Strong in *Flutter*, *React* and *TypeScript*, with production experience in *.NET* and *PostgreSQL*. Built my company's two mobile apps on my own and published them on *Google Play and the App Store*; also built ERP, CRM, retail and delivery systems.",
     deneyim: [
       { rol: "Software Specialist", yer: "AKAR GROUP", tarih: "Feb 2026 – Present", maddeler: [
         "Develop *ADS*, the group's IFS-integrated operations platform for purchasing, approvals, stock, crew and fleet, in a three-person team: *React* and *TypeScript* frontend and the metadata-driven screen generator.",
@@ -69,10 +69,10 @@ export const CV = {
     egitim: { ad: "B.Sc. Computer Engineering", yer: "İnönü University", tarih: "2020 – 2024", not: "GPA 3.0 / 4.0" },
   },
   tr: {
-    unvan: "Full-Stack Yazılım Mühendisi",
+    unvan: "Mobil & Full-Stack Yazılım Mühendisi",
     konum: "İstanbul, Türkiye · Uzaktan, hibrit ve taşınmaya açık (vize sponsorluğu) · 2 hafta ihbar",
     basliklar: { ozet: "Özet", deneyim: "Deneyim", projeler: "Seçili projeler", beceriler: "Beceriler", egitim: "Eğitim" },
-    ozet: "Ürünleri baştan sona tasarlayan, geliştiren ve yayına alan bir full-stack yazılım mühendisiyim: arayüz, sunucu, veritabanı ve mobil. *React*, *TypeScript* ve *Flutter*'da güçlüyüm; *.NET* ve *PostgreSQL* ile canlı ortam deneyimim var. Şirketimin iki mobil uygulamasını tek başıma yapıp *Google Play ve App Store*'da yayına aldım; ERP, CRM, market operasyonu ve eve teslim sistemlerini de tasarlayıp geliştirdim.",
+    ozet: "Ürünleri baştan sona geliştirip yayına alan bir mobil ve full-stack yazılım mühendisiyim: mobil uygulama, arayüz, sunucu ve veritabanı. *Flutter*, *React* ve *TypeScript*'te güçlüyüm; *.NET* ve *PostgreSQL* ile canlı ortam deneyimim var. Şirketimin iki mobil uygulamasını tek başıma yapıp *Google Play ve App Store*'da yayına aldım; ERP, CRM, market ve eve teslim sistemleri de geliştirdim.",
     deneyim: [
       { rol: "Yazılım Uzmanı", yer: "AKAR GROUP", tarih: "Şub 2026 – Günümüz", maddeler: [
         "Grubun satın alma, onay, stok, mürettebat ve filo işlerini yürüten, IFS ile entegre platformu *ADS*'yi üç kişilik ekipte geliştiriyorum: *React* ve *TypeScript* arayüzü ve tanım dosyalarından ekran üreten ekran üreticisi.",
