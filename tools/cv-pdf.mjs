@@ -6,7 +6,7 @@ import { createRequire } from "module";
 const require = createRequire(process.env.PW_PAKET || "C:/Projeler/Perabayt/tourpigo/package.json");
 const { chromium } = require("playwright");
 const KOK = process.env.KOK || "http://localhost:4600";
-const isler = [["/resume?pdf=1", "public/cv/emirhan-erdal-cv.pdf"], ["/tr/resume?pdf=1", "public/cv/emirhan-erdal-ozgecmis.pdf"]];
+const isler = [["/en/resume?pdf=1", "public/cv/emirhan-erdal-cv.pdf"], ["/resume?pdf=1", "public/cv/emirhan-erdal-ozgecmis.pdf"]];
 const b = await chromium.launch({ channel: process.env.PW_KANAL || "msedge" });
 const p = await b.newPage();
 for (const [yol, cikti] of isler) {

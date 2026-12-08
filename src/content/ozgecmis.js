@@ -66,7 +66,7 @@ export const CV = {
       ["AI", "Claude API (tool calling, rule-based fallback)"],
       ["Languages", "English (upper intermediate, B2), Turkish (native), German (elementary, A2)"],
     ],
-    egitim: { ad: "B.Sc. Computer Engineering", yer: "İnönü University", tarih: "2020 – 2024", not: "GPA 3.00 / 4.00" },
+    egitim: { ad: "B.Sc. Computer Engineering", yer: "İnönü University", tarih: "2020 – 2024", not: "GPA 3.0 / 4.0" },
   },
   tr: {
     unvan: "Full-Stack Yazılım Mühendisi",
@@ -116,6 +116,6 @@ export const CV = {
       ["Yapay zekâ", "Claude API (araç çağırma, kural tabanlı yedek)"],
       ["Diller", "İngilizce (ileri orta, B2), Türkçe (ana dil), Almanca (temel, A2)"],
     ],
-    egitim: { ad: "Bilgisayar Mühendisliği (Lisans)", yer: "İnönü Üniversitesi", tarih: "2020 – 2024", not: "Ortalama 3,00 / 4,00" },
+    egitim: { ad: "Bilgisayar Mühendisliği (Lisans)", yer: "İnönü Üniversitesi", tarih: "2020 – 2024", not: "Ortalama 3,0 / 4,0" },
   },
 };
