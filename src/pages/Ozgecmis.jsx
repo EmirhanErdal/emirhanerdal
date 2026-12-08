@@ -18,6 +18,8 @@ const IndirOk = () => <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.
 // *kalın* işaretli metni <b> ile basar
 const K = ({ m }) => m.split(/(\*[^*]+\*)/g).map((p, i) => (p.startsWith("*") && p.endsWith("*") ? <b key={i}>{p.slice(1, -1)}</b> : p));
 const pdfModu = () => typeof window !== "undefined" && new URLSearchParams(window.location.search).has("pdf");
+// Fotoğraflı PDF (LinkedIn ve başvurular için): ?pdf=1&foto=1; sitede gösterilmez.
+const fotoModu = () => typeof window !== "undefined" && new URLSearchParams(window.location.search).has("foto");
 
 const Ozgecmis = () => {
   const m = useDil();
@@ -54,7 +56,8 @@ const Ozgecmis = () => {
 
       <div className="cv-sahne" onPointerMove={egil} onPointerLeave={birak}>
         <article ref={kagit} className="cv" lang={d} aria-label={d === "tr" ? "Özgeçmiş" : "Résumé"}>
-          <header className="cv-bas">
+          <header className={`cv-bas${pdf && fotoModu() ? " fotolu" : ""}`}>
+            {pdf && fotoModu() ? <img className="cv-foto" src="/cv/foto.jpg" alt="Emirhan Erdal" /> : null}
             <div className="cv-kim">
               <h2 className="cv-ad">Emirhan Erdal</h2>
               <p className="cv-unvan">{c.unvan}</p>

@@ -21,6 +21,9 @@ html[data-tema="koyu"] .cv { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 
 .cv-ad { font-size: 2.8em; font-weight: 700; line-height: 1; letter-spacing: -0.038em; }
 .cv-unvan { margin-top: 0.42em !important; font-size: 1.18em; font-weight: 600; letter-spacing: -0.012em; color: var(--cv-v); }
 .cv-konum { margin-top: 0.3em !important; font-size: 0.9em; color: var(--cv-y3); }
+/* fotoğraflı PDF (?pdf=1&foto=1): fotoğraf soldaki etiket sütununa oturur, ad içerik sütunuyla hizalanır */
+.cv-bas.fotolu { grid-template-columns: 8.6em minmax(0, 1fr) auto; column-gap: 1.7em; }
+.cv-foto { display: block; width: 6.4em; height: 6.4em; border-radius: 50%; object-fit: cover; object-position: 50% 30%; align-self: end; background: #f3f3f5; }
 .cv-iletisim { display: grid; gap: 0.18em; padding: 0; list-style: none; text-align: right; font-size: 0.9em; color: var(--cv-y2); font-variant-numeric: tabular-nums; }
 
 /* bölüm: solda dar etiket, sağda içerik */
