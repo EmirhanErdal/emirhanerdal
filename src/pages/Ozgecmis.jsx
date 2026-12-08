@@ -56,24 +56,27 @@ const Ozgecmis = () => {
 
       <div className="cv-sahne" onPointerMove={egil} onPointerLeave={birak}>
         <article ref={kagit} className="cv" lang={d} aria-label={d === "tr" ? "Özgeçmiş" : "Résumé"}>
-          <header className={`cv-bas${pdf && fotoModu() ? " fotolu" : ""}`}>
-            {pdf && fotoModu() ? <img className="cv-foto" src="/cv/foto.jpg" alt="Emirhan Erdal" /> : null}
-            <div className="cv-kim">
-              <h2 className="cv-ad">Emirhan Erdal</h2>
-              <p className="cv-unvan">{c.unvan}</p>
-              <p className="cv-konum">{c.konum}</p>
+          {pdf && fotoModu() ? (
+            // fotoğraflı PDF: solda büyük portre, sağda üst bilgi + özet; portre ikisinin toplam yüksekliğini kaplar
+            <div className="cv-ust">
+              <div className="cv-foto-kap"><img className="cv-foto" src="/cv/foto.jpg" alt="Emirhan Erdal" /></div>
+              <div className="cv-ust-sag">
+                <CvBas c={c} pdf={pdf} />
+                <section className="cv-ozet-blok">
+                  <h3 className="cv-etiket">{c.basliklar.ozet}</h3>
+                  <p className="cv-ozet"><K m={c.ozet} /></p>
+                </section>
+              </div>
             </div>
-            <ul className="cv-iletisim">
-              <li><a href={`mailto:${CV_ILETISIM.eposta}`}>{CV_ILETISIM.eposta}</a></li>
-              {pdf ? <li><a href={CV_ILETISIM.telefonHref}>{CV_ILETISIM.telefon}</a></li> : null}
-              {[CV_ILETISIM.site, CV_ILETISIM.linkedin, CV_ILETISIM.github].map(([g, h]) => <li key={h}><a href={h}>{g}</a></li>)}
-            </ul>
-          </header>
-
-          <section className="cv-blok">
-            <h3 className="cv-etiket">{c.basliklar.ozet}</h3>
-            <p className="cv-ozet"><K m={c.ozet} /></p>
-          </section>
+          ) : (
+            <>
+              <CvBas c={c} pdf={pdf} />
+              <section className="cv-blok">
+                <h3 className="cv-etiket">{c.basliklar.ozet}</h3>
+                <p className="cv-ozet"><K m={c.ozet} /></p>
+              </section>
+            </>
+          )}
 
           <section className="cv-blok">
             <h3 className="cv-etiket">{c.basliklar.deneyim}</h3>
@@ -127,3 +130,20 @@ const Ozgecmis = () => {
 };
 
 export default Ozgecmis;
+
+function CvBas({ c, pdf }) {
+  return (
+    <header className="cv-bas">
+      <div className="cv-kim">
+        <h2 className="cv-ad">Emirhan Erdal</h2>
+        <p className="cv-unvan">{c.unvan}</p>
+        <p className="cv-konum">{c.konum}</p>
+      </div>
+      <ul className="cv-iletisim">
+        <li><a href={`mailto:${CV_ILETISIM.eposta}`}>{CV_ILETISIM.eposta}</a></li>
+        {pdf ? <li><a href={CV_ILETISIM.telefonHref}>{CV_ILETISIM.telefon}</a></li> : null}
+        {[CV_ILETISIM.site, CV_ILETISIM.linkedin, CV_ILETISIM.github].map(([g, h]) => <li key={h}><a href={h}>{g}</a></li>)}
+      </ul>
+    </header>
+  );
+}

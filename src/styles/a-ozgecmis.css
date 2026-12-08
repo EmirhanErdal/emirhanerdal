@@ -21,12 +21,18 @@ html[data-tema="koyu"] .cv { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 
 .cv-ad { font-size: 2.8em; font-weight: 700; line-height: 1; letter-spacing: -0.038em; }
 .cv-unvan { margin-top: 0.42em !important; font-size: 1.18em; font-weight: 600; letter-spacing: -0.012em; color: var(--cv-v); }
 .cv-konum { margin-top: 0.3em !important; font-size: 0.9em; color: var(--cv-y3); }
-/* fotoğraflı PDF (?pdf=1&foto=1): fotoğraf soldaki etiket sütununa oturur, ad içerik sütunuyla hizalanır */
-.cv-bas.fotolu { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 2.2em; }
-.cv-foto { display: block; width: 10em; height: 10em; border-radius: 50%; object-fit: cover; object-position: 50% 30%; background: #f3f3f5; }
-/* fotoğraf yer kapladığı için fotoğraflı PDF'te bölüm aralıkları biraz sıkılır; sayfa yine tek A4 */
-.cv-pdf .cv:has(.fotolu) .cv-blok { padding: 0.7em 0; }
-.cv-pdf .cv:has(.fotolu) .cv-liste { gap: 0.62em; }
+/* fotoğraflı PDF (?pdf=1&foto=1): solda büyük portre üst bilgi + özetin toplam yüksekliğini kaplar */
+.cv-ust { display: grid; grid-template-columns: 14.5em minmax(0, 1fr); column-gap: 2.2em; padding-bottom: 1.1em; border-bottom: 1.5px solid var(--cv-y); }
+.cv-foto-kap { position: relative; min-height: 14em; }
+.cv-foto { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 12px; object-fit: cover; object-position: 50% 28%; background: #f3f3f5; }
+.cv-ust .cv-konum { text-wrap: balance; }
+.cv-ust .cv-bas { border-bottom: 1px solid var(--cv-c); padding-bottom: 1em; gap: 1.6em; }
+.cv-ozet-blok { padding-top: 0.9em; }
+.cv-ozet-blok .cv-etiket { padding: 0 0 0.35em; }
+.cv-ust + .cv-blok { border-top: 0; }
+/* portre yer kapladığı için fotoğraflı PDF'te bölüm aralıkları biraz sıkılır; sayfa yine tek A4 */
+.cv-pdf .cv:has(.cv-ust) .cv-blok { padding: 0.75em 0; }
+.cv-pdf .cv:has(.cv-ust) .cv-liste { gap: 0.66em; }
 .cv-iletisim { display: grid; gap: 0.18em; padding: 0; list-style: none; text-align: right; font-size: 0.9em; color: var(--cv-y2); font-variant-numeric: tabular-nums; }
 
 /* bölüm: solda dar etiket, sağda içerik */
