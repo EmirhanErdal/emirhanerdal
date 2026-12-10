@@ -27,6 +27,7 @@ import RegexTest from "@/components/lab/RegexTest";
 import JsonAraci from "@/components/lab/JsonAraci";
 import AkisAlani from "@/components/lab/AkisAlani";
 import YazmaHizi from "@/components/lab/YazmaHizi";
+import GerceklikVideo from "@/components/lab/GerceklikVideo";
 import "@/styles/a-sayfalar.css";
 import "@/styles/a-lab-deneyler.css";
 
@@ -37,9 +38,13 @@ import "@/styles/a-lab-deneyler.css";
 // src/content/lab.js'te, stilleri src/styles/a-lab-deneyler.css'te.
 const TERM = {
   en: { ust: "Lab", baslik: "A real terminal.\n*Go ahead, try it.*", alt: "Some commands change this page. Type anything, or tap a command; it works on your phone too.",
-    deney: "Experiments", dbaslik: "Things I tried\n*in my spare time.*" },
+    deney: "Experiments", dbaslik: "Things I tried\n*in my spare time.*",
+    gust: "AI video", gbaslik: "Reality Is\n*Shifting...*", galt: "The line between what is real and what is generated gets thinner every month. I want to work on both sides of it.",
+    getiket: "Looping video: Emirhan looks into the camera while his outfit keeps switching between twelve professions." },
   tr: { ust: "Laboratuvar", baslik: "Gerçek bir terminal.\n*Deneyebilirsiniz.*", alt: "Bazı komutlar bu sayfayı değiştirir. Bir şey yazın ya da bir komuta dokunun; telefonda da çalışır.",
-    deney: "Deneyler", dbaslik: "Boş zamanlarımda\n*denediklerim.*" },
+    deney: "Deneyler", dbaslik: "Boş zamanlarımda\n*denediklerim.*",
+    gust: "Yapay zekâ ile video", gbaslik: "Gerçeklik\n*Değişiyor...*", galt: "Gerçek ile üretilen arasındaki çizgi her ay biraz daha inceliyor. Ben o çizginin iki tarafında da çalışmak istiyorum.",
+    getiket: "Döngüdeki video: Emirhan kameraya bakıyor, üzerindeki kıyafet on iki meslek arasında durmadan değişiyor." },
 };
 const Deney = ({ no, ad, metin, className = "", children, ust }) => (
   <Yuksel as="section" className={`lbs-deney ${className}`} aria-label={ad}>
@@ -79,6 +84,11 @@ const LabSayfa = () => {
       <section id="lab" className="a-lab a-lab-sayfa" aria-labelledby="a-lab-baslik">
         <BuyukBaslik as="h1" id="a-lab-baslik" ust={tt.ust} baslik={tt.baslik} alt={tt.alt} className="a-lab-bb" />
         <Terminal />
+      </section>
+
+      <section className="lbs-gercek" aria-labelledby="a-lbs-gercek">
+        <BuyukBaslik id="a-lbs-gercek" ust={tt.gust} baslik={tt.gbaslik} alt={tt.galt} className="lbs-gercek-bb" />
+        <Yuksel className="lbs-gercek-kare"><GerceklikVideo etiket={tt.getiket} /></Yuksel>
       </section>
 
       <BuyukBaslik id="a-lbs-baslik" ust={tt.deney} baslik={tt.dbaslik} alt={s.metin} className="a-lbs-bb" />

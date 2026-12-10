@@ -316,3 +316,8 @@ html[data-tema="koyu"] .a-lbs .lbs-portre-sahne { background: radial-gradient(70
   .a-vk-ikon, .a-vk-eylem, .a-hk-portre, .a-oz-dugmeler { animation: none; }
   .a-is-tp { animation: none; }
 }
+
+/* Laboratuvar: "Gerçeklik Değişiyor..." videosu (terminal ile deneyler arasında, tam genişlik) */
+.a-lbs .lbs-gercek { padding-top: clamp(110px, 16vh, 180px); }
+.a-lbs .lbs-gercek-kare { width: min(1200px, var(--a-genis)); margin: clamp(40px, 6vh, 64px) auto 0; }
+.a-lbs .lbs-gercek-video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: clamp(20px, 2.4vw, 32px); background: #ecebe7; }
