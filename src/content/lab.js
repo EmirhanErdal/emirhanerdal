@@ -27,10 +27,6 @@ export const LAB = {
       ad: "Mandelbrot", metin: "Hesap ayrı bir iş parçacığında (Web Worker) yapılıyor, sayfa hiç takılmıyor; yakınlaştırmak için bir yere dokunun.",
       ui: { uzaklas: "Uzaklaş", sifirla: "Sıfırla", yakinlik: "Yakınlık", yineleme: "Yineleme", sinir: "Kayan nokta sınırına geldiniz", hesap: "Hesaplanıyor" },
     },
-    dalga: {
-      ad: "Dalga", metin: "Dalga denklemi bir ızgarada çözülüyor; yüzeye dokunun ya da parmağınızı gezdirin.",
-      ui: { yagmur: "Yağmur", sakin: "Durgunlaştır" },
-    },
     easing: {
       ad: "Easing editörü", metin: "Animasyon eğrilerini elle ayarlayın; tutamaçları sürükleyin, CSS satırını kopyalayın.",
       ui: { kopyala: "Kopyala", kopyalandi: "Kopyalandı", oynat: "Oynat", hazir: { ease: "ease", inout: "ease-in-out", apple: "Bu site", geri: "Geri tepme" }, dogrusal: "Doğrusal" },
@@ -108,10 +104,6 @@ export const LAB = {
     mandelbrot: {
       ad: "Mandelbrot", metin: "The maths runs on a separate thread (a Web Worker), so the page never stutters; tap anywhere to zoom in.",
       ui: { uzaklas: "Zoom out", sifirla: "Reset", yakinlik: "Zoom", yineleme: "Iterations", sinir: "You've reached floating-point limits", hesap: "Computing" },
-    },
-    dalga: {
-      ad: "Ripple", metin: "The wave equation, solved on a grid; tap the surface or drag your finger across it.",
-      ui: { yagmur: "Rain", sakin: "Calm" },
     },
     easing: {
       ad: "Easing editor", metin: "Tune animation curves by hand; drag the handles and copy the CSS line.",

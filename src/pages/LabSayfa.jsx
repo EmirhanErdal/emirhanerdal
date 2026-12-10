@@ -15,7 +15,6 @@ import Yasam from "@/components/lab/Yasam";
 import Suru from "@/components/lab/Suru";
 import ParcacikYazi from "@/components/lab/ParcacikYazi";
 import Mandelbrot from "@/components/lab/Mandelbrot";
-import Dalga from "@/components/lab/Dalga";
 import Easing from "@/components/lab/Easing";
 import Kontrast from "@/components/lab/Kontrast";
 import Sentez from "@/components/lab/Sentez";
@@ -138,19 +137,18 @@ const LabSayfa = () => {
         <Deney no="07" ad={L.yasam.ad} metin={L.yasam.metin} className="lbd lbd-s5"><Yasam m={L.yasam.ui} /></Deney>
         <Deney no="08" ad={L.suru.ad} metin={L.suru.metin} className="lbd lbd-s5"><Suru m={L.suru.ui} /></Deney>
         <Deney no="09" ad={L.parcacik.ad} metin={L.parcacik.metin} className="lbd lbd-s7"><ParcacikYazi m={L.parcacik.ui} /></Deney>
-        <Deney no="10" ad={L.mandelbrot.ad} metin={L.mandelbrot.metin} className="lbd lbd-s7"><Mandelbrot m={L.mandelbrot.ui} /></Deney>
-        <Deney no="11" ad={L.dalga.ad} metin={L.dalga.metin} className="lbd lbd-s5"><Dalga m={L.dalga.ui} /></Deney>
-        <Deney no="12" ad={L.easing.ad} metin={L.easing.metin} className="lbd lbd-s6"><Easing m={L.easing.ui} /></Deney>
-        <Deney no="13" ad={L.kontrast.ad} metin={L.kontrast.metin} className="lbd lbd-s6"><Kontrast m={L.kontrast.ui} /></Deney>
-        <Deney no="14" ad={L.sentez.ad} metin={L.sentez.metin} className="lbd lbd-s12"><Sentez m={L.sentez.ui} /></Deney>
-        <Deney no="15" ad={L.agac.ad} metin={L.agac.metin} className="lbd lbd-s5"><FraktalAgac m={L.agac.ui} /></Deney>
-        <Deney no="16" ad={L.yay.ad} metin={L.yay.metin} className="lbd lbd-s7"><Yay m={L.yay.ui} /></Deney>
-        <Deney no="17" ad={L.telkafes.ad} metin={L.telkafes.metin} className="lbd lbd-s6"><TelKafes m={L.telkafes.ui} /></Deney>
-        <Deney no="18" ad={L.harmonograf.ad} metin={L.harmonograf.metin} className="lbd lbd-s6"><Harmonograf m={L.harmonograf.ui} /></Deney>
-        <Deney no="19" ad={L.regex.ad} metin={L.regex.metin} className="lbd lbd-s6"><RegexTest m={L.regex.ui} dil={m.dil} /></Deney>
-        <Deney no="20" ad={L.json.ad} metin={L.json.metin} className="lbd lbd-s6"><JsonAraci m={L.json.ui} /></Deney>
-        <Deney no="21" ad={L.akis.ad} metin={L.akis.metin} className="lbd lbd-s7"><AkisAlani m={L.akis.ui} /></Deney>
-        <Deney no="22" ad={L.yazma.ad} metin={L.yazma.metin} className="lbd lbd-s5"><YazmaHizi m={L.yazma.ui} cumleler={L.yazma.cumleler} /></Deney>
+        <Deney no="10" ad={L.mandelbrot.ad} metin={L.mandelbrot.metin} className="lbd lbd-s12"><Mandelbrot m={L.mandelbrot.ui} /></Deney>
+        <Deney no="11" ad={L.easing.ad} metin={L.easing.metin} className="lbd lbd-s6"><Easing m={L.easing.ui} /></Deney>
+        <Deney no="12" ad={L.kontrast.ad} metin={L.kontrast.metin} className="lbd lbd-s6"><Kontrast m={L.kontrast.ui} /></Deney>
+        <Deney no="13" ad={L.sentez.ad} metin={L.sentez.metin} className="lbd lbd-s12"><Sentez m={L.sentez.ui} /></Deney>
+        <Deney no="14" ad={L.agac.ad} metin={L.agac.metin} className="lbd lbd-s5"><FraktalAgac m={L.agac.ui} /></Deney>
+        <Deney no="15" ad={L.yay.ad} metin={L.yay.metin} className="lbd lbd-s7"><Yay m={L.yay.ui} /></Deney>
+        <Deney no="16" ad={L.telkafes.ad} metin={L.telkafes.metin} className="lbd lbd-s6"><TelKafes m={L.telkafes.ui} /></Deney>
+        <Deney no="17" ad={L.harmonograf.ad} metin={L.harmonograf.metin} className="lbd lbd-s6"><Harmonograf m={L.harmonograf.ui} /></Deney>
+        <Deney no="18" ad={L.regex.ad} metin={L.regex.metin} className="lbd lbd-s6"><RegexTest m={L.regex.ui} dil={m.dil} /></Deney>
+        <Deney no="19" ad={L.json.ad} metin={L.json.metin} className="lbd lbd-s6"><JsonAraci m={L.json.ui} /></Deney>
+        <Deney no="20" ad={L.akis.ad} metin={L.akis.metin} className="lbd lbd-s7"><AkisAlani m={L.akis.ui} /></Deney>
+        <Deney no="21" ad={L.yazma.ad} metin={L.yazma.metin} className="lbd lbd-s5"><YazmaHizi m={L.yazma.ui} cumleler={L.yazma.cumleler} /></Deney>
       </div>
     </div>
   );
