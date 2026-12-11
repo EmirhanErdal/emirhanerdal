@@ -2,6 +2,16 @@
    temel, menü çubuğu yüksekliği (--ust) ve eşaralıklı yazı (.mono, Geist Mono) kalır. */
 @import "@fontsource-variable/geist-mono";
 
+/* "tourpigo" yazısındaki Zen Dots (SIL OFL): yalnız t-o-u-r-p-i-g harfleri, sitenin kendi dosyası (dış yazı tipi sunucusu yok). */
+@font-face {
+  font-family: "Zen Dots";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("@/assets/yazi/zen-dots-tourpigo.woff2") format("woff2");
+  unicode-range: U+67, U+69, U+6f-70, U+72, U+74-75;
+}
+
 :root {
   --zemin: #fff;
   --murekkep: #1d1d1f;

@@ -25,12 +25,6 @@ if (import.meta.env.PROD) {
   document.head.appendChild(olcum);
 }
 
-// The "tourpigo" wordmark font (a 8-letter subset) is not needed for the first paint: load it without blocking.
-const yaziTipi = document.createElement("link");
-yaziTipi.rel = "stylesheet";
-yaziTipi.href = "https://fonts.googleapis.com/css2?family=Zen+Dots&text=tourpigo&display=swap";
-document.head.appendChild(yaziTipi);
-
 // Pages are prerendered at build time (scripts/prerender.mjs): hydrate that markup. In dev the root is empty.
 const kok = document.getElementById("root");
 const uygulama = (
