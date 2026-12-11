@@ -16,15 +16,18 @@ const ANAHTAR = {
   sql: /\b(create|or|replace|function|returns|trigger|language|set|as|declare|begin|end|select|into|from|where|if|then|raise|exception|return|null|constraint|after|before|insert|update|delete|on|deferrable|initially|deferred|for|each|row|execute|numeric|int)\b/g,
   ts: /\b(if|return|const|let|await|async|import|from|export|type|null|true|false)\b/g,
 };
-const kacir = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const satirBoya = (satir, dil) => {
+// HTML dizgesi üretilmez, doğrudan React öğeleri: sayfada innerHTML kalmaz (Trusted Types, src/main.jsx).
+const anahtarBoya = (p, dil, k) => p.split(ANAHTAR[dil]).map((q, j) => (j % 2 ? <span key={`${k}-${j}`} className="kd-anahtar">{q}</span> : q));
+const satirBoya = (satir, dil, i) => {
   const t = satir.trim();
-  if (t === "…") return '<span class="kd-atla">…</span>';
-  if (t.startsWith("--") || t.startsWith("//") || t.startsWith("/*") || t.startsWith("*")) return `<span class="kd-yorum">${kacir(satir)}</span>`;
+  if (t === "…") return <span key={i} className="kd-atla">…</span>;
+  if (t.startsWith("--") || t.startsWith("//") || t.startsWith("/*") || t.startsWith("*")) return <span key={i} className="kd-yorum">{satir}</span>;
   // dizgeleri ayır, kalan kısımda anahtar kelimeleri boya
-  return kacir(satir).split(/('[^']*'|"[^"]*")/).map((p, i) => (i % 2
-    ? `<span class="kd-dizge">${p}</span>`
-    : p.replace(ANAHTAR[dil], '<span class="kd-anahtar">$1</span>'))).join("");
+  return (
+    <React.Fragment key={i}>
+      {satir.split(/('[^']*'|"[^"]*")/).map((p, j) => (j % 2 ? <span key={j} className="kd-dizge">{p}</span> : anahtarBoya(p, dil, j)))}
+    </React.Fragment>
+  );
 };
 
 const Kararlar = ({ k, t }) => (
@@ -73,7 +76,7 @@ const Kod = ({ kod, d, t }) => (
     <BuyukBaslik id="a-vd-kod-baslik" ust={t.kodUst} baslik={t.kod} alt={kod[d]} className="orta" />
     <figure className="a-vd-pencere">
       <figcaption><span aria-hidden="true"><i /><i /><i /></span>{kod.dosya}</figcaption>
-      <pre tabIndex={0}><code dangerouslySetInnerHTML={{ __html: kod.metin.split("\n").map((s) => satirBoya(s, kod.dil)).join("\n") }} /></pre>
+      <pre tabIndex={0}><code>{kod.metin.split("\n").flatMap((s, i) => (i ? ["\n", satirBoya(s, kod.dil, i)] : [satirBoya(s, kod.dil, i)]))}</code></pre>
     </figure>
   </section>
 );
