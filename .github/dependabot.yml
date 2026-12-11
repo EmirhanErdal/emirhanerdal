@@ -1,17 +1,15 @@
-# Bağımlılıklar her hafta kontrol edilir; küçük güncellemeler tek PR'da toplanır.
+# Bağımlılık güncellemeleri: haftada bir pull request. Yeni çıkan npm sürümleri 7 gün beklenir, ele geçirilmiş bir
+# sürüme yayınlandığı gün atlanmasın; güvenlik güncellemeleri bu bekleme süresine takılmaz.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
-      day: monday
-      timezone: Europe/Istanbul
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
-    groups:
-      kucuk-guncellemeler:
-        update-types: [minor, patch]
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: monthly
+      interval: weekly
