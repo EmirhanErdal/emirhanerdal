@@ -41,12 +41,13 @@ Case studies, résumé and small interactive experiments, in English (`/`) and T
 
 | | |
 |---|---|
-| UI | React 19, React Router 7, Framer Motion, Lenis (smooth scroll) |
+| UI | React 19, React Router 7, Framer Motion |
 | Rendering | Every route is prerendered to static HTML at build time (own title, description, canonical, hreflang and Open Graph tags), then hydrated |
 | Build | Vite 8, vite-imagetools (WebP + `srcset`) |
 | Graphics | WebGL2 live portrait that follows the cursor (loaded after first paint), Canvas, Web Workers, Matter.js physics |
 | Hosting | Vercel (static, no server code), Vercel Web Analytics (cookieless) |
-| CI | GitHub Actions: clean install, lint, build and `npm audit` on every push and pull request; Dependabot for npm and GitHub Actions |
+| CI | GitHub Actions (pinned to commit SHAs): clean install without install scripts, lint, build and `npm audit` on every push and pull request; a scheduled check compares the live site's security headers and scripts with the latest build; Dependabot for npm and GitHub Actions |
+| Security | Strict CSP with Trusted Types (no `innerHTML`, no `eval`, no third-party origins), Subresource Integrity on the entry script, cross-origin isolation (COOP + COEP), HSTS with preload, `security.txt` |
 
 #### Run locally
 
