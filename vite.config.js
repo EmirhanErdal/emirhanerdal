@@ -6,7 +6,7 @@ import { tuzakEklentisi } from "./tools/tuzak.js";
 import { olcumEklentisi, sriEklentisi } from "./tools/guvenlik.js";
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { join, sep } from "node:path";
 
 // Portre dosyaları aynı adla güncellenir ama tarayıcıda 7 gün önbellekte kalır (vercel.json): eski gövde yeni başla
 // karışmasın diye adreslerine içeriklerinin özeti eklenir (?v=…). Kodda import.meta.env.VITE_PORTRE_SURUM,
@@ -18,7 +18,8 @@ const portreSurumu = () => {
     for (const ad of readdirSync(d).sort()) {
       const yol = join(d, ad);
       if (statSync(yol).isDirectory()) gez(yol);
-      else h.update(yol.slice(kok.length)).update(readFileSync(yol));
+      // yol ayracı her sistemde "/": Windows'ta ve Vercel'de (Linux) aynı özet, yani aynı derleme çıksın
+      else h.update(yol.slice(kok.length).split(sep).join("/")).update(readFileSync(yol));
     }
   };
   gez(kok);
