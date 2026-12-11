@@ -1,0 +1,28 @@
+# Yayındaki site 6 saatte bir denetlenir (tools/canli-denetim.mjs): güvenlik başlıkları yerinde mi, sayfadaki betikler
+# main'in derlemesiyle aynı mı? Tutmazsa iş başarısız olur, GitHub e-postayla haber verir.
+name: Canlı denetim
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  denetim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Yayındaki siteyle karşılaştır
+        run: node tools/canli-denetim.mjs https://emirhanerdal.com
