@@ -30,6 +30,7 @@
     { "source": "/(backup|backups|dump|db|database|site)\\.(zip|tar|tar\\.gz|gz|rar|7z)", "destination": "/yakalandin" },
     { "source": "/(cgi-bin|vendor|actuator|console|debug|server-status|server-info)/:yol*", "destination": "/yakalandin" },
     { "source": "/(server-status|server-info|etc/passwd|config\\.json|config\\.yml|docker-compose\\.yml)", "destination": "/yakalandin" },
+    { "source": "/:kelime([a-zA-Z]{1,24})", "destination": "/yakalandin" },
     { "source": "/((?!assets/).*)", "destination": "/" }
   ],
   "headers": [

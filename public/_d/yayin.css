@@ -1,0 +1,56 @@
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+body { cursor: none; }
+
+#nehir { position: fixed; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+#yayin { position: fixed; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 3s ease; }
+#yayin.acik { opacity: 1; }
+
+.konusma {
+  position: fixed; left: 50%; top: 54%; transform: translate(-50%, -50%);
+  width: min(92vw, 980px); text-align: center; pointer-events: none; user-select: none;
+  font-family: Georgia, "Times New Roman", serif; color: #ece6d8;
+  font-size: clamp(17px, 2.2vw, 34px); line-height: 1.7; letter-spacing: .015em;
+}
+.konusma .s { position: relative; margin: 0; white-space: nowrap; }
+.konusma .s.bas { font-size: 1.45em; letter-spacing: .03em; margin-bottom: .35em; }
+.konusma .s span { opacity: 0; transition: opacity .25s linear; }
+
+/* göründüğü an */
+.konusma .s.var span { opacity: .93; text-shadow: 0 0 14px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9); }
+/* sinyal bozulması: metnin iki kopyası kayar, dilimlenir */
+.konusma .s.boz::before, .konusma .s.boz::after {
+  content: attr(data-t); position: absolute; inset: 0; white-space: nowrap; pointer-events: none;
+}
+.konusma .s.boz::before { color: rgba(255,40,60,.75); animation: dilimA .18s infinite steps(2); }
+.konusma .s.boz::after  { color: rgba(60,220,255,.6); animation: dilimB .23s infinite steps(2); }
+.konusma .s.boz span { animation: titrek .11s infinite steps(2); }
+
+/* gittikten sonra yalnız kızıl harf kalır */
+.konusma .s.gitti span { opacity: 0; }
+.konusma .s.gitti span.kizil { opacity: 1; color: #ff2a2a; display: inline-block; transform: scale(1.18);
+  text-shadow: 0 0 6px rgba(255,42,42,.95), 0 0 18px rgba(220,20,30,.8), 0 0 40px rgba(200,10,20,.5);
+  animation: nabiz 3.7s infinite ease-in-out; }
+.konusma.son .s.gitti span.kizil { opacity: 0; transition: opacity 5s ease; animation: none; }
+
+.tarama { position: fixed; inset: 0; pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0) 2px, rgba(0,0,0,.28) 3px),
+    radial-gradient(ellipse at center, rgba(0,0,0,0) 50%, rgba(0,0,0,.8) 100%); }
+
+@keyframes dilimA {
+  0% { clip-path: inset(10% 0 62% 0); transform: translate(-7px, 0); }
+  50% { clip-path: inset(55% 0 18% 0); transform: translate(9px, 1px); }
+  100% { clip-path: inset(30% 0 40% 0); transform: translate(-3px, -1px); }
+}
+@keyframes dilimB {
+  0% { clip-path: inset(62% 0 8% 0); transform: translate(6px, 0); }
+  50% { clip-path: inset(4% 0 70% 0); transform: translate(-10px, -1px); }
+  100% { clip-path: inset(40% 0 35% 0); transform: translate(4px, 1px); }
+}
+@keyframes titrek { 0% { opacity: .9; } 50% { opacity: .25; } 100% { opacity: .7; } }
+@keyframes nabiz { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .konusma .s.boz::before, .konusma .s.boz::after { display: none; }
+  .konusma .s.boz span, .konusma .s.gitti span.kizil { animation: none; }
+}

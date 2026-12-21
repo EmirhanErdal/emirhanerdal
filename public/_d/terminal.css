@@ -1,0 +1,35 @@
+html, body { margin: 0; height: 100%; background: #050504; overflow: hidden; }
+body { color: #d8d2c4; font-family: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: clamp(13px, 1.15vw, 17px); line-height: 1.6; cursor: text; }
+
+.ekran { position: fixed; inset: 0; padding: clamp(18px, 4vh, 48px) clamp(16px, 5vw, 72px); overflow-y: auto;
+  scrollbar-width: none; text-shadow: 0 0 6px rgba(216,210,196,.45), 0 0 18px rgba(216,210,196,.12);
+  animation: titre 7s infinite steps(1); }
+.ekran::-webkit-scrollbar { display: none; }
+
+.satir { white-space: pre-wrap; word-break: break-word; min-height: 1.6em; }
+.satir.sonuk { color: #8f8a7f; }
+.satir.fisilti { color: #6e6a61; font-style: italic; transition: opacity 6s ease; }
+.satir.fisilti.git { opacity: 0; }
+.satir.yazit { color: #efe9da; letter-spacing: .04em; }
+.istem { color: #b9b3a4; }
+.imlec { display: inline-block; width: .6em; height: 1.05em; vertical-align: -.15em; background: #d8d2c4;
+  box-shadow: 0 0 8px rgba(216,210,196,.6); animation: yanip 1.06s infinite steps(1); }
+
+.klavye { position: fixed; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; border: 0; padding: 0;
+  font-size: 16px; color: transparent; background: transparent; caret-color: transparent; }
+
+.tarama { position: fixed; inset: 0; pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0) 2px, rgba(0,0,0,.22) 3px),
+    radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,.75) 100%); }
+
+body.sars .ekran { animation: sars .09s 6 steps(2); }
+
+@keyframes yanip { 50% { opacity: 0; } }
+@keyframes titre { 0%, 100% { opacity: 1; } 47% { opacity: .96; } 48% { opacity: 1; } 83% { opacity: .985; } }
+@keyframes sars { 0% { transform: translate(2px, -1px); filter: blur(.6px); } 100% { transform: translate(-3px, 1px); opacity: .7; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ekran, body.sars .ekran, .imlec { animation: none; }
+}

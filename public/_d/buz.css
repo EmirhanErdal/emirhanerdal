@@ -1,0 +1,62 @@
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+body { cursor: none; color: #e9eef2; }
+
+.buz { position: fixed; inset: 0; transition: opacity 1.6s ease, filter 1.6s ease; }
+.buz.git { opacity: 0; filter: brightness(2.2) blur(6px); }
+
+#gol { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  filter: saturate(.75) contrast(1.04) brightness(.92); opacity: 0; transition: opacity 4s ease; }
+#gol.acik { opacity: 1; }
+/* kenarlarda kırağı ve soğuk kararma */
+.kiraz { position: fixed; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(0,0,0,0) 40%, rgba(4,10,18,.55) 80%, rgba(2,6,12,.9) 100%),
+    linear-gradient(to top, rgba(2,6,12,.85) 0%, rgba(2,6,12,0) 45%); }
+
+.verso {
+  position: fixed; left: 50%; bottom: clamp(22px, 7vh, 90px); transform: translateX(-50%);
+  width: min(94vw, 900px); text-align: center; margin: 0;
+  font-family: Georgia, "Times New Roman", serif; font-style: italic;
+  font-size: clamp(14px, 1.45vw, 22px); line-height: 1.7; letter-spacing: .02em;
+  color: #dfe7ee; text-shadow: 0 0 16px rgba(0,0,0,.95), 0 0 3px rgba(0,0,0,.9);
+  pointer-events: none; user-select: none;
+}
+.verso p { margin: 0; opacity: 0; filter: blur(6px); transition: opacity 3s ease, filter 3s ease; }
+.verso p.gor { opacity: .8; filter: blur(0); }
+.verso p.son { margin-top: .6em; font-size: 1.12em; }
+.verso p.son.gor { opacity: .95; }
+
+.bosluk { display: inline-block; min-width: 6.2em; text-align: left; font-style: normal;
+  font-family: ui-monospace, Consolas, monospace; letter-spacing: .32em; color: #bfe3ff;
+  text-shadow: 0 0 10px rgba(150,210,255,.75), 0 0 2px rgba(0,0,0,.9); }
+.bosluk.yanlis { animation: ufala .9s ease forwards; }
+.bosluk.dogru { color: #ffffff; text-shadow: 0 0 14px rgba(200,235,255,1), 0 0 40px rgba(150,210,255,.8); }
+
+#catlak, #gok { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#gok { opacity: 0; transition: opacity 5s ease; }
+#gok.acik { opacity: 1; }
+
+.cikis { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none; }
+.cikis p { margin: 0; opacity: 0; }
+.cikis .dize { font-family: Georgia, "Times New Roman", serif; font-style: italic;
+  font-size: clamp(20px, 2.8vw, 44px); letter-spacing: .02em; color: #f3f1ea;
+  text-shadow: 0 0 22px rgba(255,255,255,.18); transition: opacity 5s ease; }
+.cikis .imza { margin-top: 2.4em; font-family: ui-monospace, Consolas, monospace; font-size: clamp(11px, .9vw, 14px);
+  letter-spacing: .5em; text-transform: lowercase; color: #9aa3ab; transition: opacity 6s ease; }
+.cikis p.gor { opacity: 1; }
+.cikis .imza.gor { opacity: .75; }
+
+.klavye { position: fixed; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; border: 0; padding: 0;
+  font-size: 16px; color: transparent; background: transparent; caret-color: transparent; }
+
+@keyframes ufala {
+  0% { transform: none; opacity: 1; filter: none; }
+  20% { transform: translateX(-3px); }
+  40% { transform: translateX(3px); }
+  100% { transform: translateY(14px); opacity: 0; filter: blur(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .verso p, .buz, #gok, .cikis p { transition-duration: .8s; }
+  .bosluk.yanlis { animation-duration: .3s; }
+}

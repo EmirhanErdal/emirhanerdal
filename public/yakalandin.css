@@ -1,0 +1,30 @@
+/* Giriş: tek bir göz, sonra göz bebeğinin içi; siyah ekranda bozuk yayın. Satır içi stil yok (sıkı CSP). */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+body { color: #e9e4da; cursor: crosshair; -webkit-font-smoothing: antialiased; }
+
+#goz { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; transition: opacity 1.2s ease; }
+body.dustu #goz { opacity: 0; }
+
+.istek {
+  position: fixed; top: 22px; left: 0; right: 0; margin: 0; text-align: center;
+  font: 500 13px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.08em; color: rgba(242,237,228,0.38); transition: opacity 2s ease;
+}
+.istek b { color: #ffae2e; font-weight: 600; }
+.istek.git { opacity: 0; }
+
+#bozuk { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; opacity: 0; transition: opacity 1.6s ease; pointer-events: none; }
+body.yayin #bozuk { opacity: 1; }
+body.yayin { cursor: none; }
+
+/* ekran okuyucular için; görüntü tuvalde */
+.soz { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+
+.kapali {
+  position: fixed; inset: 0; display: grid; place-items: center; margin: 0; padding: 8vw; text-align: center;
+  font: italic 400 clamp(20px, 3vw, 34px)/1.4 Georgia, "Times New Roman", serif; background: #000;
+}
+
+@media (max-width: 640px) { .istek { top: 16px; font-size: 11px; } }
+@media (prefers-reduced-motion: reduce) { #goz, #bozuk, .istek { transition: none; } }
