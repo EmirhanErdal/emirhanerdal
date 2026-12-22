@@ -4,7 +4,7 @@ import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 
 export default [
-  { ignores: ["dist"] },
+  { ignores: ["dist", "dist-ssr", ".claude"] },
   {
     files: ["**/*.{js,jsx}"],
     languageOptions: { ecmaVersion: 2024, globals: { ...globals.browser, ...globals.node }, parserOptions: { ecmaFeatures: { jsx: true }, sourceType: "module" } },
@@ -15,5 +15,11 @@ export default [
       "no-unused-vars": ["error", { varsIgnorePattern: "^[A-Z_]", argsIgnorePattern: "^[A-Z_]" }],
       "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
     },
+  },
+  // public/: derlemeye girmeyen düz tarayıcı betikleri (tuzak odaları kasayı window.KASA üzerinden paylaşır)
+  {
+    files: ["public/**/*.js"],
+    languageOptions: { globals: { KASA: "readonly" } },
+    rules: { "no-empty": ["error", { allowEmptyCatch: true }], "no-unused-vars": ["error", { varsIgnorePattern: "^[A-Z_]", argsIgnorePattern: "^[A-Z_]", caughtErrors: "none" }] },
   },
 ];
